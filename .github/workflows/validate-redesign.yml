@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Check HTML structure and JavaScript syntax
@@ -44,6 +44,8 @@ jobs:
           PY
           node --check /tmp/wael-hub-script.js
           echo "JavaScript syntax check passed."
+          node --check scripts/browser-smoke.mjs
+          echo "Browser test script syntax check passed."
       - name: Install isolated browser-test dependency
         run: |
           npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
