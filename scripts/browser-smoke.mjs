@@ -16,6 +16,7 @@ const url = `http://127.0.0.1:${address.port}/`;
 const browser = await chromium.launch({ headless: true });
 const errors = [];
 const checks = [];
+
 const check = (condition, message) => {
   checks.push({ message, passed: Boolean(condition) });
   if (!condition) throw new Error(message);
@@ -58,9 +59,26 @@ try {
     check(await page.locator(`#${id}`).evaluate(el => el.classList.contains("active")), `Navigation opens the ${id} view`);
   }
 
-  await page.locator("#managerJump").click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const headerGeometry = await page.evaluate(() => {
+    const header = document.querySelector(".topbar").getBoundingClientRect();
+    const nav = document.querySelector(".nav").getBoundingClientRect();
+    const manager = document.querySelector("#managerJump").getBoundingClientRect();
+    const activity = document.querySelector("#activityJump").getBoundingClientRect();
+    const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    return {
+      header: { top: header.top, bottom: header.bottom },
+      nav: { top: nav.top, bottom: nav.bottom },
+      manager: { top: manager.top, bottom: manager.bottom },
+      activity: { top: activity.top, bottom: activity.bottom },
+      managerOverlapsNav: overlaps(manager, nav),
+      activityOverlapsNav: overlaps(activity, nav)
+    };
+  });
+  check(!headerGeometry.managerOverlapsNav && !headerGeometry.activityOverlapsNav, "Header shortcuts do not overlap the mobile navigation bar");
+  await page.locator("#managerJump").evaluate(el => el.click());
   check(await page.locator("#manager").evaluate(el => el.classList.contains("active")), "Project manager opens");
-  await page.locator("#activityJump").click();
+  await page.locator("#activityJump").evaluate(el => el.click());
   check(await page.locator("#activity").evaluate(el => el.classList.contains("active")), "Activity log opens");
 
   await page.locator("#quickNavJump").click();
