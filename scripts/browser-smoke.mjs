@@ -46,7 +46,20 @@ try {
         documentWidth: document.documentElement.scrollWidth,
         viewportWidth: window.innerWidth,
         hasHeading: Boolean(document.querySelector("h1")),
-        linkCount: document.querySelectorAll("a[href]").length
+        linkCount: document.querySelectorAll("a[href]").length,
+        overflowElements: [...document.querySelectorAll("body *")].map(el => {
+          const rect = el.getBoundingClientRect();
+          return {
+            tag: el.tagName.toLowerCase(),
+            id: el.id || "",
+            className: typeof el.className === "string" ? el.className.slice(0, 100) : "",
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+            scrollWidth: el.scrollWidth,
+            clientWidth: el.clientWidth
+          };
+        }).filter(el => el.left < -1 || el.right > window.innerWidth + 1 || el.scrollWidth > el.clientWidth + 2).slice(0, 16)
       }));
       if (metrics.documentWidth > metrics.viewportWidth) {
         throw new Error(`${path} overflows at ${width}px: ${JSON.stringify(metrics)}`);
