@@ -112,6 +112,9 @@ try {
   check(!heroGeometry.titleActionOverlap, "Mobile hero title and action buttons do not overlap: " + JSON.stringify(heroGeometry));
   check(!heroGeometry.headerOverlap, "Mobile brand and header controls have separate rows: " + JSON.stringify(heroGeometry));
   check(!heroGeometry.floatingLabelsVisible, "Decorative floating labels are hidden on narrow screens: " + JSON.stringify(heroGeometry));
+  check(await page.locator(".hero .visual").evaluate(el => getComputedStyle(el).position === "relative"), "Mobile artwork participates in document flow instead of overlaying the hero copy");
+  check(await page.locator("#addBtn").evaluate(el => getComputedStyle(el).fontSize === "0px"), "Mobile add-project control uses a compact icon without overflowing text");
+
 
   await page.locator("#managerJump").click();
   check(await page.locator("#manager").evaluate(el => el.classList.contains("active")), "Project manager opens");
