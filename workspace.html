@@ -1559,7 +1559,7 @@ const SEARCH_HISTORY_KEY="wael-hub-search-history-v1";
 function readSearchHistory(){try{const value=JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY)||"[]");return Array.isArray(value)?value.filter(x=>typeof x==="string").slice(0,5):[]}catch{return []}}
 function saveSearchHistory(value){const term=String(value||"").trim().replace(/\s+/g," ");if(term.length<2)return;const next=[term,...readSearchHistory().filter(x=>x.toLowerCase()!==term.toLowerCase())].slice(0,5);try{localStorage.setItem(SEARCH_HISTORY_KEY,JSON.stringify(next))}catch{}}
 let globalSearchFilter="all";
-function renderQuickNav(){
+function renderQuickNav(syncPriority=false){
  const q=$("quickNavSearch").value.trim().toLowerCase(),all=[...projects.map(p=>({...p,kind:"main"})),...starterSide.concat(customSide).map(p=>({...p,kind:"side"}))];
  const resolve=x=>all.find(p=>p.id===x.id&&p.kind===x.kind);
  const recent=readRecentProjects().map(resolve).filter(Boolean),favorites=readFavoriteProjects().map(resolve).filter(Boolean);
@@ -1571,12 +1571,12 @@ function renderQuickNav(){
  const group=(label,items,render=projectButton)=>items.length?'<section class="quick-nav-group"><h4>'+label+'</h4>'+items.map(render).join("")+'</section>':"";
  const options=all.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("");
  ["quickTaskProject","quickPriorityProject"].forEach(id=>{const el=$(id),current=el.value;el.innerHTML=options;if(all.some(p=>p.id===current))el.value=current});
- const currentPriority=managerPriority($("quickPriorityProject").value);$("quickPriorityValue").value=currentPriority;
+ if(syncPriority)$("quickPriorityValue").value=managerPriority($("quickPriorityProject").value);
  $("quickNavModal").querySelector(".quick-nav-routes").hidden=Boolean(q);
  $("quickNavResults").innerHTML=q?(group("نتائج الأقسام",routeMatches,routeButton)+group("نتائج المشاريع",matches)+(routeMatches.length||matches.length?"":'<div class="global-empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div>')):(group("آخر ما فتحته",recent)+group("مشاريعك المفضلة",favorites)+(!recent.length&&!favorites.length?'<div class="global-empty">ستظهر هنا المشاريع التي فتحتها أو أضفتها للمفضلة.</div>':""));
 }
 function openQuickNav(){
- $("quickTaskPanel").hidden=true;$("quickPriorityPanel").hidden=true;$("quickNavModal").classList.add("show");$("quickNavSearch").value="";renderQuickNav();$("quickNavSearch").focus();
+ $("quickTaskPanel").hidden=true;$("quickPriorityPanel").hidden=true;$("quickNavModal").classList.add("show");$("quickNavSearch").value="";renderQuickNav(true);$("quickNavSearch").focus();
 }
 $("quickNavJump").onclick=openQuickNav;
 $("quickAddProject").onclick=()=>{$("quickNavModal").classList.remove("show");$("addBtn").click()};
