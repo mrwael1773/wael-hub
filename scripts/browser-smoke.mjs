@@ -65,18 +65,28 @@ try {
     const nav = document.querySelector(".nav").getBoundingClientRect();
     const manager = document.querySelector("#managerJump").getBoundingClientRect();
     const activity = document.querySelector("#activityJump").getBoundingClientRect();
+    const brand = document.querySelector(".brand").getBoundingClientRect();
+    const actions = document.querySelector(".top-actions").getBoundingClientRect();
+    const quick = document.querySelector("#quickNavJump").getBoundingClientRect();
     const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const quickHit = document.elementFromPoint(quick.left + quick.width / 2, quick.top + quick.height / 2);
     return {
       viewport: { innerHeight: window.innerHeight, clientHeight: document.documentElement.clientHeight, visualHeight: window.visualViewport?.height },
       header: { top: header.top, bottom: header.bottom },
       nav: { top: nav.top, bottom: nav.bottom, computedTop: getComputedStyle(document.querySelector(".nav")).top, computedBottom: getComputedStyle(document.querySelector(".nav")).bottom, position: getComputedStyle(document.querySelector(".nav")).position },
       manager: { top: manager.top, bottom: manager.bottom },
       activity: { top: activity.top, bottom: activity.bottom },
+      brand: { left: brand.left, right: brand.right },
+      actions: { left: actions.left, right: actions.right },
+      quickNavHitTarget: quickHit?.id || quickHit?.closest("button")?.id || quickHit?.tagName,
       managerOverlapsNav: overlaps(manager, nav),
-      activityOverlapsNav: overlaps(activity, nav)
+      activityOverlapsNav: overlaps(activity, nav),
+      brandOverlapsActions: overlaps(brand, actions)
     };
   });
   check(!headerGeometry.managerOverlapsNav && !headerGeometry.activityOverlapsNav, "Header shortcuts do not overlap the mobile navigation bar: " + JSON.stringify(headerGeometry));
+  check(!headerGeometry.brandOverlapsActions, "Mobile brand and action areas do not overlap: " + JSON.stringify(headerGeometry));
+  check(headerGeometry.quickNavHitTarget === "quickNavJump", "Quick navigation button receives the actual mobile tap: " + JSON.stringify(headerGeometry));
   await page.locator("#managerJump").evaluate(el => el.click());
   check(await page.locator("#manager").evaluate(el => el.classList.contains("active")), "Project manager opens");
   await page.locator("#activityJump").evaluate(el => el.click());
