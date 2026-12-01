@@ -14,6 +14,7 @@ main{width:min(520px,100%);padding:38px;border:1px solid #ffffff1c;border-radius
 .mark{width:54px;height:54px;margin:0 auto 22px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#83adff,#8c78e8);color:#09111f;font-size:25px}
 h1{margin:0 0 12px;font-size:28px}p{margin:0;color:#aab7ca;line-height:1.9;font-size:14px}
 a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:24px;padding:0 20px;border-radius:12px;background:linear-gradient(120deg,#83adff,#a69aff);color:#0b1220;text-decoration:none;font-weight:700}
+ .fallback-links{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}.fallback-links a{margin:0;min-height:36px;padding:0 13px;border:1px solid #ffffff20;background:#ffffff08;color:#cbd7e9;font-size:12px}
 </style>
 </head>
 <body>
@@ -22,6 +23,7 @@ a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;
 <h1>أهلاً بك في Wael Hub</h1>
 <p>نجهّز مساحتك الرقمية الموحدة. إذا لم تنتقل تلقائياً، افتح مساحة العمل من الزر أدناه.</p>
 <a href="workspace.html#home">دخول Wael Hub</a>
+<nav class="fallback-links" aria-label="روابط أقسام Wael Hub"><a href="projects.html">المشاريع</a><a href="tools.html">الأدوات</a><a href="workspace.html">مساحة العمل</a></nav>
 </main>
 <script>window.location.replace("workspace.html#home");</script>
 </body>
