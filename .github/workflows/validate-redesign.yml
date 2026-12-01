@@ -29,13 +29,13 @@ jobs:
           scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
           if len(scripts) != 1:
               raise SystemExit(f"Expected one inline script, found {len(scripts)}")
-          ids = re.findall(r'\\bid="([^"]+)"', html)
+          ids = re.findall(r'\bid="([^"]+)"', html)
           dynamic_ids = {"'+esc(p.id)+'"}
           static_ids = [value for value in ids if value not in dynamic_ids]
           duplicates = sorted({value for value in static_ids if static_ids.count(value) > 1})
           if duplicates:
               raise SystemExit("Duplicate static HTML IDs: " + ", ".join(duplicates))
-          js_refs = re.findall(r'\\$\\(["\\']([^"\\']+)["\\']\\)', scripts[0])
+          js_refs = re.findall(r'\$\("([^"]+)"\)', scripts[0])
           missing_refs = sorted(set(js_refs) - set(static_ids))
           if missing_refs:
               raise SystemExit("JavaScript references missing HTML IDs: " + ", ".join(missing_refs))
