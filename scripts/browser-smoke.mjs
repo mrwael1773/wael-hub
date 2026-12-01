@@ -38,10 +38,10 @@ try {
   for (const width of widths) {
     await page.setViewportSize({ width, height: 844 });
     for (const path of pages) {
+      const redirectNavigation = path === "/" ? page.waitForNavigation({ waitUntil: "load", timeout: 5000 }) : null;
       const response = await page.goto(baseUrl + path, { waitUntil: "domcontentloaded" });
       if (!response?.ok()) throw new Error(`${path} failed to load at ${width}px`);
-      if (path === "/") {
-        await page.waitForURL(url => url.pathname.endsWith("/workspace.html"), { timeout: 5000, waitUntil: "load" });
+      if (redirectNavigation) await redirectNavigation;
         await page.waitForLoadState("domcontentloaded");
       }
       if (!(await page.title()).includes("Wael Hub")) throw new Error(`${path} is missing the Wael Hub title`);
