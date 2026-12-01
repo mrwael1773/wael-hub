@@ -40,6 +40,7 @@ try {
     for (const path of pages) {
       const response = await page.goto(baseUrl + path, { waitUntil: "domcontentloaded" });
       if (!response?.ok()) throw new Error(`${path} failed to load at ${width}px`);
+      if (path === "/") await page.waitForURL(url => url.pathname.endsWith("/workspace.html"), { timeout: 5000 });
       if (!(await page.title()).includes("Wael Hub")) throw new Error(`${path} is missing the Wael Hub title`);
 
       const metrics = await page.evaluate(() => ({
