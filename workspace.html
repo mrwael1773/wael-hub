@@ -1596,7 +1596,7 @@ $("quickNavResults").addEventListener("click",e=>{
 });
 $("quickNavModal").addEventListener("click",e=>{
  const route=e.target.closest("[data-qnav-go]");if(!route)return;
- $("quickNavModal").classList.remove("show");if(route.dataset.qnavGo==="manager"||route.dataset.qnavGo==="library")renderManager();if(route.dataset.qnavGo==="activity")renderActivity();go(route.dataset.qnavGo==="library"?"manager":route.dataset.qnavGo);if(route.dataset.qnavGo==="library")requestAnimationFrame(()=>{$("hubLibrary").scrollIntoView({behavior:(document.body.classList.contains("user-reduce-motion")||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))?"auto":"smooth",block:"start"});$("librarySearch").focus({preventScroll:true})});
+ $("quickNavModal").classList.remove("show");if(route.dataset.qnavGo==="manager"||route.dataset.qnavGo==="library")renderManager();if(route.dataset.qnavGo==="activity")renderActivity();if(route.dataset.qnavGo==="library"){go("manager",false);if(location.hash!=="#library")location.hash="#library";requestAnimationFrame(()=>{$("hubLibrary").scrollIntoView({behavior:(document.body.classList.contains("user-reduce-motion")||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))?"auto":"smooth",block:"start"});$("librarySearch").focus({preventScroll:true})});return}go(route.dataset.qnavGo);
 });
 function renderGlobalSearch(){
  const raw=$("globalSearch").value.trim(),q=raw.toLowerCase(),side=starterSide.concat(customSide),all=[...projects.map(p=>({...p,kind:"main",tag:p.type==="education"?"رئيسي · تعليمي":"رئيسي · ترفيهي"})),...side.map(p=>({...p,kind:"side",tag:p.cat==="school"?"جانبي · مدرسي":"جانبي · أدوات"}))];
@@ -1642,6 +1642,11 @@ $("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({version:1,project
 function restoreRoute(){
  const raw=location.hash.replace(/^#/,"");
  if(raw.startsWith("detail=")){let id="";try{id=decodeURIComponent(raw.slice(7))}catch{}if(id.startsWith("side:")){showSideDetail(id.slice(5),false);return}if(projects.some(p=>p.id===id)){showDetail(id,false);return}}
+ if(raw==="library"){
+  renderManager();go("manager",false);
+  requestAnimationFrame(()=>{$("hubLibrary").scrollIntoView({behavior:(document.body.classList.contains("user-reduce-motion")||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))?"auto":"smooth",block:"start"});$("librarySearch").focus({preventScroll:true})});
+  return;
+ }
  if(["main","side","home","settings","activity","manager"].includes(raw)){go(raw,false);return}
  go("home",false);
 }
