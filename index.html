@@ -496,6 +496,15 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 .profile-record-line{display:flex;align-items:center;gap:7px;margin-top:9px;color:#aabbd0;font-size:9px}.profile-record-line i{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#70dfcf}.profile-record-line.pending i{background:#d6a56f}
 @media(max-width:760px){.profile-workspace{grid-template-columns:1fr}.profile-workspace-card{padding:15px}}
 
+
+/* Management coverage overview */
+.manager-coverage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:13px;margin:0 0 16px}
+.manager-coverage-main,.manager-coverage-side{padding:18px 20px;border:1px solid #ffffff13;border-radius:16px;background:linear-gradient(130deg,#142239,#111a29)}
+.manager-coverage-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.manager-coverage-top strong{font:800 23px Manrope;color:#e4edff}.manager-coverage-top span,.manager-coverage-main p{font-size:9px;color:#9eacc0}.manager-coverage-track{height:7px;margin:12px 0 8px;border-radius:9px;background:#ffffff12;overflow:hidden}.manager-coverage-fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#70dfcf,#8daeff);transition:width .35s ease}.manager-coverage-main p{margin:0;line-height:1.8}
+.manager-coverage-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.manager-coverage-metric{min-width:0}.manager-coverage-metric span{display:block;color:#91a1b8;font-size:9px}.manager-coverage-metric strong{display:block;margin-top:5px;color:#e1eaff;font:700 18px Manrope}
+.manager-filters button{display:inline-flex;align-items:center;gap:6px}.manager-filters button .filter-count{opacity:.72;font:700 9px Manrope}
+@media(max-width:760px){.manager-coverage{grid-template-columns:1fr;gap:8px}.manager-coverage-main,.manager-coverage-side{padding:15px}.manager-coverage-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body><div class="shell">
@@ -579,6 +588,10 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 <div class="detail-hero settings-hero manager-hero"><button class="back" data-go="home">← الرئيسية</button><div class="section-tag" style="margin-top:25px;color:#9bbaff">WAEL HUB / PROJECT MANAGEMENT</div><h1>إدارة المشاريع</h1><p>لوحة موحدة لمراجعة جميع مشاريعك، معرفة ما يتوفر لكل مشروع، والوصول إلى موقعه أو مصدره دون الخلط بين الروابط المنشورة وملفات التطوير.</p><div class="manager-hero-meta"><span><i></i> بيانات المشاريع المسجلة حالياً</span><span>MAIN + SIDE COLLECTION</span></div></div>
 <div class="manager-wrap">
 <div class="manager-stats"><article><small>إجمالي المشاريع</small><strong id="managerTotal">0</strong><span>كل الأقسام</span></article><article><small>روابط تشغيل</small><strong id="managerLaunch">0</strong><span>لديها عنوان تشغيل</span></article><article><small>مصادر فقط</small><strong id="managerSources">0</strong><span>GitHub / ملفات</span></article><article><small>تحتاج رابطاً</small><strong id="managerMissing">0</strong><span>لا يوجد رابط مسجل</span></article></div>
+<div class="manager-coverage" aria-label="ملخص تغطية الوصول للمشاريع">
+ <article class="manager-coverage-main"><div class="manager-coverage-top"><span>تغطية روابط التشغيل المسجلة</span><strong id="managerCoveragePercent">0%</strong></div><div class="manager-coverage-track" role="progressbar" aria-label="نسبة المشاريع ذات روابط تشغيل مسجلة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="managerCoverageTrack"><div class="manager-coverage-fill" id="managerCoverageFill"></div></div><p id="managerCoverageNote">نسبة المشاريع التي لديها عنوان تشغيل مسجل، وليست نتيجة فحص مباشر للتوفر.</p></article>
+ <article class="manager-coverage-side"><div class="manager-coverage-metric"><span>مشاريع رئيسية</span><strong id="managerMainCount">0</strong></div><div class="manager-coverage-metric"><span>مشاريع جانبية</span><strong id="managerSideCount">0</strong></div><div class="manager-coverage-metric"><span>تعليمي ومدرسي</span><strong id="managerEducationCount">0</strong></div><div class="manager-coverage-metric"><span>ترفيهي وأدوات</span><strong id="managerOtherCount">0</strong></div></article>
+</div>
 <section class="manager-board"><header class="manager-board-head"><div><span class="section-tag">PROJECT DIRECTORY / CONTROL</span><h2>دليل الإدارة</h2><p id="managerCount">كل المشاريع المسجلة في مكان واحد.</p></div><label class="manager-search"><span>⌕</span><input id="managerSearch" type="search" placeholder="ابحث عن مشروع..." autocomplete="off" aria-label="البحث في المشاريع"></label></header>
 <div class="manager-controls"><div class="manager-filters" id="managerFilters"><button class="active" data-manager-filter="all">الكل</button><button data-manager-filter="main">الرئيسية</button><button data-manager-filter="side">الجانبية</button><button data-manager-filter="launch">رابط تشغيل</button><button data-manager-filter="source">مصدر فقط</button><button data-manager-filter="missing">بدون رابط</button></div><select id="managerSort" aria-label="ترتيب المشاريع"><option value="default">الترتيب الافتراضي</option><option value="name">الاسم: أ إلى ي</option><option value="status">الحالة</option></select></div>
 <div class="manager-list" id="managerList" aria-live="polite"></div></section>
@@ -650,6 +663,11 @@ function renderManager(){
  const all=getManagedProjects(),query=$("managerSearch").value.trim().toLowerCase();
  const counts={launch:all.filter(p=>managedStatus(p)==="launch").length,source:all.filter(p=>managedStatus(p)==="source").length,missing:all.filter(p=>managedStatus(p)==="missing").length};
  $("managerTotal").textContent=all.length;$("managerLaunch").textContent=counts.launch;$("managerSources").textContent=counts.source;$("managerMissing").textContent=counts.missing;
+ const pct=all.length?Math.round(counts.launch/all.length*100):0;
+ $("managerCoveragePercent").textContent=pct+"%";$("managerCoverageFill").style.width=pct+"%";$("managerCoverageTrack").setAttribute("aria-valuenow",String(pct));
+ $("managerMainCount").textContent=all.filter(p=>p.group==="main").length;$("managerSideCount").textContent=all.filter(p=>p.group==="side").length;
+ $("managerEducationCount").textContent=all.filter(p=>p.category==="تعليمي").length;$("managerOtherCount").textContent=all.filter(p=>p.category!=="تعليمي").length;
+ $("managerCoverageNote").textContent=counts.launch+" من "+all.length+" مشاريع لديها رابط تشغيل مسجل. هذا لا يؤكد توفر المواقع الآن.";
  let items=all.filter(p=>(managerFilter==="all"||managerFilter===p.group||managerFilter===managedStatus(p))&&((p.name+" "+p.desc+" "+p.category).toLowerCase().includes(query)));
  const sort=$("managerSort").value;
  if(sort==="name")items.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
@@ -660,7 +678,7 @@ function renderManager(){
 $("managerJump").addEventListener("click",()=>{renderManager();go("manager")});
 $("managerSearch").addEventListener("input",renderManager);
 $("managerSort").addEventListener("change",renderManager);
-$("managerFilters").addEventListener("click",e=>{const b=e.target.closest("[data-manager-filter]");if(!b)return;managerFilter=b.dataset.managerFilter;$("managerFilters").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));renderManager()});
+$("managerFilters").addEventListener("click",e=>{const b=e.target.closest("[data-manager-filter]");if(!b)return;managerFilter=b.dataset.managerFilter;$("managerFilters").querySelectorAll("button").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});renderManager()});
 $("managerList").addEventListener("click",e=>{const sd=e.target.closest("[data-manager-side-detail]");if(sd){showSideDetail(sd.dataset.managerSideDetail);return}const d=e.target.closest("[data-manager-detail]");if(d){showDetail(d.dataset.managerDetail);return}const ed=e.target.closest("[data-manager-edit]");if(ed){const item=customSide.find(x=>x.id===ed.dataset.managerEdit);if(!item)return;editingId=item.id;$("formTitle").textContent="تعديل المشروع";$("saveProject").textContent="حفظ التعديلات";$("pName").value=item.name;$("pDesc").value=item.desc;$("pUrl").value=item.url||"";$("pCat").value=item.cat;$("modal").classList.add("show");$("pName").focus()}});
 let activityFilter="all";
 function activityKind(n){
