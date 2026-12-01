@@ -1,0 +1,36 @@
+name: Validate Wael Hub redesign
+on:
+  push:
+    branches:
+      - "redesign/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check HTML structure and JavaScript syntax
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          required = [
+              'id="home"', 'id="main"', 'id="side"', 'id="educational"',
+              'id="entertainment"', 'id="sideItems"', 'id="detail"',
+              'id="projectForm"', 'id="exportBtn"', 'id="importBtn"'
+          ]
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("Missing required UI elements: " + ", ".join(missing))
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline script, found {len(scripts)}")
+          Path("/tmp/wael-hub-script.js").write_text(scripts[0], encoding="utf-8")
+          print("HTML structure checks passed.")
+          PY
+          node --check /tmp/wael-hub-script.js
+          echo "JavaScript syntax check passed."
