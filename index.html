@@ -545,8 +545,8 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 <div class="modal-bg" id="modal"><form class="modal" id="projectForm" role="dialog" aria-modal="true" aria-labelledby="formTitle"><h3 id="formTitle">إضافة مشروع جانبي</h3><label class="field">اسم المشروع<input id="pName" required maxlength="60"></label><label class="field">وصف مختصر<input id="pDesc" required maxlength="160"></label><label class="field">رابط المشروع (اختياري)<input id="pUrl" type="url" placeholder="https://"></label><label class="field">التصنيف<select id="pCat"><option value="school">الصف الأول الثانوي</option><option value="tools">أدوات</option></select></label><div class="modal-actions"><button type="button" id="cancel">إلغاء</button><button class="save" id="saveProject" type="submit">إضافة</button></div></form></div>
 <script>
 const projects=[
-{id:"english",name:"بطل الإنجليزي",type:"education",desc:"نظام تعليمي متكامل لتعلم اللغة الإنجليزية ومتابعة تقدم المتعلمين.",url:"https://mrwael1773.github.io/english-hero/",status:"منشور",tone:"blue",symbol:"EH",sections:[["المكتبة التعليمية","مفردات وعبارات منظمة للتعلم والمراجعة."],["الدروس والتعلم","مسارات ودروس تعليمية متدرجة."],["التدريب والاختبارات","أنشطة واختبارات لقياس الفهم والإتقان."],["الأبطال والتقدم","متابعة الإنجاز والتقدم داخل التجربة."]]},
-{id:"cosmic",name:"Cosmic Quest",type:"entertainment",desc:"مشروع لعبة مستقل بعالم وتجربة تفاعلية خاصة.",url:"https://mrwael1773.github.io/cosmic-quest/",status:"GitHub Pages",tone:"purple",symbol:"CQ",sections:[["عالم اللعبة","المساحة الأساسية لتجربة اللعبة."],["أنظمة اللعب","تفاصيل الأنظمة تُعرض عند اكتمالها."],["التقدم والمراحل","تفاصيل المراحل تُضاف مع تطور المشروع."]]},
+{id:"english",name:"بطل الإنجليزي",type:"education",desc:"نظام تعليمي متكامل لتعلم اللغة الإنجليزية ومتابعة تقدم المتعلمين.",url:"https://mrwael1773.github.io/english-hero/",sourceUrl:"https://github.com/mrwael1773/english-hero",status:"رابط تشغيل ومصدر GitHub مسجلان",tone:"blue",symbol:"EH",sections:[["المكتبة التعليمية","مفردات وعبارات منظمة للتعلم والمراجعة."],["الدروس والتعلم","مسارات ودروس تعليمية متدرجة."],["التدريب والاختبارات","أنشطة واختبارات لقياس الفهم والإتقان."],["الأبطال والتقدم","متابعة الإنجاز والتقدم داخل التجربة."]]},
+{id:"cosmic",name:"Cosmic Quest",type:"entertainment",desc:"مشروع لعبة مستقل بعالم وتجربة تفاعلية خاصة.",url:"https://mrwael1773.github.io/cosmic-quest/",sourceUrl:"https://github.com/mrwael1773/cosmic-quest",status:"رابط Pages ومصدر GitHub مسجلان — التشغيل غير مفحوص",tone:"purple",symbol:"CQ",sections:[["عالم اللعبة","المساحة الأساسية لتجربة اللعبة."],["أنظمة اللعب","تفاصيل الأنظمة تُعرض عند اكتمالها."],["التقدم والمراحل","تفاصيل المراحل تُضاف مع تطور المشروع."]]},
 {id:"world",name:"عالم وائل",type:"entertainment",desc:"مشروع عالم ثلاثي الأبعاد وتجربة لعب واسعة.",url:"",status:"قيد التطوير",tone:"green",symbol:"WW",sections:[["العالم المفتوح","تصور عالم اللعبة وبيئاته."],["الشخصية والقصة","المحتوى القصصي وتجربة اللاعب."],["التجربة التفاعلية","الأنظمة التفاعلية قيد التطوير."]]}
 ];
 const starterSide=[
@@ -595,7 +595,7 @@ function renderNotifications(){
 }
 let managerFilter="all";
 function getManagedProjects(){
- return [...projects.map(p=>({...p,group:"main",groupLabel:"مشروع رئيسي",category:p.type==="education"?"تعليمي":"ترفيهي",sourceUrl:""})),...starterSide.concat(customSide).map(p=>({...p,group:"side",groupLabel:"مشروع جانبي",category:p.cat==="school"?"تعليمي":"أداة مستقلة"}))];
+ return [...projects.map(p=>({...p,group:"main",groupLabel:"مشروع رئيسي",category:p.type==="education"?"تعليمي":"ترفيهي",sourceUrl:p.sourceUrl||""})),...starterSide.concat(customSide).map(p=>({...p,group:"side",groupLabel:"مشروع جانبي",category:p.cat==="school"?"تعليمي":"أداة مستقلة"}))];
 }
 function managedStatus(p){return p.url?"launch":p.sourceUrl?"source":"missing"}
 function renderManager(){
