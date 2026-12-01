@@ -38,7 +38,10 @@ try {
   for (const width of widths) {
     await page.setViewportSize({ width, height: 844 });
     for (const path of pages) {
-      const redirectNavigation = path === "/" ? page.waitForNavigation({ waitUntil: "load", timeout: 5000 }) : null;
+      const redirectsToWorkspace = ["/", "/projects.html", "/tools.html"].includes(path);
+      const redirectNavigation = redirectsToWorkspace
+        ? page.waitForURL(url => url.pathname.endsWith("/workspace.html"), { timeout: 5000 })
+        : null;
       const response = await page.goto(baseUrl + path, { waitUntil: "domcontentloaded" });
       if (!response?.ok()) throw new Error(`${path} failed to load at ${width}px`);
       if (redirectNavigation) await redirectNavigation;
@@ -70,8 +73,8 @@ try {
       if (!metrics.hasHeading || metrics.linkCount < 2) {
         throw new Error(`${path} is missing its heading or navigation at ${width}px`);
       }
-      }
     }
+  }
 
   await page.goto(baseUrl + "/workspace.html#manager", { waitUntil: "domcontentloaded" });
   if (!(await page.locator("#manager").count())) {
