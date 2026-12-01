@@ -1,0 +1,92 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { chromium } from "playwright";
+
+const html = await readFile(new URL("../index.html", import.meta.url));
+const server = createServer((req, res) => {
+  res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
+  res.end(html);
+});
+await new Promise((resolve, reject) => {
+  server.once("error", reject);
+  server.listen(0, "127.0.0.1", resolve);
+});
+const address = server.address();
+const url = `http://127.0.0.1:${address.port}/`;
+const browser = await chromium.launch({ headless: true });
+const errors = [];
+const checks = [];
+const check = (condition, message) => {
+  checks.push({ message, passed: Boolean(condition) });
+  if (!condition) throw new Error(message);
+};
+
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  page.on("pageerror", error => errors.push(error.message));
+  const response = await page.goto(url, { waitUntil: "domcontentloaded" });
+  check(response?.ok(), "Page responds successfully");
+  check((await page.title()).includes("Wael Hub"), "Page title is present");
+  check(await page.locator(".view.active").count() === 1, "Exactly one page view is active at startup");
+
+  for (const width of [390, 360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.waitForTimeout(80);
+    const metrics = await page.evaluate(() => {
+      const nav = document.querySelector(".nav");
+      const rect = nav.getBoundingClientRect();
+      return {
+        innerWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        bodyWidth: document.body.scrollWidth,
+        navDisplay: getComputedStyle(nav).display,
+        navPosition: getComputedStyle(nav).position,
+        navLeft: rect.left,
+        navRight: rect.right
+      };
+    });
+    check(metrics.documentWidth <= width && metrics.bodyWidth <= width, `No horizontal page overflow at ${width}px (doc=${metrics.documentWidth}, body=${metrics.bodyWidth})`);
+    if (width <= 620) {
+      check(metrics.navDisplay !== "none" && metrics.navPosition === "fixed", `Mobile bottom navigation is visible and fixed at ${width}px`);
+      check(metrics.navLeft >= 0 && metrics.navRight <= width, `Mobile navigation fits within ${width}px`);
+    }
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const id of ["main", "side", "settings", "home"]) {
+    await page.locator(`.nav [data-go="${id}"]`).click();
+    check(await page.locator(`#${id}`).evaluate(el => el.classList.contains("active")), `Navigation opens the ${id} view`);
+  }
+
+  await page.locator("#managerJump").click();
+  check(await page.locator("#manager").evaluate(el => el.classList.contains("active")), "Project manager opens");
+  await page.locator("#activityJump").click();
+  check(await page.locator("#activity").evaluate(el => el.classList.contains("active")), "Activity log opens");
+
+  await page.locator("#quickNavJump").click();
+  check(await page.locator("#quickNavModal").evaluate(el => el.classList.contains("show")), "Quick navigation dialog opens");
+  await page.keyboard.press("Escape");
+  check(!(await page.locator("#quickNavModal").evaluate(el => el.classList.contains("show"))), "Quick navigation dialog closes with Escape");
+
+  await page.locator("#searchJump").click();
+  check(await page.locator("#searchModal").evaluate(el => el.classList.contains("show")), "Global search dialog opens");
+  await page.keyboard.press("Escape");
+  check(!(await page.locator("#searchModal").evaluate(el => el.classList.contains("show"))), "Global search dialog closes with Escape");
+
+  await page.locator("#notificationBtn").click();
+  check(!(await page.locator("#notificationLayer").evaluate(el => el.hidden)), "Notification panel opens");
+  await page.keyboard.press("Escape");
+  check(await page.locator("#notificationLayer").evaluate(el => el.hidden), "Notification panel closes with Escape");
+
+  await page.locator("#addBtn").click();
+  check(await page.locator("#modal").evaluate(el => el.classList.contains("show")), "Add-project dialog opens");
+  await page.keyboard.press("Escape");
+  check(!(await page.locator("#modal").evaluate(el => el.classList.contains("show")), "Add-project dialog closes with Escape");
+
+  check(await page.locator("#project-planner").count() === 1, "Project planner navigation target exists");
+  check(errors.length === 0, `No uncaught browser JavaScript errors (${errors.join("; ")})`);
+  console.log(JSON.stringify({ result: "passed", checks }, null, 2));
+} finally {
+  await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
