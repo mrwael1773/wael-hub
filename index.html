@@ -588,6 +588,28 @@ body[data-visual="minimal"] .category-card .art{opacity:.28}body[data-visual="mi
 
 /* Project-level workspaces */
 .project-task-space{margin:22px 0;padding:clamp(15px,2.5vw,23px);border:1px solid #80aaff26;border-radius:18px;background:linear-gradient(145deg,#152238,#101925 72%,#18202d)}.project-task-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.project-task-head h2{font-size:19px;margin:6px 0}.project-task-head p{font-size:10px;color:var(--muted);margin:0;line-height:1.8}.project-task-count{min-width:62px;text-align:center;padding:8px;border:1px solid var(--line);border-radius:12px}.project-task-count strong,.project-task-count small{display:block}.project-task-count strong{font:700 22px Manrope}.project-task-count small{font-size:8px;color:var(--muted)}.project-task-metrics{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}.project-task-metrics span{padding:6px 9px;border-radius:9px;background:#ffffff08;color:var(--muted);font-size:9px}.project-task-metrics b{color:#dce8ff;margin-inline-start:4px}.project-task-form{padding:12px;border-radius:12px;background:#ffffff06;border:1px solid #ffffff12}.project-task-form label{display:block;margin-bottom:7px;font-size:10px;font-weight:700}.project-task-form>div{display:flex;gap:8px}.project-task-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;background:#0c1420;color:var(--text);font:inherit;font-size:11px}.project-task-form button,.project-task-open{border:1px solid #83a9ff40;background:#7ca9ff16;color:#d5e3ff;border-radius:9px;padding:9px 12px;font:inherit;font-size:10px;font-weight:700;cursor:pointer}.project-task-list{display:grid;gap:7px;margin-top:12px}.project-task-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #ffffff10;border-radius:9px;background:#ffffff04}.project-task-row strong{flex:1;min-width:0;font-size:10px;overflow-wrap:anywhere}.project-task-row small{font-size:9px;color:var(--muted);white-space:nowrap}.project-task-row small.done{color:#77d8b7}.project-task-row small.doing{color:#9bbaff}.project-task-dot{width:7px;height:7px;border-radius:50%;background:#d9b67a;flex:none}.project-task-dot.doing{background:#91b5ff}.project-task-dot.done{background:#77d8b7}.project-task-empty,.project-task-more{font-size:10px;color:var(--muted);line-height:1.8;margin:0}.project-task-open{margin-top:12px}@media(max-width:620px){.project-task-form>div{flex-direction:column}.project-task-form button{width:100%;min-height:40px}.project-task-head h2{font-size:17px}}
+
+/* WAEL HUB MICROINTERACTIONS */
+:where(button,a,[role="button"],select,input):focus-visible{outline:2px solid var(--accent-main,#8fb4ff);outline-offset:3px}
+:where(button,a,[role="button"]){-webkit-tap-highlight-color:transparent}
+:where(button,a,[role="button"]):not(:disabled){transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+:where(button,a,[role="button"]):not(:disabled):active{transform:scale(.975);filter:brightness(1.12)}
+.project,.side-item,.category-card,.project-related,.profile-workspace-card{transform-style:preserve-3d;will-change:transform}
+.project .project-art svg{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.project:hover .project-art svg{transform:scale(1.055) rotate(-1deg);filter:drop-shadow(0 8px 18px #8fb4ff20)}
+.project-foot button,.project-foot a,.side-actions>a,.side-actions>button{transition:color .2s ease,transform .2s ease}
+.project-foot button:hover,.project-foot a:hover,.side-actions>a:hover,.side-actions>button:hover{transform:translateX(-3px);color:var(--accent-main)}
+.project-related:focus-visible,.project:focus-within,.side-item:focus-within{outline:2px solid var(--accent-main);outline-offset:3px}
+.project-task-form input:focus-visible{border-color:var(--accent-main);box-shadow:0 0 0 3px var(--accent-glow)}
+@media(hover:hover) and (pointer:fine){
+ .project:hover,.side-item:hover,.category-card:hover,.project-related:hover,.profile-workspace-card:hover{transform:perspective(900px) rotateX(var(--hub-tilt-y,0deg)) rotateY(var(--hub-tilt-x,0deg)) translateY(-3px)}
+ .project,.side-item,.category-card,.project-related,.profile-workspace-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+}
+@media(prefers-reduced-motion:reduce){
+ .project,.side-item,.category-card,.project-related,.profile-workspace-card,.project .project-art svg{transition:none!important;transform:none!important;will-change:auto}
+ :where(button,a,[role="button"]):not(:disabled){transition:none!important}
+ :where(button,a,[role="button"]):not(:disabled):active{transform:none}
+}
 </style>
 </head>
 <body><div class="shell">
@@ -909,6 +931,7 @@ $("notificationLayer").addEventListener("click",e=>{if(e.target===$("notificatio
 $("markNotificationsRead").addEventListener("click",()=>{try{localStorage.setItem(NOTIFICATION_SEEN_KEY,JSON.stringify(getHubNotifications().map(n=>n.id)))}catch{}renderNotifications()});
 $("notificationList").addEventListener("click",e=>{const b=e.target.closest("[data-notification-go]");if(!b)return;let seen=[];try{seen=JSON.parse(localStorage.getItem(NOTIFICATION_SEEN_KEY)||"[]")}catch{}if(!Array.isArray(seen))seen=[];seen.push(b.dataset.notificationId);try{localStorage.setItem(NOTIFICATION_SEEN_KEY,JSON.stringify([...new Set(seen)]))}catch{}const dest=b.dataset.notificationGo;closeNotifications();go(["home","main","side","settings"].includes(dest)?dest:"home");renderNotifications()});
 
+function initHubMicrointeractions(){const fine=window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches,reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!fine||reduced)return;const selector=".project,.side-item,.category-card,.project-related,.profile-workspace-card";document.addEventListener("pointermove",e=>{const card=e.target.closest(selector);if(!card)return;const r=card.getBoundingClientRect();if(!r.width||!r.height)return;const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.setProperty("--hub-tilt-x",((x-.5)*2.2).toFixed(2)+"deg");card.style.setProperty("--hub-tilt-y",((.5-y)*2.2).toFixed(2)+"deg")},{passive:true});document.addEventListener("pointerout",e=>{const card=e.target.closest(selector);if(!card||card.contains(e.relatedTarget))return;card.style.removeProperty("--hub-tilt-x");card.style.removeProperty("--hub-tilt-y")},{passive:true})}
 function go(id,updateHash=true){
  const applyView=()=>{
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
@@ -1183,4 +1206,5 @@ function runHubPerformanceAudit(){const nav=performance.getEntriesByType("naviga
 $("runHubPerformanceAudit").addEventListener("click",runHubPerformanceAudit);
 applyHubPreferences();
 renderProjects();renderSide();renderRecentProjects();renderOverview();if(!$("manager").hidden)renderManager();renderNotifications();restoreRoute();
+initHubMicrointeractions();
 </script></body></html>
