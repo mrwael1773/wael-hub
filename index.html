@@ -519,6 +519,25 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 .main-count strong{color:#e4edff}
 @media(max-width:620px){.collection-taxonomy{gap:6px}.collection-taxonomy span{font-size:8px;padding:6px 8px}}
 
+
+/* Recently opened project shortcuts */
+.recent-projects{margin:34px 0;padding:24px;border:1px solid #ffffff12;border-radius:22px;background:linear-gradient(135deg,#ffffff08,#ffffff03)}
+.recent-projects-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}
+.recent-projects-head h2{margin:5px 0 0;font-size:clamp(20px,3vw,27px)}
+.recent-projects-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.recent-projects-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.recent-project{min-width:0;text-align:right;padding:15px;border:1px solid #ffffff12;border-radius:15px;background:#ffffff06;color:var(--text);cursor:pointer;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.recent-project:hover{transform:translateY(-3px);border-color:#8fb4ff55;background:#ffffff0b}
+.recent-project-icon{display:grid;place-items:center;width:35px;height:35px;margin-bottom:13px;border-radius:11px;background:#8fb4ff18;color:#a9c4ff;font-size:18px}
+.recent-project.side .recent-project-icon{background:#75dfd118;color:#8ee0d4}
+.recent-project strong,.recent-project small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent-project strong{font-size:13px}
+.recent-project small{margin-top:6px;color:var(--muted);font-size:10px}
+.recent-projects-empty{padding:18px;border:1px dashed #ffffff20;border-radius:14px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.recent-projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.recent-projects{padding:16px}.recent-project{padding:12px}}
+@media(prefers-reduced-motion:reduce){.recent-project{transition:none}.recent-project:hover{transform:none}}
+
 </style>
 </head>
 <body><div class="shell">
@@ -551,6 +570,7 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
   <div class="command-launch-panel"><div class="command-panel-title"><div><span class="section-tag">QUICK LAUNCH</span><h3>وصول سريع</h3></div><small>روابط مؤكدة فقط</small></div><div id="commandLaunch" class="command-launch-list"></div></div>
  </div>
 </section>
+<section class="recent-projects" aria-label="آخر المشاريع التي فتحتها"><div class="recent-projects-head"><div><span class="section-tag">RECENTLY OPENED</span><h2>تابع من حيث توقفت</h2><p>اختصارات محلية لآخر المشاريع التي استكشفتها.</p></div><span class="command-live"><i></i> آخر 4 مشاريع</span></div><div class="recent-projects-grid" id="recentProjects"><div class="recent-projects-empty">ستظهر هنا المشاريع التي تفتحها.</div></div></section>
 <section class="dashboard-intel" aria-label="نبض المجموعة">
  <div class="intel-head"><div><span class="section-tag">COLLECTION PULSE / 02</span><h2>نبض مجموعتك</h2><p>صورة مختصرة لحالة الروابط وآخر العمليات المسجلة في مكتبتك.</p></div><span class="command-live"><i></i> بيانات محلية مباشرة</span></div>
  <div class="intel-grid"><article class="intel-card"><span>مصادر GitHub فقط</span><strong id="intelSourceOnly">0</strong><small>مصدر مسجل دون رابط تشغيل</small></article><article class="intel-card"><span>تحتاج إلى روابط</span><strong id="intelNoLinks">0</strong><small>لا رابط تشغيل أو مصدر مسجل</small></article><article class="intel-card"><span>آخر نشاط مسجل</span><strong id="intelLastActivity">—</strong><small id="intelLastActivityTitle">لا توجد عمليات مسجلة بعد</small></article></div>
@@ -834,8 +854,22 @@ function projectWorkspace(p,kind){
  const edit=!main&&p.custom?'<button type="button" class="muted-action" data-edit="'+esc(p.id)+'">تعديل بيانات المشروع</button>':"";
  return '<div class="profile-workspace"><article class="profile-workspace-card"><div class="panel-kicker"><i></i> PROJECT IDENTITY</div><h3>هوية المشروع</h3><p>'+esc(category)+' · '+(main?"مشروع رئيسي":"مشروع جانبي")+'</p><div class="profile-record-line"><i></i> مسجل في مكتبة Wael Hub</div></article><article class="profile-workspace-card"><div class="panel-kicker"><i></i> RUNTIME DESTINATION</div><h3>رابط التشغيل</h3><p>'+runtime+'</p><div class="profile-workspace-actions">'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">فتح رابط التشغيل ↗</a>':'<span class="profile-record-line pending"><i></i> بانتظار رابط تشغيل</span>')+'</div></article><article class="profile-workspace-card"><div class="panel-kicker"><i></i> SOURCE CONTROL</div><h3>مصدر المشروع</h3><p>'+source+'</p><div class="profile-workspace-actions">'+(p.sourceUrl?'<a class="source" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener">فتح المصدر ↗</a>':'<span class="profile-record-line pending"><i></i> المصدر غير مسجل</span>')+edit+'</div></article></div>';
 }
+const RECENT_PROJECTS_KEY="wael-hub-recent-projects-v1";
+function readRecentProjects(){try{const v=JSON.parse(localStorage.getItem(RECENT_PROJECTS_KEY)||"[]");return Array.isArray(v)?v.filter(x=>x&&typeof x.id==="string"&&["main","side"].includes(x.kind)).slice(0,4):[]}catch{return []}}
+function rememberRecentProject(id,kind){
+ const record={id:String(id),kind,time:Date.now()};
+ const next=[record,...readRecentProjects().filter(x=>!(x.id===record.id&&x.kind===record.kind))].slice(0,4);
+ try{localStorage.setItem(RECENT_PROJECTS_KEY,JSON.stringify(next))}catch{}
+ renderRecentProjects();
+}
+function renderRecentProjects(){
+ const root=$("recentProjects");if(!root)return;
+ const recent=readRecentProjects().map(x=>({...x,project:x.kind==="main"?projects.find(p=>p.id===x.id):starterSide.concat(customSide).find(p=>p.id===x.id)})).filter(x=>x.project);
+ root.innerHTML=recent.length?recent.map(x=>'<button type="button" class="recent-project '+(x.kind==="side"?"side":"")+'" data-recent-'+x.kind+'="'+esc(x.id)+'"><span class="recent-project-icon">'+esc(x.project.symbol||"✦")+'</span><strong>'+esc(x.project.name)+'</strong><small>'+(x.kind==="main"?"مشروع رئيسي":"مشروع جانبي")+' · '+new Date(x.time).toLocaleDateString("ar-SA",{day:"numeric",month:"short"})+'</small></button>').join(""):'<div class="recent-projects-empty">ستظهر هنا المشاريع التي تفتحها، لتعود إليها بسرعة في المرة القادمة.</div>';
+}
 function showSideDetail(id,updateHash=true){
  const p=starterSide.concat(customSide).find(x=>x.id===id);if(!p)return;
+ rememberRecentProject(id,"side");
  const kind=p.cat==="school"?"مشروع تعليمي":"أداة مستقلة";
  const state=p.url?"رابط تشغيل مسجل":p.sourceUrl?"مصدر GitHub فقط":"لا يوجد رابط مسجل";
  const statusNote=p.url?"يوجد عنوان تشغيل محفوظ لهذا المشروع، ولم يُجرَ فحص مباشر لتوفره الآن.":p.sourceUrl?"المتاح حالياً هو مصدر المشروع؛ لا يوجد رابط تشغيل مسجل.":"لم يُسجل رابط تشغيل أو مصدر لهذا المشروع حتى الآن.";
@@ -846,6 +880,7 @@ function showSideDetail(id,updateHash=true){
 
 function showDetail(id,updateHash=true){
  let p=projects.find(x=>x.id===id);if(!p)return;
+ rememberRecentProject(id,"main");
  const kind=p.type==="education"?"EDUCATIONAL SYSTEM":"ENTERTAINMENT PROJECT";
  const status=p.url?"متاح للزيارة":"قيد التطوير";
  const isOutline=p.id!=="english";
@@ -857,7 +892,7 @@ function showDetail(id,updateHash=true){
  if(updateHash){let next="#detail="+encodeURIComponent(id);if(location.hash!==next)location.hash=next}go("detail",false)
 }
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const card=e.target.closest(".category-card[role=button][data-go]");if(!card)return;e.preventDefault();card.click()});
-document.addEventListener("click",e=>{let sf=e.target.closest("[data-search-filter]");if(sf){globalSearchFilter=sf.dataset.searchFilter;renderGlobalSearch();return}let st=e.target.closest("[data-search-term]");if(st){$("globalSearch").value=st.dataset.searchTerm;renderGlobalSearch();$("globalSearch").focus();return}let gm=e.target.closest("[data-global-main]");if(gm){$("searchModal").classList.remove("show");showDetail(gm.dataset.globalMain);return}let gs=e.target.closest("[data-global-side]");if(gs){$("searchModal").classList.remove("show");showSideDetail(gs.dataset.globalSide);return}let g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}let d=e.target.closest("[data-detail]");if(d){showDetail(d.dataset.detail);return}let f=e.target.closest("[data-sidefilter]");if(f){sideFilter=f.dataset.sidefilter;document.querySelectorAll("[data-sidefilter]").forEach(b=>b.classList.toggle("active",b===f));renderSide()}let mf=e.target.closest("[data-mainfilter]");if(mf){mainFilter=mf.dataset.mainfilter;document.querySelectorAll("[data-mainfilter]").forEach(b=>b.classList.toggle("active",b===mf));renderMainDirectory()}let ed=e.target.closest("[data-edit]");if(ed){let x=customSide.find(v=>v.id===ed.dataset.edit);if(x){editingId=x.id;$("formTitle").textContent="تعديل المشروع";$("saveProject").textContent="حفظ التعديلات";$("pName").value=x.name;$("pDesc").value=x.desc;$("pUrl").value=x.url||"";$("pSourceUrl").value=x.sourceUrl||"";$("pCat").value=x.cat;$("modal").classList.add("show");$("pName").focus()}}let rm=e.target.closest("[data-remove]");if(rm){let target=customSide.find(x=>x.id===rm.dataset.remove);if(target&&confirm("هل تريد حذف مشروع «"+target.name+"»؟ لا يمكن التراجع عن الحذف إلا باستعادة نسخة احتياطية.")){customSide=customSide.filter(x=>x.id!==rm.dataset.remove);localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));recordHubEvent("تم حذف مشروع","تم حذف مشروع «"+target.name+"» من المكتبة الجانبية.","warning","side");renderSide();renderOverview();if(!$("manager").hidden)renderManager()}}});
+document.addEventListener("click",e=>{let sf=e.target.closest("[data-search-filter]");if(sf){globalSearchFilter=sf.dataset.searchFilter;renderGlobalSearch();return}let st=e.target.closest("[data-search-term]");if(st){$("globalSearch").value=st.dataset.searchTerm;renderGlobalSearch();$("globalSearch").focus();return}let gm=e.target.closest("[data-global-main]");if(gm){$("searchModal").classList.remove("show");showDetail(gm.dataset.globalMain);return}let gs=e.target.closest("[data-global-side]");if(gs){$("searchModal").classList.remove("show");showSideDetail(gs.dataset.globalSide);return}let g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}let d=e.target.closest("[data-detail]");if(d){showDetail(d.dataset.detail);return}let recentMain=e.target.closest("[data-recent-main]");if(recentMain){showDetail(recentMain.dataset.recentMain);return}let recentSide=e.target.closest("[data-recent-side]");if(recentSide){showSideDetail(recentSide.dataset.recentSide);return}let f=e.target.closest("[data-sidefilter]");if(f){sideFilter=f.dataset.sidefilter;document.querySelectorAll("[data-sidefilter]").forEach(b=>b.classList.toggle("active",b===f));renderSide()}let mf=e.target.closest("[data-mainfilter]");if(mf){mainFilter=mf.dataset.mainfilter;document.querySelectorAll("[data-mainfilter]").forEach(b=>b.classList.toggle("active",b===mf));renderMainDirectory()}let ed=e.target.closest("[data-edit]");if(ed){let x=customSide.find(v=>v.id===ed.dataset.edit);if(x){editingId=x.id;$("formTitle").textContent="تعديل المشروع";$("saveProject").textContent="حفظ التعديلات";$("pName").value=x.name;$("pDesc").value=x.desc;$("pUrl").value=x.url||"";$("pSourceUrl").value=x.sourceUrl||"";$("pCat").value=x.cat;$("modal").classList.add("show");$("pName").focus()}}let rm=e.target.closest("[data-remove]");if(rm){let target=customSide.find(x=>x.id===rm.dataset.remove);if(target&&confirm("هل تريد حذف مشروع «"+target.name+"»؟ لا يمكن التراجع عن الحذف إلا باستعادة نسخة احتياطية.")){customSide=customSide.filter(x=>x.id!==rm.dataset.remove);localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));recordHubEvent("تم حذف مشروع","تم حذف مشروع «"+target.name+"» من المكتبة الجانبية.","warning","side");renderSide();renderOverview();if(!$("manager").hidden)renderManager()}}});
 let globalSearchFilter="all";
 function renderGlobalSearch(){
  const q=$("globalSearch").value.trim().toLowerCase(),side=starterSide.concat(customSide),all=[...projects.map(p=>({...p,kind:"main",tag:p.type==="education"?"رئيسي · تعليمي":"رئيسي · ترفيهي"})),...side.map(p=>({...p,kind:"side",tag:p.cat==="school"?"جانبي · مدرسي":"جانبي · أدوات"}))];
@@ -912,5 +947,5 @@ $("accentSelect").addEventListener("change",saveHubPreferences);
 $("reduceMotionToggle").addEventListener("change",saveHubPreferences);
 $("resetSettingsBtn").addEventListener("click",()=>{if(!confirm("إعادة المظهر والحركة إلى الإعدادات الافتراضية؟ لن تتأثر مشاريعك."))return;try{localStorage.removeItem("wael-hub-preferences-v1")}catch{}$("accentSelect").value="blue";$("reduceMotionToggle").checked=false;saveHubPreferences();$("settingsSaved").textContent="تمت استعادة الإعدادات الافتراضية."});
 applyHubPreferences();
-renderProjects();renderSide();renderOverview();if(!$("manager").hidden)renderManager();renderNotifications();restoreRoute();
+renderProjects();renderSide();renderRecentProjects();renderOverview();if(!$("manager").hidden)renderManager();renderNotifications();restoreRoute();
 </script></body></html>
