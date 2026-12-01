@@ -701,7 +701,7 @@ button,a{touch-action:manipulation}
  .topbar>.top-actions>*{flex:0 0 auto}
  .topbar>.top-actions .primary{min-width:40px;min-height:40px;padding:8px 10px}
  .topbar>.top-actions .secondary{min-width:40px;min-height:40px;padding:8px}
- .topbar>.top-actions .notification-trigger{width:40px;height:40px;flex:0 0 40px}
+ .topbar>.top-actions .notification-trigger{box-sizing:border-box;width:40px;height:40px;flex:0 0 40px;padding:0}
  .topbar>.top-actions #quickNavJump::before{content:"⌘"}
  .topbar>.top-actions #searchJump::before{content:"⌕"}
  .nav{position:fixed;top:auto!important;z-index:70;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:auto;min-height:58px;padding:6px;border:1px solid #a7c1ff24;border-radius:18px;background:rgba(13,21,36,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 32px #0009,0 0 0 1px #ffffff08 inset}
