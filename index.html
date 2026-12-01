@@ -86,6 +86,22 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 .main-count{margin:12px 2px 0;color:var(--muted);font-size:10px}.main-count strong{color:#dce7f8;font:700 11px Manrope}
 .main-category{transition:opacity .2s}.main-category[hidden]{display:none!important}
 @media(max-width:700px){.main-directory{padding:14px}.main-directory-controls{grid-template-columns:1fr}.main-filterrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.main-filter{padding:9px 5px}}
+/* Side project collection overview */
+.side-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 26px}
+.side-overview-card{position:relative;overflow:hidden;min-height:88px;padding:15px 16px;border:1px solid #70dfcf22;border-radius:15px;background:linear-gradient(145deg,#142b2b,#111c28)}
+.side-overview-card:after{content:'';position:absolute;width:76px;height:76px;left:-22px;bottom:-36px;border:1px solid #70dfcf24;border-radius:50%;box-shadow:0 0 0 12px #70dfcf08,0 0 0 24px #70dfcf05}
+.side-overview-card small{display:block;color:#a5b8c2;font-size:9px;margin-bottom:8px}
+.side-overview-card strong{display:block;color:#e9ffff;font:800 23px Manrope;line-height:1}
+.side-overview-card em{display:block;color:#6ed8c8;font:700 8px Manrope;letter-spacing:.12em;margin-top:7px;font-style:normal}
+.side-library-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 15px}
+.side-library-title h2{font-size:21px;margin:6px 0 3px}.side-library-title p{font-size:10px;color:var(--muted);margin:0}
+.side-item{background:linear-gradient(145deg,#14202d,#101722);border-color:#ffffff18}
+.side-item .side-symbol{box-shadow:inset 0 0 0 1px #70dfcf20}
+.side-item .side-item-head{min-height:43px}
+.side-item .side-kind{color:#83dfd3;border-color:#70dfcf30;background:#70dfcf0c}
+.side-item h3{line-height:1.55}
+.side-item .side-actions>a{font-weight:700;color:#8de4d8}
+@media(max-width:760px){.side-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.side-overview-card{min-height:78px;padding:12px}.side-library-title{align-items:start;flex-direction:column}}
 </style>
 </head>
 <body><div class="shell">
@@ -119,6 +135,7 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 <section class="section main-category" id="mainEducationSection"><div class="section-head"><div><div class="section-tag">LEARNING SYSTEMS</div><h2>المشاريع التعليمية</h2><p>منصات وأنظمة هدفها التعلم والتطوير.</p></div></div><div class="project-grid" id="educational"></div></section>
 <section class="section main-category" id="mainEntertainmentSection"><div class="section-head"><div><div class="section-tag">GAMES & WORLDS</div><h2>المشاريع الترفيهية</h2><p>ألعاب وعوالم تفاعلية متكاملة.</p></div></div><div class="project-grid" id="entertainment"></div></section></section>
 <section class="view" id="side"><div class="detail-hero" style="background:linear-gradient(120deg,#173332,#13212b 72%,#172c35);border-color:#6ce0cf33"><button class="back" data-go="home">← الرئيسية</button><div class="section-tag" style="margin-top:25px;color:#73dfd0">SIDE PROJECTS / 02</div><h1>المشاريع الجانبية</h1><p>مساحات مستقلة للأدوات والصفحات والتجارب الصغيرة. هنا تجد مشاريع الصف الأول الثانوي وغيرها، دون خلطها بالأنظمة الرئيسية.</p></div>
+<div class="side-overview" aria-label="ملخص المشاريع الجانبية"><article class="side-overview-card"><small>كل المشاريع الجانبية</small><strong id="sideStatTotal">0</strong><em>COLLECTION</em></article><article class="side-overview-card"><small>مشاريع تعليمية</small><strong id="sideStatSchool">0</strong><em>EDUCATION</em></article><article class="side-overview-card"><small>أدوات مستقلة</small><strong id="sideStatTools">0</strong><em>TOOLS</em></article><article class="side-overview-card"><small>روابط منشورة</small><strong id="sideStatLive">0</strong><em>AVAILABLE</em></article></div><div class="side-library-title"><div><div class="section-tag">YOUR COLLECTION</div><h2>مكتبة المشاريع</h2><p>كل صفحة وأداة مستقلة في مساحة واحدة منظمة.</p></div></div>
 <div class="toolbar"><label class="search">⌕ <input id="sideSearch" type="search" placeholder="ابحث في المشاريع الجانبية..." aria-label="البحث في المشاريع الجانبية"></label><div class="filterrow"><button class="filter active" data-sidefilter="all">الكل</button><button class="filter" data-sidefilter="school">الصف الأول الثانوي</button><button class="filter" data-sidefilter="tools">أدوات</button><button class="filter" id="exportBtn">تصدير نسخة</button><button class="filter" id="importBtn">استيراد نسخة</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
 <p class="side-count" id="sideCount" aria-live="polite"></p><div class="side-grid" id="sideItems"></div></section>
 <section class="view" id="detail"><div id="detailContent"></div></section>
@@ -206,8 +223,12 @@ function renderSide(){
  let q=$("sideSearch").value.trim().toLowerCase();
  let all=starterSide.concat(customSide);
  let items=all.filter(x=>(sideFilter==="all"||x.cat===sideFilter)&&((x.name+" "+x.desc).toLowerCase().includes(q)));
+ $("sideStatTotal").textContent=all.length;
+ $("sideStatSchool").textContent=all.filter(x=>x.cat==="school").length;
+ $("sideStatTools").textContent=all.filter(x=>x.cat==="tools").length;
+ $("sideStatLive").textContent=all.filter(x=>Boolean(x.url)).length;
  $("sideCount").textContent="عرض "+items.length+" من "+all.length+" مشاريع";
- $("sideItems").innerHTML=items.length?items.map(x=>'<article class="side-item"><div class="side-item-head"><div class="side-symbol">'+esc(x.symbol||"◇")+'</div><span class="side-kind">'+(x.cat==="school"?"الصف الأول الثانوي":"أدوات")+'</span></div><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p><div class="side-actions">'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">فتح المشروع ↗</a>':'<span class="side-state unavailable">الرابط غير متاح</span>')+(x.custom?'<span class="side-manage"><button data-edit="'+esc(x.id)+'">تعديل</button><button data-remove="'+esc(x.id)+'">حذف</button></span>':'<span class="side-state">'+(x.url?"متاح":"بانتظار الرابط")+'</span>')+'</div></article>').join(""):'<div class="empty">لا توجد مشاريع مطابقة. جرّب تغيير عبارة البحث أو التصنيف.</div>';
+ $("sideItems").innerHTML=items.length?items.map(x=>'<article class="side-item"><div class="side-item-head"><div class="side-symbol">'+esc(x.symbol||"◇")+'</div><span class="side-kind">'+(x.cat==="school"?"الصف الأول الثانوي":"أدوات مستقلة")+'</span></div><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p><div class="side-actions">'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">فتح المشروع ↗</a>':'<span class="side-state unavailable">الرابط غير متاح</span>')+(x.custom?'<span class="side-manage"><button data-edit="'+esc(x.id)+'">تعديل</button><button data-remove="'+esc(x.id)+'">حذف</button></span>':'<span class="side-state">'+(x.url?"متاح":"بانتظار الرابط")+'</span>')+'</div></article>').join(""):'<div class="empty">لا توجد مشاريع مطابقة. جرّب تغيير عبارة البحث أو التصنيف.</div>';
 }
 function showDetail(id,updateHash=true){
  let p=projects.find(x=>x.id===id);if(!p)return;
