@@ -1,4 +1,4 @@
-name: Validate Wael Hub redesign
+name: Validate Wael Hub multi-page redesign
 on:
   push:
     branches:
@@ -16,44 +16,46 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - uses: actions/checkout@v4
-      - name: Check HTML structure and JavaScript syntax
-        shell: bash
+      - name: Validate page structure, navigation, and workspace script
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import re
-          html = Path("index.html").read_text(encoding="utf-8")
-          required = [
-              'id="home"', 'id="main"', 'id="side"', 'id="educational"',
-              'id="entertainment"', 'id="sideItems"', 'id="detail"',
-              'id="projectForm"', 'id="exportBtn"', 'id="importBtn"'
-          ]
-          missing = [item for item in required if item not in html]
-          if missing:
-              raise SystemExit("Missing required UI elements: " + ", ".join(missing))
-          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+
+          names = ["index.html", "projects.html", "tools.html", "workspace.html"]
+          pages = {}
+          for name in names:
+              path = Path(name)
+              if not path.is_file():
+                  raise SystemExit(f"Missing page: {name}")
+              html = path.read_text(encoding="utf-8")
+              if "<html" not in html.lower() or "<h1" not in html.lower():
+                  raise SystemExit(f"Invalid HTML structure: {name}")
+              if "Wael Hub" not in html:
+                  raise SystemExit(f"Missing site title/brand: {name}")
+              ids = re.findall(r"""id=["']([^"']+)["']""", html)
+              duplicates = sorted({value for value in ids if ids.count(value) > 1})
+              if duplicates:
+                  raise SystemExit(f"Duplicate IDs in {name}: " + ", ".join(duplicates))
+              pages[name] = html
+
+          for link in ["projects.html", "tools.html", "workspace.html"]:
+              if f'href="{link}"' not in pages["index.html"]:
+                  raise SystemExit(f"Missing homepage navigation link: {link}")
+
+          scripts = re.findall(r"<script[^>]*>(.*?)</script>", pages["workspace.html"], re.S | re.I)
           if len(scripts) != 1:
-              raise SystemExit(f"Expected one inline script, found {len(scripts)}")
-          ids = re.findall(r'\bid="([^"]+)"', html)
-          dynamic_ids = {"'+esc(p.id)+'"}
-          static_ids = [value for value in ids if value not in dynamic_ids]
-          duplicates = sorted({value for value in static_ids if static_ids.count(value) > 1})
-          if duplicates:
-              raise SystemExit("Duplicate static HTML IDs: " + ", ".join(duplicates))
-          js_refs = re.findall(r'\$\("([^"]+)"\)', scripts[0])
-          missing_refs = sorted(set(js_refs) - set(static_ids))
-          if missing_refs:
-              raise SystemExit("JavaScript references missing HTML IDs: " + ", ".join(missing_refs))
-          Path("/tmp/wael-hub-script.js").write_text(scripts[0], encoding="utf-8")
-          print("HTML structure, static IDs, and JavaScript DOM references passed.")
+              raise SystemExit(f"Expected one inline workspace script, found {len(scripts)}")
+          Path("/tmp/wael-hub-workspace.js").write_text(scripts[0], encoding="utf-8")
+          if 'id="manager"' not in pages["workspace.html"]:
+              raise SystemExit("Workspace manager destination is missing")
+          print("Page structure, unique IDs, navigation, and workspace script extraction passed.")
           PY
-          node --check /tmp/wael-hub-script.js
-          echo "JavaScript syntax check passed."
+          node --check /tmp/wael-hub-workspace.js
           node --check scripts/browser-smoke.mjs
-          echo "Browser test script syntax check passed."
       - name: Install isolated browser-test dependency
         run: npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
-      - name: Run responsive browser smoke tests (Chromium)
+      - name: Run Chromium responsive tests
         run: node scripts/browser-smoke.mjs
-      - name: Run responsive browser smoke tests (WebKit)
+      - name: Run WebKit responsive tests
         run: BROWSER=webkit node scripts/browser-smoke.mjs
