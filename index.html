@@ -154,6 +154,51 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 }
 @media(prefers-reduced-motion:reduce){.nav button,.brand,.back,.filter{transition:none!important;transform:none!important}}
 
+
+/* Mobile ergonomics refinement */
+@media(max-width:620px){
+  html{scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  body{min-height:100%;overscroll-behavior-y:contain}
+  main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .nav{
+    bottom:max(10px,env(safe-area-inset-bottom));
+    left:max(10px,env(safe-area-inset-left));
+    right:max(10px,env(safe-area-inset-right));
+    min-height:58px;
+    padding:6px;
+    gap:4px;
+    border-radius:18px;
+    background:rgba(13,21,36,.94);
+    box-shadow:0 10px 32px #0009,0 0 0 1px #ffffff08 inset;
+  }
+  .nav button{min-height:44px;border-radius:12px;font-size:10px;white-space:nowrap}
+  .nav button.active{background:linear-gradient(135deg,#7ca9ff24,#b49aff1b);color:#f4f7ff}
+  .topbar{padding-inline:13px;gap:8px}
+  .brand{gap:8px;font-size:12px}
+  .brandmark{width:34px;height:34px;border-radius:11px}
+  .top-actions{gap:6px}
+  .top-actions .primary{padding:10px 11px;font-size:10px;white-space:nowrap}
+  .top-actions .secondary{min-width:40px;min-height:40px}
+  .category-card,.project,.side-item{touch-action:manipulation}
+  .project-foot button,.project-foot a,.side-item a,.side-item button{min-height:36px;display:inline-flex;align-items:center}
+  .side-actions{align-items:flex-start;flex-wrap:wrap}
+  .side-manage{gap:16px}
+  .modal-bg{align-items:center;overflow-y:auto;padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+  .modal{max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;width:100%;padding:20px}
+  .global-results{max-height:38dvh}
+  .global-result{align-items:flex-start;min-height:54px}
+  .global-result .pill{flex:0 0 auto;max-width:110px;white-space:normal;text-align:center}
+  footer{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+  .nav button{font-size:9px;padding-inline:3px}
+  .top-actions .primary{font-size:0;min-width:40px;min-height:40px;padding:8px}
+  .top-actions .primary::first-letter{font-size:17px}
+  .hero h1{font-size:43px}
+}
+@media(hover:none){
+  .category-card:hover,.project:hover,.side-item:hover,.detail-tile:hover{transform:none}
+}
 </style>
 </head>
 <body><div class="shell">
