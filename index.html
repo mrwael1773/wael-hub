@@ -47,6 +47,28 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 @media(max-width:620px){.hub-overview{margin:-18px 0 55px;padding:18px 15px}.overview-intro{gap:7px}.overview-intro strong{font-size:14px}.overview-intro small{flex-basis:100%;line-height:1.7}.overview-stats{gap:8px}.overview-stat{padding:12px 9px;gap:8px}.overview-icon{flex-basis:32px;width:32px;height:32px;border-radius:10px;font-size:15px}.overview-stat strong{font-size:22px}.overview-stat small{font-size:9px}.overview-footer{gap:11px;flex-wrap:wrap}.overview-progress{flex-basis:100%;max-width:none;margin:2px 0 0}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(hub-page),::view-transition-new(hub-page){animation:none!important}.view{animation:none!important}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* Wael Hub preferences */
+:root{--accent-main:#7ca9ff;--accent-soft:#9e91ff;--accent-glow:#7ca9ff30}
+body[data-accent="violet"]{--accent-main:#b49aff;--accent-soft:#e0a1ff;--accent-glow:#b49aff30;--blue:#b49aff;--cyan:#d1a4ff;--violet:#e0a1ff}
+body[data-accent="mint"]{--accent-main:#66d9d0;--accent-soft:#91eadf;--accent-glow:#66d9d030;--blue:#66d9d0;--cyan:#91eadf;--violet:#a4d9e5}
+body[data-accent="blue"]{--accent-main:#7ca9ff;--accent-soft:#9e91ff;--accent-glow:#7ca9ff30;--blue:#7ca9ff;--cyan:#66d9d0;--violet:#b49aff}
+.settings-hero{background:linear-gradient(120deg,#17243b,#131b2b 70%,#20213c);border-color:var(--accent-glow)}
+.settings-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0 12px}
+.settings-panel{padding:22px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#151f30,#101722);min-width:0}
+.settings-panel-head{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.settings-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--accent-glow);color:var(--accent-main);font-size:22px}
+.settings-panel h2{font-size:16px;margin:0 0 4px}.settings-panel p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.settings-field,.settings-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.settings-field strong,.settings-toggle strong{display:block;font-size:12px}.settings-field small,.settings-toggle small{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.7}
+.settings-field select{max-width:145px;border:1px solid var(--line);border-radius:10px;background:#0b1220;color:var(--text);padding:9px 11px;font-size:11px}
+.settings-swatches{display:flex;gap:9px;margin-top:2px}.swatch{width:24px;height:7px;border-radius:10px}.swatch.blue{background:#7ca9ff}.swatch.violet{background:#b49aff}.swatch.mint{background:#66d9d0}
+.settings-toggle{cursor:pointer;position:relative}.settings-toggle input{position:absolute;opacity:0;width:1px;height:1px}.settings-toggle i{width:43px;height:25px;flex:0 0 43px;border-radius:20px;background:#344155;position:relative;transition:background .2s}.settings-toggle i:after{content:"";position:absolute;width:19px;height:19px;top:3px;right:3px;border-radius:50%;background:#e9effb;transition:transform .2s}.settings-toggle input:checked+i{background:var(--accent-main)}.settings-toggle input:checked+i:after{transform:translateX(-18px);background:#101827}.settings-toggle input:focus-visible+i{outline:3px solid #9ab7ff;outline-offset:3px}
+.settings-note{margin-top:8px!important;padding:10px 12px;border-radius:10px;background:#ffffff06}
+.settings-info-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.settings-info-row strong{color:#dbe5f4;font-size:10px}
+.settings-reset{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:15px}.settings-reset h2{margin-bottom:5px}.settings-reset-btn{flex:0 0 auto;border:1px solid #ffb47755;border-radius:11px;background:#ffb47710;color:#ffd0a5;padding:10px 14px;font-size:11px;font-weight:700;cursor:pointer}.settings-saved{color:var(--muted);font-size:10px;margin:0 0 28px}
+body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:760px){.settings-layout{grid-template-columns:1fr;gap:10px}.settings-panel{padding:18px}.settings-reset{align-items:flex-start;flex-direction:column}.settings-reset-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.settings-toggle i,.settings-toggle i:after{transition:none!important}}
 /* Project detail experience */
 .detail-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:15px;margin:0 0 27px}
 .detail-panel{position:relative;overflow:hidden;padding:21px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#17243a,#111a29)}
@@ -330,7 +352,7 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 </head>
 <body><div class="shell">
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a><header class="topbar"><a class="brand" href="#home" aria-label="Wael Hub"><span class="brandmark">✦</span><span>WAEL HUB<small>PERSONAL DIGITAL SPACE</small></span></a>
-<nav class="nav" aria-label="التنقل الرئيسي"><button class="active" data-go="home" aria-controls="home" aria-current="page">الرئيسية</button><button data-go="main" aria-controls="main">المشاريع الرئيسية</button><button data-go="side" aria-controls="side">المشاريع الجانبية</button></nav>
+<nav class="nav" aria-label="التنقل الرئيسي"><button class="active" data-go="home" aria-controls="home" aria-current="page">الرئيسية</button><button data-go="main" aria-controls="main">المشاريع الرئيسية</button><button data-go="side" aria-controls="side">المشاريع الجانبية</button><button data-go="settings" aria-controls="settings">الإعدادات</button></nav>
 <div class="top-actions"><button class="secondary" id="searchJump" aria-label="بحث في جميع المشاريع" title="بحث في جميع المشاريع">⌕ بحث</button><button class="primary" id="addBtn">＋ إضافة مشروع</button></div></header>
 <main id="main-content" tabindex="-1">
 <section class="view active" id="home">
@@ -374,6 +396,23 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 <div class="side-overview" aria-label="ملخص المشاريع الجانبية"><article class="side-overview-card"><small>كل المشاريع الجانبية</small><strong id="sideStatTotal">0</strong><em>COLLECTION</em></article><article class="side-overview-card"><small>مشاريع تعليمية</small><strong id="sideStatSchool">0</strong><em>EDUCATION</em></article><article class="side-overview-card"><small>أدوات مستقلة</small><strong id="sideStatTools">0</strong><em>TOOLS</em></article><article class="side-overview-card"><small>روابط منشورة</small><strong id="sideStatLive">0</strong><em>AVAILABLE</em></article></div><div class="side-library-title"><div><div class="section-tag">YOUR COLLECTION</div><h2>مكتبة المشاريع</h2><p>كل صفحة وأداة مستقلة في مساحة واحدة منظمة.</p></div></div>
 <div class="toolbar"><label class="search">⌕ <input id="sideSearch" type="search" placeholder="ابحث في المشاريع الجانبية..." aria-label="البحث في المشاريع الجانبية"></label><div class="filterrow"><button class="filter active" data-sidefilter="all">الكل</button><button class="filter" data-sidefilter="school">الصف الأول الثانوي</button><button class="filter" data-sidefilter="tools">أدوات</button><button class="filter" id="exportBtn">تصدير نسخة</button><button class="filter" id="importBtn">استيراد نسخة</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
 <p class="side-count" id="sideCount" aria-live="polite"></p><div class="side-grid" id="sideItems"></div></section>
+<section class="view" id="settings">
+<div class="detail-hero settings-hero"><button class="back" data-go="home">← الرئيسية</button><div class="section-tag" style="margin-top:25px;color:#9bbaff">PERSONALIZATION / 04</div><h1>إعدادات Wael Hub</h1><p>تحكم في طريقة عرض المساحة الرقمية والحركة والألوان. تُحفظ تفضيلاتك على هذا الجهاز والمتصفح فقط.</p></div>
+<div class="settings-layout">
+<section class="settings-panel"><div class="settings-panel-head"><span class="settings-icon">◈</span><div><h2>المظهر والهوية</h2><p>اختر لوناً مميزاً لواجهة الموقع.</p></div></div>
+<label class="settings-field" for="accentSelect"><span><strong>اللون المميز</strong><small>يغيّر ألوان الواجهة المرتبطة بلون الهوية.</small></span><select id="accentSelect"><option value="blue">أزرق سماوي</option><option value="violet">بنفسجي</option><option value="mint">تركواز</option></select></label>
+<div class="settings-swatches" aria-hidden="true"><span class="swatch blue"></span><span class="swatch violet"></span><span class="swatch mint"></span></div>
+</section>
+<section class="settings-panel"><div class="settings-panel-head"><span class="settings-icon">◌</span><div><h2>الحركة والتأثيرات</h2><p>تحكم في الحركات الانتقالية والمؤثرات الزخرفية.</p></div></div>
+<label class="settings-toggle" for="reduceMotionToggle"><span><strong>تقليل الحركة</strong><small>إيقاف الحركات غير الضرورية والانتقالات المتحركة.</small></span><input id="reduceMotionToggle" type="checkbox"><i aria-hidden="true"></i></label>
+<p class="settings-note">إذا كان جهازك مضبوطاً على تقليل الحركة، سيحترم الموقع إعداد النظام أيضاً.</p>
+</section>
+<section class="settings-panel settings-info"><div class="settings-panel-head"><span class="settings-icon">⌘</span><div><h2>بيانات الموقع</h2><p>معلومات عن حفظ التفضيلات والبيانات.</p></div></div>
+<div class="settings-info-row"><span>مكان حفظ التفضيلات</span><strong>هذا المتصفح فقط</strong></div><div class="settings-info-row"><span>بيانات المشاريع المخصصة</span><strong>محفوظة محلياً</strong></div><div class="settings-info-row"><span>المزامنة السحابية</span><strong>غير مفعّلة</strong></div>
+</section>
+<section class="settings-panel settings-reset"><div><h2>إعادة ضبط التفضيلات</h2><p>يعيد اللون والحركة إلى الإعدادات الافتراضية، ولا يحذف مشاريعك أو نسخك الاحتياطية.</p></div><button type="button" id="resetSettingsBtn" class="settings-reset-btn">استعادة الافتراضي</button></section>
+</div><p class="settings-saved" id="settingsSaved" role="status" aria-live="polite">تُحفظ التغييرات تلقائياً عند تعديلها.</p>
+</section>
 <section class="view" id="detail"><div id="detailContent"></div></section>
 </main>
 <footer><span>© 2026 WAEL HUB · PERSONAL DIGITAL SPACE</span><span>كل مشاريعك في مكان واحد ✦</span></footer>
@@ -524,9 +563,24 @@ $("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({version:1,project
 function restoreRoute(){
  const raw=location.hash.replace(/^#/,"");
  if(raw.startsWith("detail=")){let id="";try{id=decodeURIComponent(raw.slice(7))}catch{}if(projects.some(p=>p.id===id)){showDetail(id,false);return}}
- if(["main","side","home"].includes(raw)){go(raw,false);return}
+ if(["main","side","home","settings"].includes(raw)){go(raw,false);return}
  go("home",false);
 }
 window.addEventListener("hashchange",restoreRoute);
+function applyHubPreferences(){
+ let prefs={accent:"blue",reduceMotion:false};
+ try{const saved=JSON.parse(localStorage.getItem("wael-hub-preferences-v1")||"{}");if(saved&&typeof saved==="object"){if(["blue","violet","mint"].includes(saved.accent))prefs.accent=saved.accent;prefs.reduceMotion=saved.reduceMotion===true}}catch{}
+ document.body.dataset.accent=prefs.accent;document.body.classList.toggle("user-reduce-motion",prefs.reduceMotion);
+ $("accentSelect").value=prefs.accent;$("reduceMotionToggle").checked=prefs.reduceMotion;
+}
+function saveHubPreferences(){
+ const prefs={accent:$("accentSelect").value,reduceMotion:$("reduceMotionToggle").checked};
+ try{localStorage.setItem("wael-hub-preferences-v1",JSON.stringify(prefs));document.body.dataset.accent=prefs.accent;document.body.classList.toggle("user-reduce-motion",prefs.reduceMotion);$("settingsSaved").textContent="تم حفظ تفضيلاتك على هذا الجهاز."}
+ catch{$("settingsSaved").textContent="تعذر حفظ التفضيلات؛ تحقق من إعدادات تخزين الموقع."}
+}
+$("accentSelect").addEventListener("change",saveHubPreferences);
+$("reduceMotionToggle").addEventListener("change",saveHubPreferences);
+$("resetSettingsBtn").addEventListener("click",()=>{if(!confirm("إعادة المظهر والحركة إلى الإعدادات الافتراضية؟ لن تتأثر مشاريعك."))return;try{localStorage.removeItem("wael-hub-preferences-v1")}catch{}$("accentSelect").value="blue";$("reduceMotionToggle").checked=false;saveHubPreferences();$("settingsSaved").textContent="تمت استعادة الإعدادات الافتراضية."});
+applyHubPreferences();
 renderProjects();renderSide();renderOverview();restoreRoute();
 </script></body></html>
