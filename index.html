@@ -16,7 +16,7 @@
 .topbar{height:76px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);border-bottom:1px solid var(--line);background:#090d16df;backdrop-filter:blur(18px)}
 .brand{display:flex;align-items:center;gap:12px;direction:ltr;font:800 14px Manrope;letter-spacing:.13em}.brandmark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#7ca9ff,#7561d8);box-shadow:0 7px 25px #7c8fff40;color:#08101d;font-size:20px}.brand small{display:block;color:#8492a8;font-size:8px;letter-spacing:.22em;margin-top:3px}
 .nav{display:flex;gap:7px;align-items:center}.nav button,.iconbtn{border:0;background:transparent;color:#9eabc0;padding:10px 13px;border-radius:12px;font-size:12px;cursor:pointer}.nav button:hover,.nav button.active{background:#ffffff0c;color:#fff}.top-actions{display:flex;gap:8px}.primary{border:1px solid #92b3ff66;background:linear-gradient(120deg,#7ca9ff,#9e91ff);color:#0b1220;padding:11px 16px;border-radius:12px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 8px 25px #728bff24}.secondary{border:1px solid var(--line);background:#ffffff08;color:#dbe4f4;padding:10px 14px;border-radius:12px;font-size:12px;cursor:pointer}
-main{max-width:1440px;margin:auto;padding:0 clamp(18px,5vw,76px)}.view{display:none;animation:enter .35s ease}.view.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main{max-width:1440px;margin:auto;padding:0 clamp(18px,5vw,76px)}.view{display:none;animation:enter .32s cubic-bezier(.2,.7,.2,1)}.view.active{display:block;view-transition-name:hub-page}@keyframes enter{from{opacity:0;transform:translateY(9px);filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}::view-transition-old(hub-page){animation:hub-out .16s ease both}::view-transition-new(hub-page){animation:hub-in .28s cubic-bezier(.2,.7,.2,1) both}@keyframes hub-out{to{opacity:0;transform:translateY(-5px)}}@keyframes hub-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hero{position:relative;min-height:580px;margin:30px 0 68px;border:1px solid #a8bdff25;border-radius:30px;overflow:hidden;background:linear-gradient(110deg,#121b2d 0%,#111b2d 45%,#1b1b37 100%);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:clamp(28px,6vw,82px);isolation:isolate}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(90deg,transparent,#000)}
 .hero-copy{position:relative;z-index:2}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a9c3ff;font-size:11px;font-weight:600;letter-spacing:.06em}.pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
@@ -45,12 +45,12 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 @media(max-width:620px){.topbar{height:66px;padding:0 15px}.nav{display:flex;position:fixed;bottom:12px;left:12px;right:12px;z-index:30;justify-content:space-around;background:#101827ed;border:1px solid var(--line);border-radius:16px;padding:5px;backdrop-filter:blur(14px);box-shadow:0 12px 35px #0008}.nav button{flex:1;padding:11px 5px;font-size:10px}.top-actions .secondary{display:inline-flex;padding:10px;font-size:0;align-items:center;justify-content:center;min-width:38px}.top-actions .secondary::before{content:"⌕";font-size:20px;line-height:1}main{padding:0 15px}.hero{margin:15px 0 52px;min-height:650px;padding:28px 22px;align-items:start}.hero h1{font-size:49px}.hero p{font-size:12px}.visual{width:100%;height:260px;left:0;bottom:-24px;opacity:.6;transform:scale(.8)}.orb{width:220px;height:220px}.ring{width:300px;height:115px}.ring.r2{width:340px;height:160px}.section{margin-bottom:58px}.section-head{align-items:start;flex-direction:column}.category-grid,.project-grid,.side-grid{grid-template-columns:1fr}.category-card{min-height:220px}.category-card:last-child{grid-column:auto}.category-card .art{width:165px;height:165px}.toolbar{align-items:stretch;flex-direction:column}.detail-sections{grid-template-columns:1fr}.detail-hero{margin-top:18px}footer{flex-direction:column;padding-bottom:90px}}
 @media(max-width:900px){.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-stat>i{display:none}}
 @media(max-width:620px){.hub-overview{margin:-18px 0 55px;padding:18px 15px}.overview-intro{gap:7px}.overview-intro strong{font-size:14px}.overview-intro small{flex-basis:100%;line-height:1.7}.overview-stats{gap:8px}.overview-stat{padding:12px 9px;gap:8px}.overview-icon{flex-basis:32px;width:32px;height:32px;border-radius:10px;font-size:15px}.overview-stat strong{font-size:22px}.overview-stat small{font-size:9px}.overview-footer{gap:11px;flex-wrap:wrap}.overview-progress{flex-basis:100%;max-width:none;margin:2px 0 0}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(hub-page),::view-transition-new(hub-page){animation:none!important}.view{animation:none!important}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body><div class="shell">
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a><header class="topbar"><a class="brand" href="#home" aria-label="Wael Hub"><span class="brandmark">✦</span><span>WAEL HUB<small>PERSONAL DIGITAL SPACE</small></span></a>
-<nav class="nav" aria-label="التنقل الرئيسي"><button class="active" data-go="home">الرئيسية</button><button data-go="main">المشاريع الرئيسية</button><button data-go="side">المشاريع الجانبية</button></nav>
+<nav class="nav" aria-label="التنقل الرئيسي"><button class="active" data-go="home" aria-controls="home" aria-current="page">الرئيسية</button><button data-go="main" aria-controls="main">المشاريع الرئيسية</button><button data-go="side" aria-controls="side">المشاريع الجانبية</button></nav>
 <div class="top-actions"><button class="secondary" id="searchJump" aria-label="بحث في جميع المشاريع" title="بحث في جميع المشاريع">⌕ بحث</button><button class="primary" id="addBtn">＋ إضافة مشروع</button></div></header>
 <main id="main-content" tabindex="-1">
 <section class="view active" id="home">
@@ -110,7 +110,26 @@ function normalizeSideProjects(list){
 }
 try{customSide=normalizeSideProjects(JSON.parse(localStorage.getItem("wael-hub-side-v2")||"[]"))}catch{customSide=[]}
 const $=id=>document.getElementById(id);let sideFilter="all";
-function go(id,updateHash=true){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav [data-go]").forEach(b=>{let active=b.dataset.go===(id==="detail"?"main":id);b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.scrollTo({top:0,behavior:"smooth"});if(updateHash){let next=id==="home"?"#home":"#"+id;if(location.hash!==next)location.hash=next}}
+function go(id,updateHash=true){
+ const applyView=()=>{
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
+  document.querySelectorAll(".nav [data-go]").forEach(b=>{
+   const active=b.dataset.go===(id==="detail"?"main":id);
+   b.classList.toggle("active",active);
+   if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+  $("main-content").focus({preventScroll:true});
+ };
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!reduced&&typeof document.startViewTransition==="function"){
+  document.startViewTransition(applyView);
+ }else applyView();
+ if(updateHash){
+  const next=id==="home"?"#home":"#"+id;
+  if(location.hash!==next)location.hash=next;
+ }
+}
 function art(tone,symbol){let col=tone==="purple"?"#c4a1ff":tone==="green"?"#70dfcf":"#9dbaff";return '<svg viewBox="0 0 280 165" fill="none" aria-hidden="true"><circle cx="140" cy="83" r="58" stroke="'+col+'" stroke-opacity=".28"/><circle cx="140" cy="83" r="43" stroke="'+col+'" stroke-opacity=".55" stroke-dasharray="5 7"/><rect x="102" y="47" width="76" height="67" rx="15" fill="'+col+'" fill-opacity=".12" stroke="'+col+'" stroke-opacity=".75"/><path d="M118 68h44M118 80h34M118 92h23" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/><circle cx="140" cy="83" r="76" stroke="'+col+'" stroke-opacity=".18" stroke-dasharray="2 8"/><text x="140" y="137" text-anchor="middle" fill="'+col+'" font-family="Manrope" font-size="10" letter-spacing="3">'+symbol+'</text></svg>'}
 function projectCard(p){return '<article class="project"><div class="project-art '+p.tone+'">'+art(p.tone,p.symbol)+'</div><div class="project-body"><div class="project-meta"><span class="pill">'+(p.type==="education"?"تعليمي":"ترفيهي")+'</span><span class="status '+(p.url?"":"build")+'">'+p.status+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><div class="project-foot"><button data-detail="'+p.id+'">استكشف المشروع ←</button>'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">فتح النظام ↗</a>':'<span class="disabled">لا يوجد رابط تشغيل</span>')+'</div></div></article>'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
