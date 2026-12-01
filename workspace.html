@@ -1497,6 +1497,7 @@ function showSideDetail(id,updateHash=true){
  const p=starterSide.concat(customSide).find(x=>x.id===id);if(!p)return;
  rememberRecentProject(id,"side");
  const kind=p.cat==="school"?"مشروع تعليمي":"أداة مستقلة";
+ const state=p.url?"رابط تشغيل مسجل":p.sourceUrl?"مصدر GitHub فقط":"لا يوجد رابط مسجل";
  $("detailContent").innerHTML='<div class="side-profile-wrap"><section class="side-profile-hero"><button type="button" class="back" data-go="side">← العودة للمشاريع الجانبية</button><div class="section-tag" style="margin-top:25px;color:#8ee0d4">SIDE PROJECT / PROFILE</div><h1>'+esc(p.name)+'</h1><p>'+esc(p.desc)+'</p><div class="side-profile-tags"><span class="side-profile-tag">مشروع جانبي</span><span class="side-profile-tag">'+kind+'</span><span class="side-profile-tag">'+state+'</span></div><div class="side-profile-links">'+(p.url?'<a class="side-profile-link" href="'+esc(p.url)+'" target="_blank" rel="noopener">فتح رابط التشغيل ↗</a>':'')+(p.sourceUrl?'<a class="side-profile-link source" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener">فتح مصدر GitHub ↗</a>':'')+'</div></section>'+projectProfileDashboard(p,"side")+projectWorkspace(p,"side")+projectNavigation(p,"side")+'</div>';
  if(updateHash){const next="#detail=side:"+encodeURIComponent(id);if(location.hash!==next)location.hash=next}
  go("detail",false)
