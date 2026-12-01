@@ -16,23 +16,42 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - uses: actions/checkout@v4
-      - name: Validate separate pages and navigation
+      - name: Validate page structure, navigation, and workspace script
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          for name in ["index.html", "projects.html", "tools.html", "workspace.html"]:
-              p = Path(name)
-              if not p.exists():
+          import re
+
+          names = ["index.html", "projects.html", "tools.html", "workspace.html"]
+          pages = {}
+          for name in names:
+              path = Path(name)
+              if not path.is_file():
                   raise SystemExit(f"Missing page: {name}")
-              html = p.read_text(encoding="utf-8")
-              if "<html" not in html or "<h1" not in html or "Wael Hub" not in html:
-                  raise SystemExit(f"Invalid page structure: {name}")
-          home = Path("index.html").read_text(encoding="utf-8")
+              html = path.read_text(encoding="utf-8")
+              if "<html" not in html.lower() or not re.search(r"<h1\\b", html, re.I):
+                  raise SystemExit(f"Invalid HTML structure: {name}")
+              if "Wael Hub" not in html:
+                  raise SystemExit(f"Missing site title/brand: {name}")
+              ids = re.findall(r'\\bid=["\\']([^"\\']+)["\\']', html)
+              duplicates = sorted({value for value in ids if ids.count(value) > 1})
+              if duplicates:
+                  raise SystemExit(f"Duplicate IDs in {name}: " + ", ".join(duplicates))
+              pages[name] = html
+
           for link in ["projects.html", "tools.html", "workspace.html"]:
-              if link not in home:
-                  raise SystemExit(f"Missing home navigation link: {link}")
-          print("Four independent HTML pages and home navigation validated.")
+              if not re.search(r'href=["\\']' + re.escape(link) + r'(?:#[^"\\']*)?["\\']', pages["index.html"]):
+                  raise SystemExit(f"Missing homepage navigation link: {link}")
+
+          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", pages["workspace.html"], re.S | re.I)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline workspace script, found {len(scripts)}")
+          Path("/tmp/wael-hub-workspace.js").write_text(scripts[0], encoding="utf-8")
+          if 'id="manager"' not in pages["workspace.html"]:
+              raise SystemExit("Workspace manager destination is missing")
+          print("Page structure, unique IDs, navigation, and workspace script extraction passed.")
           PY
+          node --check /tmp/wael-hub-workspace.js
           node --check scripts/browser-smoke.mjs
       - name: Install isolated browser-test dependency
         run: npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
