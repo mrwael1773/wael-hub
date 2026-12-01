@@ -70,6 +70,7 @@ try {
       if (!metrics.hasHeading || metrics.linkCount < 2) {
         throw new Error(`${path} is missing its heading or navigation at ${width}px`);
       }
+      }
     }
   }
 
