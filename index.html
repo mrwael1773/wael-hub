@@ -95,6 +95,43 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 .notification-empty{padding:35px 15px;text-align:center;color:var(--muted);font-size:11px;line-height:2}
 .notification-panel-foot{padding:12px 18px;border-top:1px solid var(--line);color:#75839a;font-size:9px;line-height:1.8}
 @media(max-width:620px){.notification-layer{padding:max(74px,calc(env(safe-area-inset-top) + 70px)) 10px max(86px,calc(env(safe-area-inset-bottom) + 78px));justify-content:center}.notification-panel{max-height:100%;border-radius:18px}.notification-trigger{width:38px;height:38px}.top-actions{align-items:center}}
+/* Activity timeline */
+.activity-trigger{font-size:22px;font-weight:700}
+.activity-hero{margin-bottom:22px}
+.activity-hero-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.activity-local-label{display:inline-flex;align-items:center;gap:8px;color:#8cd9c6;font-size:10px}
+.activity-local-label i{width:7px;height:7px;border-radius:50%;background:#70dfcf;box-shadow:0 0 12px #70dfcf88}
+.activity-clear{border:1px solid #ffb18a44;border-radius:10px;padding:9px 13px;background:#ffb18a0b;color:#ffbd99;font-size:10px;font-weight:700;cursor:pointer}
+.activity-dashboard{max-width:1120px;margin:0 auto 55px}
+.activity-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.activity-metrics article{padding:17px 19px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#17243a,#101a29);display:flex;flex-direction:column;gap:9px}
+.activity-metrics article span{font-size:10px;color:var(--muted)}
+.activity-metrics article strong{font:700 25px Manrope;color:#eaf1ff}
+.activity-board{border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#121e30,#0d1522);overflow:hidden}
+.activity-board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:22px 23px 18px;border-bottom:1px solid var(--line)}
+.activity-board-head h2{font-size:19px;margin:7px 0 4px}
+.activity-board-head p{font-size:10px;color:var(--muted);margin:0}
+.activity-search{width:min(270px,48%);display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:#ffffff06;padding:0 11px;color:#a8bad4}
+.activity-search input{width:100%;min-width:0;height:38px;border:0;outline:0;background:transparent;color:#e8efff;font:inherit;font-size:10px}
+.activity-filters{display:flex;gap:7px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line)}
+.activity-filters button{padding:7px 13px;border:1px solid var(--line);border-radius:9px;background:#ffffff05;color:#aab7ca;font-size:10px;cursor:pointer}
+.activity-filters button.active{background:#8daeff1c;border-color:#8daeff66;color:#c6d8ff}
+.activity-timeline{padding:8px 22px 20px}
+.activity-day{padding-top:19px}
+.activity-day-title{display:flex;align-items:center;gap:10px;color:#8fa3bf;font-size:10px;font-weight:700;margin-bottom:8px}
+.activity-day-title:after{content:"";height:1px;flex:1;background:#ffffff12}
+.activity-entry{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 9px;border-bottom:1px solid #ffffff0b}
+.activity-entry:last-child{border-bottom:0}
+.activity-entry-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#8eafff18;color:#a9c3ff;font-size:15px}
+.activity-entry.create .activity-entry-icon{background:#70dfcf18;color:#80dfce}
+.activity-entry.delete .activity-entry-icon{background:#ffad8a18;color:#ffb997}
+.activity-entry.data .activity-entry-icon{background:#b49aff18;color:#c7b3ff}
+.activity-entry-copy strong{display:block;font-size:11px;margin:1px 0 5px}
+.activity-entry-copy p{font-size:10px;color:#9eacc0;line-height:1.8;margin:0}
+.activity-entry time{font-size:9px;color:#73839b;white-space:nowrap;padding-top:3px}
+.activity-empty{padding:38px 15px;text-align:center;color:var(--muted);font-size:11px;line-height:2}
+.activity-privacy-note{margin:13px 3px;color:#74839a;font-size:9px;line-height:1.9}
+@media(max-width:650px){.activity-metrics{gap:7px}.activity-metrics article{padding:13px 11px}.activity-metrics article span{font-size:9px;line-height:1.5}.activity-metrics article strong{font-size:21px}.activity-board-head{align-items:stretch;flex-direction:column;padding:18px 15px}.activity-search{width:100%}.activity-filters{padding:12px 14px;gap:6px}.activity-filters button{padding:7px 10px}.activity-timeline{padding:6px 13px 16px}.activity-entry{grid-template-columns:34px minmax(0,1fr);gap:9px;padding:13px 4px}.activity-entry time{grid-column:2;padding:0}.activity-entry-icon{width:31px;height:31px}.activity-hero-actions{align-items:flex-start;flex-direction:column}}
 /* Project detail experience */
 .detail-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:15px;margin:0 0 27px}
 .detail-panel{position:relative;overflow:hidden;padding:21px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#17243a,#111a29)}
@@ -379,7 +416,7 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 <body><div class="shell">
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a><header class="topbar"><a class="brand" href="#home" aria-label="Wael Hub"><span class="brandmark">✦</span><span>WAEL HUB<small>PERSONAL DIGITAL SPACE</small></span></a>
 <nav class="nav" aria-label="التنقل الرئيسي"><button class="active" data-go="home" aria-controls="home" aria-current="page">الرئيسية</button><button data-go="main" aria-controls="main">المشاريع الرئيسية</button><button data-go="side" aria-controls="side">المشاريع الجانبية</button><button data-go="settings" aria-controls="settings">الإعدادات</button></nav>
-<div class="top-actions"><button class="secondary" id="searchJump" aria-label="بحث في جميع المشاريع" title="بحث في جميع المشاريع">⌕ بحث</button><button class="notification-trigger" id="notificationBtn" type="button" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">🔔</span><i id="notificationBadge" hidden>0</i></button><button class="primary" id="addBtn">＋ إضافة مشروع</button></div></header>
+<div class="top-actions"><button class="secondary" id="searchJump" aria-label="بحث في جميع المشاريع" title="بحث في جميع المشاريع">⌕ بحث</button><button class="notification-trigger" id="notificationBtn" type="button" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">🔔</span><i id="notificationBadge" hidden>0</i></button><button class="notification-trigger activity-trigger" id="activityJump" type="button" aria-label="سجل النشاط" title="سجل النشاط">◷</button><button class="primary" id="addBtn">＋ إضافة مشروع</button></div></header>
 <main id="main-content" tabindex="-1">
 <section class="view active" id="home">
 <div class="hero"><div class="hero-copy"><div class="eyebrow"><i class="pulse"></i> مساحة وائل الرقمية</div><h1>كل مشاريعك.<br><span>عالم واحد.</span></h1><p>بوابتك الشخصية إلى الأنظمة التي تبنيها، والألعاب التي تطورها، والأدوات والتجارب التي تصنعها. كل شيء مرتب في مكان واحد.</p><div class="hero-actions"><button class="primary" data-go="main">استكشف المشاريع الرئيسية ↙</button><button class="secondary" data-go="side">تصفح المشاريع الجانبية</button></div></div>
@@ -439,6 +476,14 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 <section class="settings-panel settings-reset"><div><h2>إعادة ضبط التفضيلات</h2><p>يعيد اللون والحركة إلى الإعدادات الافتراضية، ولا يحذف مشاريعك أو نسخك الاحتياطية.</p></div><button type="button" id="resetSettingsBtn" class="settings-reset-btn">استعادة الافتراضي</button></section>
 </div><p class="settings-saved" id="settingsSaved" role="status" aria-live="polite">تُحفظ التغييرات تلقائياً عند تعديلها.</p>
 </section>
+<section class="view" id="activity">
+<div class="detail-hero settings-hero activity-hero"><button class="back" data-go="home">← الرئيسية</button><div class="section-tag" style="margin-top:25px;color:#9bbaff">WAEL HUB / ACTIVITY LOG</div><h1>سجل النشاط</h1><p>خط زمني يوثق التغييرات التي حدثت فعلياً داخل مكتبتك، مع إمكانية البحث والتصفية ومراجعة التفاصيل.</p><div class="activity-hero-actions"><span class="activity-local-label"><i></i> سجل محلي على هذا الجهاز</span><button id="clearActivityBtn" type="button" class="activity-clear">مسح سجل النشاط</button></div></div>
+<div class="activity-dashboard"><div class="activity-metrics"><article><span>إجمالي العمليات المسجلة</span><strong id="activityTotal">0</strong></article><article><span>آخر 7 أيام</span><strong id="activityWeek">0</strong></article><article><span>آخر عملية</span><strong id="activityLatest">—</strong></article></div>
+<section class="activity-board"><header class="activity-board-head"><div><span class="section-tag">TIMELINE / HISTORY</span><h2>رحلة مشاريعك</h2><p id="activityResultCount">كل الأحداث المسجلة في Wael Hub.</p></div><label class="activity-search"><span>⌕</span><input id="activitySearch" type="search" placeholder="ابحث في سجل النشاط" autocomplete="off"></label></header>
+<div class="activity-filters" id="activityFilters"><button type="button" class="active" data-activity-filter="all">الكل</button><button type="button" data-activity-filter="create">إضافة</button><button type="button" data-activity-filter="edit">تعديل</button><button type="button" data-activity-filter="delete">حذف</button><button type="button" data-activity-filter="data">استيراد وتصدير</button></div>
+<div class="activity-timeline" id="activityTimeline" aria-live="polite"></div></section>
+<p class="activity-privacy-note">يُحفظ السجل في تخزين المتصفح فقط. لا تتم مشاركة النشاط أو مزامنته مع خادم خارجي. يحتفظ Wael Hub بآخر 40 عملية كحد أقصى.</p></div>
+</section>
 <section class="view" id="detail"><div id="detailContent"></div></section>
 </main>
 <footer><span>© 2026 WAEL HUB · PERSONAL DIGITAL SPACE</span><span>كل مشاريعك في مكان واحد ✦</span></footer>
@@ -496,6 +541,38 @@ function renderNotifications(){
  $("notificationSummary").textContent=unread?unread+" تنبيهات تحتاج مراجعتك أو اطّلاعك.":"كل التنبيهات الحالية تمت مراجعتها.";
  $("notificationList").innerHTML=items.length?items.map(n=>'<article class="notification-item '+(n.kind==="warning"?"warning":n.kind==="success"?"success":"")+' '+(!seen.includes(n.id)?"unread":"")+'"><span class="notification-symbol">'+(n.kind==="warning"?"!":n.kind==="success"?"✓":"✦")+'</span><div class="notification-copy"><strong>'+esc(n.title)+'</strong><p>'+esc(n.description)+'</p><small>'+(n.time?new Date(n.time).toLocaleString("ar-SA",{dateStyle:"medium",timeStyle:"short"}):"حالة حالية")+'</small><button type="button" data-notification-go="'+esc(n.destination||"home")+'" data-notification-id="'+esc(n.id)+'">'+esc(n.action||"عرض")+' ←</button></div></article>').join(""):'<div class="notification-empty">لا توجد إشعارات حالياً</div>';
 }
+let activityFilter="all";
+function activityKind(n){
+ const title=n.title||"";
+ if(title.includes("إضافة مشروع"))return "create";
+ if(title.includes("تحديث مشروع"))return "edit";
+ if(title.includes("حذف مشروع"))return "delete";
+ if(title.includes("استيراد")||title.includes("تصدير"))return "data";
+ return "other";
+}
+function activityDateLabel(timestamp){
+ const d=new Date(timestamp),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),day=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ const diff=Math.round((today-day)/86400000);
+ if(diff===0)return "اليوم";
+ if(diff===1)return "أمس";
+ return d.toLocaleDateString("ar-SA",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+function renderActivity(){
+ const log=readNotificationLog(),query=$("activitySearch").value.trim().toLowerCase();
+ const now=Date.now(),week=log.filter(n=>now-n.time<=7*86400000&&n.time<=now).length;
+ const filtered=log.filter(n=>(activityFilter==="all"||activityKind(n)===activityFilter)&&((n.title+" "+n.description).toLowerCase().includes(query)));
+ $("activityTotal").textContent=log.length;
+ $("activityWeek").textContent=week;
+ $("activityLatest").textContent=log.length?new Date(log[0].time).toLocaleTimeString("ar-SA",{hour:"2-digit",minute:"2-digit"}):"—";
+ $("activityResultCount").textContent="عرض "+filtered.length+" من "+log.length+" عملية مسجلة";
+ const groups={};filtered.forEach(n=>{const key=activityDateLabel(n.time);(groups[key]||(groups[key]=[])).push(n)});
+ const symbols={create:"＋",edit:"✎",delete:"×",data:"⇅",other:"✦"};
+ $("activityTimeline").innerHTML=filtered.length?Object.entries(groups).map(([day,events])=>'<section class="activity-day"><h3 class="activity-day-title">'+esc(day)+'</h3>'+events.map(n=>{const kind=activityKind(n);return '<article class="activity-entry '+kind+'"><span class="activity-entry-icon">'+symbols[kind]+'</span><div class="activity-entry-copy"><strong>'+esc(n.title)+'</strong><p>'+esc(n.description)+'</p></div><time datetime="'+new Date(n.time).toISOString()+'">'+new Date(n.time).toLocaleTimeString("ar-SA",{hour:"2-digit",minute:"2-digit"})+'</time></article>'}).join("")+'</section>').join(""):'<div class="activity-empty">'+(log.length?"لا توجد نتائج تطابق البحث أو التصفية.":"لا يوجد نشاط مسجل بعد. ستظهر هنا عملياتك الحقيقية عند إضافة مشروع أو تعديله أو حذفِه أو استيراد نسخة.")+'</div>';
+}
+$("activityJump").addEventListener("click",()=>{renderActivity();go("activity")});
+$("activitySearch").addEventListener("input",renderActivity);
+$("activityFilters").addEventListener("click",e=>{const b=e.target.closest("[data-activity-filter]");if(!b)return;activityFilter=b.dataset.activityFilter;$("activityFilters").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));renderActivity()});
+$("clearActivityBtn").addEventListener("click",()=>{if(!readNotificationLog().length)return;if(!confirm("مسح سجل النشاط المحلي بالكامل؟ لن يتم حذف مشاريعك أو إعداداتك."))return;try{localStorage.removeItem(NOTIFICATION_KEY)}catch{}renderActivity();renderNotifications()});
 function openNotifications(){renderNotifications();$("notificationLayer").hidden=false;$("notificationBtn").setAttribute("aria-expanded","true");$("closeNotifications").focus()}
 function closeNotifications(){$("notificationLayer").hidden=true;$("notificationBtn").setAttribute("aria-expanded","false");$("notificationBtn").focus()}
 $("notificationBtn").addEventListener("click",openNotifications);
@@ -621,11 +698,11 @@ document.addEventListener("keydown",e=>{
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
  }
 });function resetProjectForm(){editingId=null;$("projectForm").reset();$("formTitle").textContent="إضافة مشروع جانبي";$("saveProject").textContent="إضافة";$("modal").classList.remove("show");$("addBtn").focus()} $("addBtn").onclick=()=>{resetProjectForm();$("modal").classList.add("show");$("pName").focus()};$("cancel").onclick=resetProjectForm;$("modal").onclick=e=>{if(e.target===$("modal"))resetProjectForm()};
-$("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({version:1,projects:customSide},null,2)],{type:"application/json"});let url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download="wael-hub-backup.json";a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)};$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());let list=Array.isArray(data)?data:data.projects;if(!Array.isArray(list))throw Error();if(!confirm("سيتم استبدال قائمة مشاريعك الجانبية المخصصة بالنسخة المستوردة ("+list.length+" مشروع). هل تريد المتابعة؟")){e.target.value="";return;}customSide=normalizeSideProjects(list);localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));recordHubEvent("تم استيراد نسخة المشاريع","تم استيراد "+customSide.length+" مشروعاً من ملف النسخة الاحتياطية.","success","side");renderSide();renderOverview();alert("تم استيراد المشاريع بنجاح")}catch{alert("ملف النسخة الاحتياطية غير صالح")}e.target.value=""};$("projectForm").onsubmit=e=>{e.preventDefault();let url=$("pUrl").value.trim();if(url){try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw new Error()}catch{alert("أدخل رابطاً صحيحاً يبدأ بـ https:// أو http://");return}}if(editingId){const changedName=$("pName").value.trim();customSide=customSide.map(x=>x.id===editingId?{...x,name:changedName,desc:$("pDesc").value.trim(),url,cat:$("pCat").value,status:url?"تمت إضافة الرابط":"الرابط غير متاح"}:x);recordHubEvent("تم تحديث مشروع","تم حفظ تعديلات مشروع «"+changedName+"».","info","side")}else{const addedName=$("pName").value.trim();customSide.push({id:"custom-"+Date.now(),name:addedName,desc:$("pDesc").value.trim(),url,cat:$("pCat").value,status:url?"تمت إضافة الرابط":"الرابط غير متاح",symbol:"✦",custom:true});recordHubEvent("تمت إضافة مشروع جديد","أُضيف مشروع «"+addedName+"» إلى مكتبتك الجانبية.","success","side")}editingId=null;localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));renderOverview();$("projectForm").reset();$("formTitle").textContent="إضافة مشروع جانبي";$("saveProject").textContent="إضافة";$("modal").classList.remove("show");renderSide();go("side")};
+$("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({version:1,projects:customSide},null,2)],{type:"application/json"});let url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download="wael-hub-backup.json";a.style.display="none";document.body.appendChild(a);a.click();a.remove();recordHubEvent("تم تصدير نسخة احتياطية","تم تنزيل ملف نسخة احتياطية من "+customSide.length+" مشروعاً جانبياً.","success","side");setTimeout(()=>URL.revokeObjectURL(url),1500)};$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());let list=Array.isArray(data)?data:data.projects;if(!Array.isArray(list))throw Error();if(!confirm("سيتم استبدال قائمة مشاريعك الجانبية المخصصة بالنسخة المستوردة ("+list.length+" مشروع). هل تريد المتابعة؟")){e.target.value="";return;}customSide=normalizeSideProjects(list);localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));recordHubEvent("تم استيراد نسخة المشاريع","تم استيراد "+customSide.length+" مشروعاً من ملف النسخة الاحتياطية.","success","side");renderSide();renderOverview();alert("تم استيراد المشاريع بنجاح")}catch{alert("ملف النسخة الاحتياطية غير صالح")}e.target.value=""};$("projectForm").onsubmit=e=>{e.preventDefault();let url=$("pUrl").value.trim();if(url){try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw new Error()}catch{alert("أدخل رابطاً صحيحاً يبدأ بـ https:// أو http://");return}}if(editingId){const changedName=$("pName").value.trim();customSide=customSide.map(x=>x.id===editingId?{...x,name:changedName,desc:$("pDesc").value.trim(),url,cat:$("pCat").value,status:url?"تمت إضافة الرابط":"الرابط غير متاح"}:x);recordHubEvent("تم تحديث مشروع","تم حفظ تعديلات مشروع «"+changedName+"».","info","side")}else{const addedName=$("pName").value.trim();customSide.push({id:"custom-"+Date.now(),name:addedName,desc:$("pDesc").value.trim(),url,cat:$("pCat").value,status:url?"تمت إضافة الرابط":"الرابط غير متاح",symbol:"✦",custom:true});recordHubEvent("تمت إضافة مشروع جديد","أُضيف مشروع «"+addedName+"» إلى مكتبتك الجانبية.","success","side")}editingId=null;localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));renderOverview();$("projectForm").reset();$("formTitle").textContent="إضافة مشروع جانبي";$("saveProject").textContent="إضافة";$("modal").classList.remove("show");renderSide();go("side")};
 function restoreRoute(){
  const raw=location.hash.replace(/^#/,"");
  if(raw.startsWith("detail=")){let id="";try{id=decodeURIComponent(raw.slice(7))}catch{}if(projects.some(p=>p.id===id)){showDetail(id,false);return}}
- if(["main","side","home","settings"].includes(raw)){go(raw,false);return}
+ if(["main","side","home","settings","activity"].includes(raw)){go(raw,false);return}
  go("home",false);
 }
 window.addEventListener("hashchange",restoreRoute);
