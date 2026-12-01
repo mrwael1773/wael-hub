@@ -1399,7 +1399,8 @@ function go(id,updateHash=true){
  const applyView=()=>{
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
   document.querySelectorAll(".nav [data-go]").forEach(b=>{
-   const active=b.dataset.go===(id==="detail"?"main":id);
+   const detailSection=id==="detail"&&document.querySelector("#detailContent .side-profile-wrap")?"side":"main";
+   const active=b.dataset.go===(id==="detail"?detailSection:id);
    b.classList.toggle("active",active);
    if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
