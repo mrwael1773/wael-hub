@@ -34,7 +34,8 @@ jobs:
                   raise SystemExit(f"Invalid HTML structure: {name}")
               if "Wael Hub" not in html:
                   raise SystemExit(f"Missing site title/brand: {name}")
-              ids = re.findall(r"""id=["']([^"']+)["']""", html)
+              markup = re.sub(r"<script\\b[^>]*>[\\s\\S]*?</script>", "", html, flags=re.I)
+              ids = re.findall(r"""id=["']([^"']+)["']""", markup)
               duplicates = sorted({value for value in ids if ids.count(value) > 1})
               if duplicates:
                   raise SystemExit(f"Duplicate IDs in {name}: " + ", ".join(duplicates))
