@@ -73,6 +73,19 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 .detail-hero.detail-cosmic+.detail-overview .detail-panel .panel-kicker{color:#c8aaff}
 .detail-hero.detail-world+.detail-overview .detail-panel .panel-kicker{color:#75dfd1}
 @media(max-width:700px){.detail-overview{grid-template-columns:1fr}.detail-sections{grid-template-columns:1fr}.detail-section-head{align-items:start;flex-direction:column}.detail-tile{min-height:unset;padding:17px}.detail-footnote{margin-top:-34px}}
+/* Main project directory */
+.main-directory{margin:-10px 0 28px;padding:18px;border:1px solid #9dbaff24;border-radius:18px;background:linear-gradient(115deg,#17243a,#131b2c)}
+.main-directory-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.main-directory-top strong{font-size:13px}.main-directory-top small{font-size:10px;color:var(--muted)}
+.main-directory-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.main-search{display:flex;align-items:center;gap:10px;min-width:0;padding:0 13px;border:1px solid #ffffff20;border-radius:12px;background:#080f1b66;color:#a9c3ff}
+.main-search input{width:100%;min-width:0;padding:12px 0;border:0;outline:0;background:none;color:#fff;font-size:11px}
+.main-filterrow{display:flex;gap:7px;flex-wrap:wrap}
+.main-filter{padding:9px 13px;border:1px solid #ffffff1b;border-radius:30px;background:#ffffff06;color:#aab8cc;font-size:10px;cursor:pointer;transition:.2s}
+.main-filter.active{border-color:#9bb8ff66;background:#83aaff18;color:#e3ecff}
+.main-count{margin:12px 2px 0;color:var(--muted);font-size:10px}.main-count strong{color:#dce7f8;font:700 11px Manrope}
+.main-category{transition:opacity .2s}.main-category[hidden]{display:none!important}
+@media(max-width:700px){.main-directory{padding:14px}.main-directory-controls{grid-template-columns:1fr}.main-filterrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.main-filter{padding:9px 5px}}
 </style>
 </head>
 <body><div class="shell">
@@ -101,9 +114,10 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 </div></section>
 <section class="section"><div class="section-head"><div><div class="section-tag">FEATURED</div><h2>مشاريع تستحق الزيارة</h2><p>أبرز الأنظمة والمشاريع في مجموعتك.</p></div><button class="viewall" data-go="main">عرض المشاريع الرئيسية ←</button></div><div class="project-grid" id="featured"></div></section>
 </section>
-<section class="view" id="main"><div class="detail-hero"><button class="back" data-go="home">← الرئيسية</button><div class="section-tag" style="margin-top:25px">MAIN PROJECTS / 01</div><h1>المشاريع الرئيسية</h1><p>مشاريع كبيرة مبنية كنظم متكاملة. تنقسم إلى مشاريع تعليمية ومشاريع ترفيهية، ولكل مشروع صفحة تعرض فكرته وأقسامه الداخلية.</p></div>
-<section class="section"><div class="section-head"><div><div class="section-tag">LEARNING SYSTEMS</div><h2>المشاريع التعليمية</h2><p>منصات وأنظمة هدفها التعلم والتطوير.</p></div></div><div class="project-grid" id="educational"></div></section>
-<section class="section"><div class="section-head"><div><div class="section-tag">GAMES & WORLDS</div><h2>المشاريع الترفيهية</h2><p>ألعاب وعوالم تفاعلية متكاملة.</p></div></div><div class="project-grid" id="entertainment"></div></section></section>
+<section class="view" id="main"><div class="detail-hero"><button class="back" data-go="home">← الرئيسية</button><div class="section-tag" style="margin-top:25px">MAIN PROJECTS / 01</div><h1>المشاريع الرئيسية</h1><p>مشاريع كبيرة مبنية كنظم متكاملة. تنقسم إلى مشاريع تعليمية ومشاريع ترفيهية، ولكل مشروع صفحة تعرض فكرته وأقسامه الداخلية.</p><div class="detail-stats"><div class="detail-stat"><strong>01</strong><small>مشروع تعليمي</small></div><div class="detail-stat"><strong>02</strong><small>مشروعان ترفيهيان</small></div><div class="detail-stat"><strong>03</strong><small>إجمالي المشاريع الرئيسية</small></div></div></div>
+<div class="main-directory"><div class="main-directory-top"><strong>دليل المشاريع</strong><small>ابحث وصنّف للوصول بسرعة</small></div><div class="main-directory-controls"><label class="main-search">⌕ <input id="mainSearch" type="search" placeholder="ابحث باسم المشروع أو وصفه..." aria-label="البحث في المشاريع الرئيسية"></label><div class="main-filterrow" aria-label="تصفية المشاريع الرئيسية"><button class="main-filter active" data-mainfilter="all">الكل</button><button class="main-filter" data-mainfilter="education">تعليمي</button><button class="main-filter" data-mainfilter="entertainment">ترفيهي</button></div></div><p class="main-count" id="mainCount" aria-live="polite"></p></div>
+<section class="section main-category" id="mainEducationSection"><div class="section-head"><div><div class="section-tag">LEARNING SYSTEMS</div><h2>المشاريع التعليمية</h2><p>منصات وأنظمة هدفها التعلم والتطوير.</p></div></div><div class="project-grid" id="educational"></div></section>
+<section class="section main-category" id="mainEntertainmentSection"><div class="section-head"><div><div class="section-tag">GAMES & WORLDS</div><h2>المشاريع الترفيهية</h2><p>ألعاب وعوالم تفاعلية متكاملة.</p></div></div><div class="project-grid" id="entertainment"></div></section></section>
 <section class="view" id="side"><div class="detail-hero" style="background:linear-gradient(120deg,#173332,#13212b 72%,#172c35);border-color:#6ce0cf33"><button class="back" data-go="home">← الرئيسية</button><div class="section-tag" style="margin-top:25px;color:#73dfd0">SIDE PROJECTS / 02</div><h1>المشاريع الجانبية</h1><p>مساحات مستقلة للأدوات والصفحات والتجارب الصغيرة. هنا تجد مشاريع الصف الأول الثانوي وغيرها، دون خلطها بالأنظمة الرئيسية.</p></div>
 <div class="toolbar"><label class="search">⌕ <input id="sideSearch" type="search" placeholder="ابحث في المشاريع الجانبية..." aria-label="البحث في المشاريع الجانبية"></label><div class="filterrow"><button class="filter active" data-sidefilter="all">الكل</button><button class="filter" data-sidefilter="school">الصف الأول الثانوي</button><button class="filter" data-sidefilter="tools">أدوات</button><button class="filter" id="exportBtn">تصدير نسخة</button><button class="filter" id="importBtn">استيراد نسخة</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
 <p class="side-count" id="sideCount" aria-live="polite"></p><div class="side-grid" id="sideItems"></div></section>
@@ -160,7 +174,19 @@ function go(id,updateHash=true){
 function art(tone,symbol){let col=tone==="purple"?"#c4a1ff":tone==="green"?"#70dfcf":"#9dbaff";return '<svg viewBox="0 0 280 165" fill="none" aria-hidden="true"><circle cx="140" cy="83" r="58" stroke="'+col+'" stroke-opacity=".28"/><circle cx="140" cy="83" r="43" stroke="'+col+'" stroke-opacity=".55" stroke-dasharray="5 7"/><rect x="102" y="47" width="76" height="67" rx="15" fill="'+col+'" fill-opacity=".12" stroke="'+col+'" stroke-opacity=".75"/><path d="M118 68h44M118 80h34M118 92h23" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/><circle cx="140" cy="83" r="76" stroke="'+col+'" stroke-opacity=".18" stroke-dasharray="2 8"/><text x="140" y="137" text-anchor="middle" fill="'+col+'" font-family="Manrope" font-size="10" letter-spacing="3">'+symbol+'</text></svg>'}
 function projectCard(p){return '<article class="project"><div class="project-art '+p.tone+'">'+art(p.tone,p.symbol)+'</div><div class="project-body"><div class="project-meta"><span class="pill">'+(p.type==="education"?"تعليمي":"ترفيهي")+'</span><span class="status '+(p.url?"":"build")+'">'+p.status+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><div class="project-foot"><button data-detail="'+p.id+'">استكشف المشروع ←</button>'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">فتح النظام ↗</a>':'<span class="disabled">لا يوجد رابط تشغيل</span>')+'</div></div></article>'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderProjects(){$("featured").innerHTML=projects.slice(0,3).map(projectCard).join("");$("educational").innerHTML=projects.filter(p=>p.type==="education").map(projectCard).join("");$("entertainment").innerHTML=projects.filter(p=>p.type==="entertainment").map(projectCard).join("")}
+let mainFilter="all";
+function renderProjects(){$("featured").innerHTML=projects.slice(0,3).map(projectCard).join("");renderMainDirectory()}
+function renderMainDirectory(){
+ const q=$("mainSearch").value.trim().toLowerCase();
+ const filtered=projects.filter(p=>(mainFilter==="all"||p.type===mainFilter)&&((p.name+" "+p.desc).toLowerCase().includes(q)));
+ const education=filtered.filter(p=>p.type==="education");
+ const entertainment=filtered.filter(p=>p.type==="entertainment");
+ $("educational").innerHTML=education.map(projectCard).join("")||'<div class="empty">لا توجد مشاريع تعليمية مطابقة لبحثك.</div>';
+ $("entertainment").innerHTML=entertainment.map(projectCard).join("")||'<div class="empty">لا توجد مشاريع ترفيهية مطابقة لبحثك.</div>';
+ $("mainEducationSection").hidden=mainFilter==="entertainment"||(!education.length&&Boolean(q));
+ $("mainEntertainmentSection").hidden=mainFilter==="education"||(!entertainment.length&&Boolean(q));
+ $("mainCount").innerHTML='عرض <strong>'+filtered.length+'</strong> من <strong>'+projects.length+'</strong> مشاريع رئيسية';
+}
 function renderOverview(){
  const side=starterSide.concat(customSide);
  const all=[...projects,...side];
@@ -196,14 +222,14 @@ function showDetail(id,updateHash=true){
  if(updateHash){let next="#detail="+encodeURIComponent(id);if(location.hash!==next)location.hash=next}go("detail",false)
 }
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;let card=e.target.closest(".category-card[data-go]");if(card){e.preventDefault();card.click()}});
-document.addEventListener("click",e=>{let gm=e.target.closest("[data-global-main]");if(gm){$("searchModal").classList.remove("show");showDetail(gm.dataset.globalMain);return}let gs=e.target.closest("[data-global-side]");if(gs){let item=starterSide.concat(customSide).find(x=>x.id===gs.dataset.globalSide);$("searchModal").classList.remove("show");go("side");$("sideSearch").value=item?item.name:"";renderSide();return}let g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}let d=e.target.closest("[data-detail]");if(d){showDetail(d.dataset.detail);return}let f=e.target.closest("[data-sidefilter]");if(f){sideFilter=f.dataset.sidefilter;document.querySelectorAll("[data-sidefilter]").forEach(b=>b.classList.toggle("active",b===f));renderSide()}let ed=e.target.closest("[data-edit]");if(ed){let x=customSide.find(v=>v.id===ed.dataset.edit);if(x){editingId=x.id;$("formTitle").textContent="تعديل المشروع";$("saveProject").textContent="حفظ التعديلات";$("pName").value=x.name;$("pDesc").value=x.desc;$("pUrl").value=x.url||"";$("pCat").value=x.cat;$("modal").classList.add("show");$("pName").focus()}}let rm=e.target.closest("[data-remove]");if(rm){let target=customSide.find(x=>x.id===rm.dataset.remove);if(target&&confirm("هل تريد حذف مشروع «"+target.name+"»؟ لا يمكن التراجع عن الحذف إلا باستعادة نسخة احتياطية.")){customSide=customSide.filter(x=>x.id!==rm.dataset.remove);localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));renderSide();renderOverview()}}});
+document.addEventListener("click",e=>{let gm=e.target.closest("[data-global-main]");if(gm){$("searchModal").classList.remove("show");showDetail(gm.dataset.globalMain);return}let gs=e.target.closest("[data-global-side]");if(gs){let item=starterSide.concat(customSide).find(x=>x.id===gs.dataset.globalSide);$("searchModal").classList.remove("show");go("side");$("sideSearch").value=item?item.name:"";renderSide();return}let g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}let d=e.target.closest("[data-detail]");if(d){showDetail(d.dataset.detail);return}let f=e.target.closest("[data-sidefilter]");if(f){sideFilter=f.dataset.sidefilter;document.querySelectorAll("[data-sidefilter]").forEach(b=>b.classList.toggle("active",b===f));renderSide()}let mf=e.target.closest("[data-mainfilter]");if(mf){mainFilter=mf.dataset.mainfilter;document.querySelectorAll("[data-mainfilter]").forEach(b=>b.classList.toggle("active",b===mf));renderMainDirectory()}let ed=e.target.closest("[data-edit]");if(ed){let x=customSide.find(v=>v.id===ed.dataset.edit);if(x){editingId=x.id;$("formTitle").textContent="تعديل المشروع";$("saveProject").textContent="حفظ التعديلات";$("pName").value=x.name;$("pDesc").value=x.desc;$("pUrl").value=x.url||"";$("pCat").value=x.cat;$("modal").classList.add("show");$("pName").focus()}}let rm=e.target.closest("[data-remove]");if(rm){let target=customSide.find(x=>x.id===rm.dataset.remove);if(target&&confirm("هل تريد حذف مشروع «"+target.name+"»؟ لا يمكن التراجع عن الحذف إلا باستعادة نسخة احتياطية.")){customSide=customSide.filter(x=>x.id!==rm.dataset.remove);localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));renderSide();renderOverview()}}});
 function renderGlobalSearch(){
  const q=$("globalSearch").value.trim().toLowerCase();
  const side=starterSide.concat(customSide);
  const matches=[...projects.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(q)).map(p=>({kind:"main",id:p.id,name:p.name,desc:p.desc,tag:p.type==="education"?"مشروع رئيسي · تعليمي":"مشروع رئيسي · ترفيهي"})),...side.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(q)).map(p=>({kind:"side",id:p.id,name:p.name,desc:p.desc,tag:"مشروع جانبي"}))].slice(0,12);
  $("globalResults").innerHTML=matches.length?matches.map(x=>'<button class="global-result" data-global-'+x.kind+'="'+esc(x.id)+'"><span><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small></span><span class="pill">'+x.tag+'</span></button>').join(""):'<div class="global-empty">لا توجد نتائج مطابقة.</div>';
 }
-$("sideSearch").oninput=renderSide;
+$("sideSearch").oninput=renderSide;$("mainSearch").oninput=renderMainDirectory;
 $("searchJump").onclick=()=>{$("searchModal").classList.add("show");$("globalSearch").value="";renderGlobalSearch();$("globalSearch").focus()};
 $("globalSearch").oninput=renderGlobalSearch;
 $("closeSearch").onclick=()=>{$("searchModal").classList.remove("show");$("searchJump").focus()};
