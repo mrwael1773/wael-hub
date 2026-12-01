@@ -676,6 +676,50 @@ button,a{touch-action:manipulation}
  html{scroll-behavior:auto}
  .topbar,.nav,.modal,.notification-panel{animation:none!important;transition:none!important}
 }
+
+/* iPhone touch, viewport and overflow hardening */
+@media(max-width:620px){
+  .modal-bg{
+    padding:
+      max(8px,env(safe-area-inset-top))
+      max(8px,env(safe-area-inset-right))
+      max(8px,env(safe-area-inset-bottom))
+      max(8px,env(safe-area-inset-left));
+  }
+  .modal-bg.show{display:grid;place-items:end center}
+  .modal{
+    min-width:0;
+    max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
+    overflow-y:auto;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+  .quick-nav-modal{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)}
+  .modal-actions{flex-wrap:wrap}
+  .modal-actions button{min-height:44px}
+  .search-filters button,.filterrow .filter{min-height:44px}
+  .project-foot button,.project-foot a,.side-actions a,.side-actions button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .notification-trigger,.activity-trigger{min-width:44px;min-height:44px}
+  .field input,.field select,.planner-form input,.planner-form select,.planner-add{min-height:44px}
+  .modal form,.modal label,.modal section,.modal>div{min-width:0;max-width:100%}
+  .modal input,.modal select,.modal textarea{width:100%;max-width:100%;min-width:0}
+  .modal *{overflow-wrap:anywhere}
+  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  img,svg,video,canvas{max-width:100%}
+}
+@media(max-width:390px){
+  .modal-bg{padding-inline:max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right))}
+  .modal{padding-inline:14px}
+  .nav button{min-height:46px}
+}
+@supports not (height:100dvh){
+  @media(max-width:620px){
+    .modal{max-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)}
+    .quick-nav-modal{max-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)}
+  }
+}
+
 </style>
 </head>
 <body><div class="shell">
