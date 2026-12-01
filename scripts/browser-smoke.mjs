@@ -152,7 +152,11 @@ try {
   const fullDownload = await fullDownloadPromise;
   check(fullDownload.suggestedFilename().startsWith("wael-hub-full-backup-"), "Full backup exports with the expected filename");
   const backup = JSON.parse(await readFile(await fullDownload.path(), "utf8"));
-  check(backup.app === "Wael Hub" && backup.version === 2 && Object.keys(backup.data || {}).length === 9, "Full backup contains the expected versioned data keys");
+  check(backup.app === "Wael Hub", "Full backup identifies the Wael Hub application");
+  check(backup.version === 2, "Full backup uses schema version 2 (actual: " + backup.version + ")");
+  const expectedBackupKeys = ["wael-hub-side-v2", "wael-hub-preferences-v1", "wael-hub-notification-log-v1", "wael-hub-notification-seen-v1", "wael-hub-manager-priorities-v1", "wael-hub-project-tasks-v1", "wael-hub-favorites-v1", "wael-hub-recent-projects-v1", "wael-hub-search-history-v1"];
+  check(expectedBackupKeys.every(key => Object.prototype.hasOwnProperty.call(backup.data || {}, key)), "Full backup includes all 9 required local data keys (actual: " + Object.keys(backup.data || {}).join(", ") + ")");
+  check(typeof backup.createdAt === "string" && !Number.isNaN(Date.parse(backup.createdAt)), "Full backup includes a valid creation timestamp");
 
   check(await page.locator("#project-planner").count() === 1, "Project planner navigation target exists");
   check(errors.length === 0, `No uncaught browser JavaScript errors (${errors.join("; ")})`);
