@@ -1029,7 +1029,7 @@ $("quickNavResults").addEventListener("click",e=>{
 });
 $("quickNavModal").addEventListener("click",e=>{
  const route=e.target.closest("[data-qnav-go]");if(!route)return;
- $("quickNavModal").classList.remove("show");go(route.dataset.qnavGo);
+ $("quickNavModal").classList.remove("show");if(route.dataset.qnavGo==="manager")renderManager();if(route.dataset.qnavGo==="activity")renderActivity();go(route.dataset.qnavGo);
 });
 function renderGlobalSearch(){
  const raw=$("globalSearch").value.trim(),q=raw.toLowerCase(),side=starterSide.concat(customSide),all=[...projects.map(p=>({...p,kind:"main",tag:p.type==="education"?"رئيسي · تعليمي":"رئيسي · ترفيهي"})),...side.map(p=>({...p,kind:"side",tag:p.cat==="school"?"جانبي · مدرسي":"جانبي · أدوات"}))];
