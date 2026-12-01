@@ -248,6 +248,35 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 @media(prefers-reduced-motion:reduce){
  .detail-hero .back,.detail-hero .detail-stat{transition:none}
 }
+
+/* Editorial side-project cards */
+.side-library-title{position:relative;padding-inline-start:16px}
+.side-library-title:before{content:"";position:absolute;inset-inline-start:0;top:5px;bottom:7px;width:3px;border-radius:4px;background:linear-gradient(180deg,#70dfcf,#70dfcf12)}
+.side-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.side-item{position:relative;display:flex;flex-direction:column;min-height:260px;padding:0;overflow:hidden;border-color:#ffffff16;background:linear-gradient(155deg,#172332,#101824 72%);transition:transform .24s,border-color .24s,box-shadow .24s}
+.side-item:hover{transform:translateY(-4px);border-color:#70dfcf55;box-shadow:0 18px 45px #00000026}
+.side-card-art{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:108px;padding:20px 22px;overflow:hidden;border-bottom:1px solid #ffffff0d;background:radial-gradient(circle at 78% 50%,#70dfcf1c,transparent 36%),linear-gradient(110deg,#193534,#152632)}
+.side-tool .side-card-art{background:radial-gradient(circle at 78% 50%,#9dbaff22,transparent 36%),linear-gradient(110deg,#202e48,#182331)}
+.side-card-art:after{content:"";position:absolute;inset:0;opacity:.25;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000)}
+.side-symbol{position:relative;z-index:1;width:54px;height:54px;border:1px solid #70dfcf66;border-radius:17px;background:#0c2024b8;color:#8de8db;display:grid;place-items:center;font:700 17px Manrope;box-shadow:0 8px 28px #0003}
+.side-tool .side-symbol{border-color:#9dbaff66;background:#111d32;color:#b7ceff}
+.side-art-orbit{position:absolute;z-index:0;width:128px;height:128px;right:24%;top:-42px;border:1px solid #70dfcf35;border-radius:50%;box-shadow:0 0 0 15px #70dfcf08,0 0 0 32px #70dfcf06}
+.side-tool .side-art-orbit{border-color:#9dbaff38;box-shadow:0 0 0 15px #9dbaff08,0 0 0 32px #9dbaff06}
+.side-art-orbit.second{width:78px;height:78px;right:calc(24% + 25px);top:-17px;border-style:dashed;transform:rotate(25deg)}
+.side-art-code{position:absolute;z-index:1;right:22px;bottom:15px;color:#91dcd2;font:700 8px Manrope;letter-spacing:.14em}
+.side-tool .side-art-code{color:#a9c3ff}
+.side-kind{position:relative;z-index:1;padding:6px 9px;border-color:#70dfcf32;background:#70dfcf10;color:#9de9df;white-space:nowrap}
+.side-tool .side-kind{border-color:#9dbaff32;background:#9dbaff10;color:#b8ceff}
+.side-card-copy{padding:19px 21px 10px;flex:1}
+.side-card-copy h3{font-size:16px;line-height:1.6;margin:0 0 7px;color:#edf4ff}
+.side-card-copy p{font-size:11px;line-height:1.9;color:#9baabd;margin:0;min-height:42px}
+.side-actions{margin:8px 21px 0;padding:14px 0 17px;border-top:1px solid #ffffff12}
+.side-item a{display:inline-flex;align-items:center;gap:7px;color:#9de9df;font-weight:700}
+.side-tool a{color:#b8ceff}
+.side-state.unavailable{color:#e8b88f}
+.side-manage button{padding:5px 2px}
+@media(max-width:700px){.side-grid{grid-template-columns:1fr;gap:12px}.side-item{min-height:235px}.side-card-art{min-height:96px;padding:16px 18px}.side-card-copy{padding:16px 18px 8px}.side-actions{margin-inline:18px}}
+@media(prefers-reduced-motion:reduce){.side-item{transition:none}.side-item:hover{transform:none}}
 </style>
 </head>
 <body><div class="shell">
@@ -374,7 +403,7 @@ function renderSide(){
  $("sideStatTools").textContent=all.filter(x=>x.cat==="tools").length;
  $("sideStatLive").textContent=all.filter(x=>Boolean(x.url)).length;
  $("sideCount").textContent="عرض "+items.length+" من "+all.length+" مشاريع";
- $("sideItems").innerHTML=items.length?items.map(x=>'<article class="side-item"><div class="side-item-head"><div class="side-symbol">'+esc(x.symbol||"◇")+'</div><span class="side-kind">'+(x.cat==="school"?"الصف الأول الثانوي":"أدوات مستقلة")+'</span></div><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p><div class="side-actions">'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">فتح المشروع ↗</a>':'<span class="side-state unavailable">الرابط غير متاح</span>')+(x.custom?'<span class="side-manage"><button data-edit="'+esc(x.id)+'">تعديل</button><button data-remove="'+esc(x.id)+'">حذف</button></span>':'<span class="side-state">'+(x.url?"متاح":"بانتظار الرابط")+'</span>')+'</div></article>').join(""):'<div class="empty">لا توجد مشاريع مطابقة. جرّب تغيير عبارة البحث أو التصنيف.</div>';
+ $("sideItems").innerHTML=items.length?items.map(x=>'<article class="side-item '+(x.cat==="school"?"side-school":"side-tool")+'"><div class="side-card-art"><div class="side-art-orbit"></div><div class="side-art-orbit second"></div><div class="side-symbol">'+esc(x.symbol||"◇")+'</div><span class="side-art-code">'+(x.cat==="school"?"LEARNING / 01":"UTILITY / 02")+'</span><span class="side-kind">'+(x.cat==="school"?"الصف الأول الثانوي":"أدوات مستقلة")+'</span></div><div class="side-card-copy"><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p></div><div class="side-actions">'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">فتح المشروع ↗</a>':'<span class="side-state unavailable">الرابط غير متاح</span>')+(x.custom?'<span class="side-manage"><button data-edit="'+esc(x.id)+'">تعديل</button><button data-remove="'+esc(x.id)+'">حذف</button></span>':'<span class="side-state">'+(x.url?"متاح":"بانتظار الرابط")+'</span>')+'</div></article>').join(""):'<div class="empty">لا توجد مشاريع مطابقة. جرّب تغيير عبارة البحث أو التصنيف.</div>'
 }
 function showDetail(id,updateHash=true){
  let p=projects.find(x=>x.id===id);if(!p)return;
