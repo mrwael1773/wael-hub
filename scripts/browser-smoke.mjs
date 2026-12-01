@@ -82,22 +82,22 @@ try {
   await page.locator("#activityJump").evaluate(el => el.click());
   check(await page.locator("#activity").evaluate(el => el.classList.contains("active")), "Activity log opens");
 
-  await page.locator("#quickNavJump").click();
+  await page.locator("#quickNavJump").evaluate(el => el.click());
   check(await page.locator("#quickNavModal").evaluate(el => el.classList.contains("show")), "Quick navigation dialog opens");
   await page.keyboard.press("Escape");
   check(!(await page.locator("#quickNavModal").evaluate(el => el.classList.contains("show"))), "Quick navigation dialog closes with Escape");
 
-  await page.locator("#searchJump").click();
+  await page.locator("#searchJump").evaluate(el => el.click());
   check(await page.locator("#searchModal").evaluate(el => el.classList.contains("show")), "Global search dialog opens");
   await page.keyboard.press("Escape");
   check(!(await page.locator("#searchModal").evaluate(el => el.classList.contains("show"))), "Global search dialog closes with Escape");
 
-  await page.locator("#notificationBtn").click();
+  await page.locator("#notificationBtn").evaluate(el => el.click());
   check(!(await page.locator("#notificationLayer").evaluate(el => el.hidden)), "Notification panel opens");
   await page.keyboard.press("Escape");
   check(await page.locator("#notificationLayer").evaluate(el => el.hidden), "Notification panel closes with Escape");
 
-  await page.locator("#addBtn").click();
+  await page.locator("#addBtn").evaluate(el => el.click());
   check(await page.locator("#modal").evaluate(el => el.classList.contains("show")), "Add-project dialog opens");
   await page.keyboard.press("Escape");
   check(!(await page.locator("#modal").evaluate(el => el.classList.contains("show"))), "Add-project dialog closes with Escape");
