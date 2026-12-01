@@ -278,6 +278,54 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 .side-manage button{padding:5px 2px}
 @media(max-width:700px){.side-grid{grid-template-columns:1fr;gap:12px}.side-item{min-height:235px}.side-card-art{min-height:96px;padding:16px 18px}.side-card-copy{padding:16px 18px 8px}.side-actions{margin-inline:18px}}
 @media(prefers-reduced-motion:reduce){.side-item{transition:none}.side-item:hover{transform:none}}
+
+/* Wael Hub command center */
+.command-center{position:relative;overflow:hidden;margin:26px 0 68px;padding:clamp(19px,3.4vw,30px);border:1px solid #8fb4ff24;border-radius:25px;background:linear-gradient(135deg,#121f31 0%,#101a29 56%,#14272d 100%)}
+.command-center:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 92% 0%,#70dfcf16,transparent 30%),radial-gradient(circle at 0% 100%,#8fb4ff12,transparent 34%)}
+.command-head,.command-grid,.command-lower{position:relative;z-index:1}
+.command-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.command-head h2{font-size:clamp(24px,3vw,32px);margin:7px 0 4px}
+.command-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+.command-live{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #70dfcf26;border-radius:30px;color:#a3e9df;font-size:9px;white-space:nowrap}
+.command-live i{width:7px;height:7px;border-radius:50%;background:#70dfcf;box-shadow:0 0 12px #70dfcfaa}
+.command-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.command-card{position:relative;display:flex;flex-direction:column;min-height:148px;padding:17px;border:1px solid #ffffff12;border-radius:17px;background:#ffffff06;overflow:hidden}
+.command-card:after{content:"";position:absolute;width:100px;height:100px;left:-38px;bottom:-54px;border:1px solid #8fb4ff24;border-radius:50%;box-shadow:0 0 0 13px #8fb4ff07}
+.command-side:after{border-color:#70dfcf26;box-shadow:0 0 0 13px #70dfcf07}
+.command-live-card:after{border-color:#b49aff26;box-shadow:0 0 0 13px #b49aff07}
+.command-label{color:#91a9ca;font:700 8px Manrope;letter-spacing:.13em}
+.command-card strong{margin:10px 0 1px;font:800 31px Manrope;color:#dce8ff}
+.command-side strong{color:#a1e9df}.command-live-card strong{color:#d0baff}
+.command-card small{color:var(--muted);font-size:10px}
+.command-card button{align-self:flex-start;margin-top:auto;padding:10px 0 0;border:0;background:none;color:#a9c4ff;font-size:10px;cursor:pointer}
+.command-side button{color:#8ee0d4}
+.command-card button b{margin-inline-start:6px}
+.command-live-mark{margin-top:auto;padding-top:10px;color:#c8b2ff;font:700 8px Manrope;letter-spacing:.1em}
+.command-lower{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.command-progress-panel,.command-launch-panel{min-width:0;padding:17px;border:1px solid #ffffff12;border-radius:17px;background:#080f1b66}
+.command-panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
+.command-panel-title h3{font-size:14px;margin:5px 0 0}
+.command-panel-title>strong{font:800 20px Manrope;color:#a3e9df}
+.command-panel-title>small{font-size:9px;color:var(--muted)}
+.command-track{height:7px;overflow:hidden;border-radius:20px;background:#ffffff12}
+.command-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#83aaff,#70dfcf);transition:width .7s ease}
+.command-legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:9px}
+.command-legend span{display:flex;align-items:center;gap:6px}
+.command-legend b{color:#e5edfa;font:700 10px Manrope}
+.command-legend i{width:7px;height:7px;border-radius:50%}
+.legend-published{background:#70dfcf}.legend-pending{background:#ffb477}
+.command-launch-list{display:grid;gap:7px}
+.command-launch-item{display:flex;align-items:center;gap:10px;min-width:0;padding:9px;border:1px solid #ffffff0d;border-radius:11px;background:#ffffff05;color:inherit;text-decoration:none;transition:border-color .2s,background .2s}
+.command-launch-item:hover{border-color:#70dfcf55;background:#70dfcf0c}
+.launch-symbol{flex:0 0 31px;width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:#70dfcf14;color:#8fe4d9;font:700 11px Manrope}
+.command-launch-item>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}
+.command-launch-item strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.command-launch-item small{color:var(--muted);font-size:8px}
+.command-launch-item>b{color:#9de6dc;font-size:12px}
+.command-empty{margin:0;padding:12px;border:1px dashed #ffffff20;border-radius:10px;color:var(--muted);font-size:10px;line-height:1.8}
+@media(max-width:700px){.command-center{margin:20px 0 48px;padding:17px;border-radius:20px}.command-head{align-items:flex-start;flex-direction:column}.command-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.command-card{min-height:132px;padding:12px 10px}.command-card strong{font-size:25px}.command-card small{font-size:9px;line-height:1.6}.command-label{font-size:7px;letter-spacing:.08em}.command-card button{font-size:9px}.command-lower{grid-template-columns:1fr}.command-progress-panel,.command-launch-panel{padding:14px}}
+@media(max-width:370px){.command-grid{grid-template-columns:1fr}.command-card{min-height:112px}.command-card strong{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.command-track i,.command-launch-item{transition:none}}
 </style>
 </head>
 <body><div class="shell">
@@ -297,6 +345,18 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
   <article class="overview-stat"><span class="overview-icon green">↗</span><div><strong id="statLive">0</strong><small>روابط منشورة</small></div><i>LIVE LINKS</i></article>
  </div>
  <div class="overview-footer"><span><b class="overview-dot live"></b> منشور <strong id="statLiveDetail">0</strong></span><span><b class="overview-dot build"></b> قيد التطوير <strong id="statBuild">0</strong></span><span class="overview-progress"><i id="statProgress"></i></span></div>
+</section>
+<section class="command-center" aria-label="مركز التحكم">
+ <div class="command-head"><div><span class="section-tag">WAEL CONTROL CENTER / 01</span><h2>مركز التحكم</h2><p>نظرة سريعة على مشاريعك، مع وصول مباشر إلى الوجهات المهمة.</p></div><span class="command-live"><i></i> بيانات المجموعة الحالية</span></div>
+ <div class="command-grid">
+  <article class="command-card command-main"><span class="command-label">MAIN SYSTEMS</span><strong id="commandMainCount">0</strong><small>مشاريع رئيسية</small><button data-go="main">استعراض المشاريع <b>←</b></button></article>
+  <article class="command-card command-side"><span class="command-label">SIDE PROJECTS</span><strong id="commandSideCount">0</strong><small>مشاريع جانبية</small><button data-go="side">فتح المكتبة <b>←</b></button></article>
+  <article class="command-card command-live-card"><span class="command-label">LIVE DESTINATIONS</span><strong id="commandLiveCount">0</strong><small>روابط تشغيل متاحة</small><span class="command-live-mark">READY TO OPEN</span></article>
+ </div>
+ <div class="command-lower">
+  <div class="command-progress-panel"><div class="command-panel-title"><div><span class="section-tag">PUBLISHING STATUS</span><h3>حالة الإتاحة</h3></div><strong id="commandPercent">0%</strong></div><div class="command-track"><i id="commandProgress"></i></div><div class="command-legend"><span><i class="legend-published"></i> روابط متاحة <b id="commandPublished">0</b></span><span><i class="legend-pending"></i> روابط غير متاحة <b id="commandPending">0</b></span></div></div>
+  <div class="command-launch-panel"><div class="command-panel-title"><div><span class="section-tag">QUICK LAUNCH</span><h3>وصول سريع</h3></div><small>روابط مؤكدة فقط</small></div><div id="commandLaunch" class="command-launch-list"></div></div>
+ </div>
 </section>
 <section class="section"><div class="section-head"><div><div class="section-tag">EXPLORE THE HUB</div><h2>ابدأ من هنا</h2><p>ثلاث وجهات رئيسية تنظّم عالم مشاريعك.</p></div></div>
 <div class="category-grid">
@@ -380,6 +440,21 @@ function renderMainDirectory(){
  $("mainEntertainmentSection").hidden=mainFilter==="education"||(!entertainment.length&&Boolean(q));
  $("mainCount").innerHTML='عرض <strong>'+filtered.length+'</strong> من <strong>'+projects.length+'</strong> مشاريع رئيسية';
 }
+function renderCommandCenter(){
+ const side=starterSide.concat(customSide);
+ const all=[...projects,...side];
+ const live=all.filter(p=>Boolean(p.url));
+ const pending=all.length-live.length;
+ const percent=all.length?Math.round(live.length/all.length*100):0;
+ $("commandMainCount").textContent=projects.length;
+ $("commandSideCount").textContent=side.length;
+ $("commandLiveCount").textContent=live.length;
+ $("commandPercent").textContent=percent+"%";
+ $("commandProgress").style.width=percent+"%";
+ $("commandPublished").textContent=live.length;
+ $("commandPending").textContent=pending;
+ $("commandLaunch").innerHTML=live.length?live.slice(0,4).map(p=>'<a class="command-launch-item" href="'+esc(p.url)+'" target="_blank" rel="noopener"><span class="launch-symbol">'+esc(p.symbol||"↗")+'</span><span><strong>'+esc(p.name)+'</strong><small>'+(p.type==="education"?"مشروع رئيسي":p.cat==="school"?"مشروع تعليمي":"أداة مستقلة")+'</small></span><b>↗</b></a>').join(""):'<p class="command-empty">ستظهر هنا المشاريع عند إضافة روابط تشغيل مؤكدة.</p>';
+}
 function renderOverview(){
  const side=starterSide.concat(customSide);
  const all=[...projects,...side];
@@ -394,6 +469,7 @@ function renderOverview(){
  $("statBuild").textContent=build;
  $("statProgress").style.width=percent+"%";
  $("statProgress").parentElement.setAttribute("aria-label",percent+"% من المشاريع لها روابط منشورة");
+ renderCommandCenter();
 }
 function renderSide(){
  let q=$("sideSearch").value.trim().toLowerCase();
