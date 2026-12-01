@@ -102,6 +102,30 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 .side-item h3{line-height:1.55}
 .side-item .side-actions>a{font-weight:700;color:#8de4d8}
 @media(max-width:760px){.side-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.side-overview-card{min-height:78px;padding:12px}.side-library-title{align-items:start;flex-direction:column}}
+/* Cinematic home atmosphere */
+.hero{box-shadow:0 28px 90px #05091455}
+.hero:after{content:"";position:absolute;inset:-35% -15%;z-index:0;pointer-events:none;background:linear-gradient(112deg,transparent 38%,#b5caff0a 48%,#b5caff18 50%,transparent 61%);transform:translateX(-70%);animation:heroSweep 13s ease-in-out infinite}
+.hero-copy{animation:heroCopyIn .85s cubic-bezier(.2,.7,.2,1) both}
+.visual{transform-style:preserve-3d}
+.visual:before{content:"";position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,#819bff20 0%,#8c76e910 43%,transparent 70%);filter:blur(12px);animation:auraPulse 8s ease-in-out infinite}
+.orb{animation:float 7s ease-in-out infinite,orbGlow 9s ease-in-out infinite}
+.ring{will-change:transform}
+.ring.r3{animation:ringBreath 11s ease-in-out infinite}
+.orbit-node{position:absolute;z-index:4;display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #ffffff24;border-radius:30px;background:#10192bdc;backdrop-filter:blur(12px);box-shadow:0 12px 34px #0005;color:#c7d5ed;font:700 8px Manrope;letter-spacing:.13em;animation:nodeDrift 6s ease-in-out infinite}
+.orbit-node i{width:6px;height:6px;border-radius:50%;background:#82dfcf;box-shadow:0 0 12px #82dfcf}
+.node-education{top:13%;left:8%;animation-delay:-1.2s}.node-world{right:1%;bottom:18%;animation-delay:-3s}.node-tools{right:13%;top:75%;animation-delay:-4.2s}
+.node-world i{background:#c4a1ff;box-shadow:0 0 12px #c4a1ff}.node-tools i{background:#9bbaff;box-shadow:0 0 12px #9bbaff}
+.visual-core-label{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;gap:4px;text-align:center;color:#ffffffb0;font:800 9px Manrope;letter-spacing:.2em;text-shadow:0 2px 12px #080d20}
+.visual-core-label b{color:#8ce4d5;font-size:7px;letter-spacing:.16em}
+@keyframes heroSweep{0%,15%{transform:translateX(-70%)}55%,100%{transform:translateX(70%)}}
+@keyframes heroCopyIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes auraPulse{50%{transform:scale(1.12);opacity:.65}}
+@keyframes orbGlow{50%{filter:drop-shadow(0 0 75px #8498ff88) brightness(1.08)}}
+@keyframes ringBreath{50%{scale:1.06;opacity:.6}}
+@keyframes nodeDrift{50%{translate:0 -9px}}
+.category-card:focus-visible{border-color:#a6c4ff;box-shadow:0 0 0 4px #91adff22}
+@media(max-width:760px){.orbit-node{padding:7px 9px;font-size:7px}.node-education{left:0;top:10%}.node-world{right:-2%;bottom:17%}.node-tools{right:8%;top:80%}.visual-core-label{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.hero:after,.hero-copy,.visual:before,.orb,.ring.r3,.orbit-node{animation:none!important}.hero-copy{opacity:1;transform:none}}
 </style>
 </head>
 <body><div class="shell">
@@ -111,7 +135,7 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 <main id="main-content" tabindex="-1">
 <section class="view active" id="home">
 <div class="hero"><div class="hero-copy"><div class="eyebrow"><i class="pulse"></i> مساحة وائل الرقمية</div><h1>كل مشاريعك.<br><span>عالم واحد.</span></h1><p>بوابتك الشخصية إلى الأنظمة التي تبنيها، والألعاب التي تطورها، والأدوات والتجارب التي تصنعها. كل شيء مرتب في مكان واحد.</p><div class="hero-actions"><button class="primary" data-go="main">استكشف المشاريع الرئيسية ↙</button><button class="secondary" data-go="side">تصفح المشاريع الجانبية</button></div></div>
-<div class="visual" aria-hidden="true"><div class="orb"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="floatcard fc1">PROJECTS<strong>01 / HUB</strong></div><div class="floatcard fc2">DIGITAL SPACE<strong>WAEL</strong></div><div class="floatcard fc3">COLLECTION<strong>∞</strong></div></div></div>
+<div class="visual" aria-hidden="true"><div class="orb"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="floatcard fc1">PROJECTS<strong>01 / HUB</strong></div><div class="floatcard fc2">DIGITAL SPACE<strong>WAEL</strong></div><div class="floatcard fc3">COLLECTION<strong>∞</strong></div><div class="orbit-node node-education"><i></i><span>EDUCATION</span></div><div class="orbit-node node-world"><i></i><span>WORLDS</span></div><div class="orbit-node node-tools"><i></i><span>TOOLS</span></div><div class="visual-core-label">WAEL HUB <b>CONNECTED</b></div></div></div>
 <section class="hub-overview" aria-label="إحصائيات المشاريع">
  <div class="overview-intro"><span class="section-tag">HUB OVERVIEW</span><strong>مساحتك الرقمية في أرقام</strong><small>ملخص مباشر لمشاريعك المسجلة في Wael Hub</small></div>
  <div class="overview-stats">
@@ -243,6 +267,7 @@ function showDetail(id,updateHash=true){
  if(updateHash){let next="#detail="+encodeURIComponent(id);if(location.hash!==next)location.hash=next}go("detail",false)
 }
 document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;let card=e.target.closest(".category-card[data-go]");if(card){e.preventDefault();card.click()}});
+document.addEventListener("keydown",e=>{const card=e.target.closest(".category-card[role=\\"button\\"]");if(!card||!(e.key==="Enter"||e.key===" "))return;e.preventDefault();card.click()});
 document.addEventListener("click",e=>{let gm=e.target.closest("[data-global-main]");if(gm){$("searchModal").classList.remove("show");showDetail(gm.dataset.globalMain);return}let gs=e.target.closest("[data-global-side]");if(gs){let item=starterSide.concat(customSide).find(x=>x.id===gs.dataset.globalSide);$("searchModal").classList.remove("show");go("side");$("sideSearch").value=item?item.name:"";renderSide();return}let g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}let d=e.target.closest("[data-detail]");if(d){showDetail(d.dataset.detail);return}let f=e.target.closest("[data-sidefilter]");if(f){sideFilter=f.dataset.sidefilter;document.querySelectorAll("[data-sidefilter]").forEach(b=>b.classList.toggle("active",b===f));renderSide()}let mf=e.target.closest("[data-mainfilter]");if(mf){mainFilter=mf.dataset.mainfilter;document.querySelectorAll("[data-mainfilter]").forEach(b=>b.classList.toggle("active",b===mf));renderMainDirectory()}let ed=e.target.closest("[data-edit]");if(ed){let x=customSide.find(v=>v.id===ed.dataset.edit);if(x){editingId=x.id;$("formTitle").textContent="تعديل المشروع";$("saveProject").textContent="حفظ التعديلات";$("pName").value=x.name;$("pDesc").value=x.desc;$("pUrl").value=x.url||"";$("pCat").value=x.cat;$("modal").classList.add("show");$("pName").focus()}}let rm=e.target.closest("[data-remove]");if(rm){let target=customSide.find(x=>x.id===rm.dataset.remove);if(target&&confirm("هل تريد حذف مشروع «"+target.name+"»؟ لا يمكن التراجع عن الحذف إلا باستعادة نسخة احتياطية.")){customSide=customSide.filter(x=>x.id!==rm.dataset.remove);localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));renderSide();renderOverview()}}});
 function renderGlobalSearch(){
  const q=$("globalSearch").value.trim().toLowerCase();
