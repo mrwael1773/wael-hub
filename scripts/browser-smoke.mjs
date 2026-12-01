@@ -29,7 +29,7 @@ try {
   check((await page.title()).includes("Wael Hub"), "Page title is present");
   check(await page.locator(".view.active").count() === 1, "Exactly one page view is active at startup");
 
-  for (const width of [390, 360, 320, 768, 1280]) {
+  for (const width of [430, 390, 360, 320, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     await page.waitForTimeout(80);
     const metrics = await page.evaluate(() => {
