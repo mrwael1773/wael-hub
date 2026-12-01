@@ -9,6 +9,8 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - uses: actions/checkout@v4
       - name: Check HTML structure and JavaScript syntax
@@ -47,9 +49,7 @@ jobs:
           node --check scripts/browser-smoke.mjs
           echo "Browser test script syntax check passed."
       - name: Install isolated browser-test dependency
-        run: |
-          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
-          npx playwright install --with-deps chromium webkit
+        run: npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
       - name: Run responsive browser smoke tests (Chromium)
         run: node scripts/browser-smoke.mjs
       - name: Run responsive browser smoke tests (WebKit)
