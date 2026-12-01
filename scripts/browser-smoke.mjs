@@ -139,11 +139,19 @@ try {
   await page.locator("#sideItems [data-remove]").last().click();
   check(await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-side-v2") || "[]").length) === 0, "Side project can be deleted after confirmation");
 
-  const downloadPromise = page.waitForEvent("download");
+  const projectDownloadPromise = page.waitForEvent("download");
   await page.locator("#exportBtn").click();
-  const download = await downloadPromise;
-  check(download.suggestedFilename() === "wael-hub-backup.json", "Project backup exports with the expected filename");
-  const backup = JSON.parse(await readFile(await download.path(), "utf8"));
+  const projectDownload = await projectDownloadPromise;
+  check(projectDownload.suggestedFilename() === "wael-hub-backup.json", "Side-project backup exports with the expected filename");
+  const projectBackup = JSON.parse(await readFile(await projectDownload.path(), "utf8"));
+  check(projectBackup.version === 1 && Array.isArray(projectBackup.projects), "Side-project backup uses the expected versioned format");
+
+  await page.locator('.nav [data-go="settings"]').click();
+  const fullDownloadPromise = page.waitForEvent("download");
+  await page.locator("#fullBackupExport").click();
+  const fullDownload = await fullDownloadPromise;
+  check(fullDownload.suggestedFilename().startsWith("wael-hub-full-backup-"), "Full backup exports with the expected filename");
+  const backup = JSON.parse(await readFile(await fullDownload.path(), "utf8"));
   check(backup.app === "Wael Hub" && backup.version === 2 && Object.keys(backup.data || {}).length === 9, "Full backup contains the expected versioned data keys");
 
   check(await page.locator("#project-planner").count() === 1, "Project planner navigation target exists");
