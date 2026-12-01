@@ -90,6 +90,32 @@ try {
   check(!headerGeometry.managerOverlapsNav && !headerGeometry.activityOverlapsNav, "Header shortcuts do not overlap the mobile navigation bar: " + JSON.stringify(headerGeometry));
   check(!headerGeometry.brandOverlapsActions, "Mobile brand and action areas do not overlap: " + JSON.stringify(headerGeometry));
   check(headerGeometry.quickNavHitTarget === "quickNavJump", "Quick navigation button receives the actual mobile tap: " + JSON.stringify(headerGeometry));
+
+  const heroGeometry = await page.evaluate(() => {
+    const rect = selector => {
+      const r = document.querySelector(selector).getBoundingClientRect();
+      return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};
+    };
+    const overlaps = (a,b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const copy = rect(".hero-copy"), visual = rect(".hero .visual");
+    const title = rect(".hero h1"), actions = rect(".hero-actions");
+    const brand = rect(".brand"), headerActions = rect(".top-actions");
+    return {
+      copy, visual, title, actions, brand, headerActions,
+      copyArtworkOverlap: overlaps(copy,visual),
+      titleActionOverlap: overlaps(title,actions),
+      headerOverlap: overlaps(brand,headerActions),
+      floatingLabelsVisible: [...document.querySelectorAll(".hero .floatcard,.hero .orbit-node,.hero .visual-core-label")].some(el => getComputedStyle(el).display !== "none")
+    };
+  });
+  check(!heroGeometry.copyArtworkOverlap, "Mobile hero text and artwork occupy separate vertical regions: " + JSON.stringify(heroGeometry));
+  check(!heroGeometry.titleActionOverlap, "Mobile hero title and action buttons do not overlap: " + JSON.stringify(heroGeometry));
+  check(!heroGeometry.headerOverlap, "Mobile brand and header controls have separate rows: " + JSON.stringify(heroGeometry));
+  check(!heroGeometry.floatingLabelsVisible, "Decorative floating labels are hidden on narrow screens: " + JSON.stringify(heroGeometry));
+  check(await page.locator(".hero .visual").evaluate(el => getComputedStyle(el).position === "relative"), "Mobile artwork participates in document flow instead of overlaying the hero copy");
+  check(await page.locator("#addBtn").evaluate(el => getComputedStyle(el).fontSize === "0px"), "Mobile add-project control uses a compact icon without overflowing text");
+
+
   await page.locator("#managerJump").click();
   check(await page.locator("#manager").evaluate(el => el.classList.contains("active")), "Project manager opens");
   await page.locator("#activityJump").click();
