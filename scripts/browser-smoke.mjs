@@ -1,40 +1,70 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { resolve, extname } from "node:path";
+import { resolve, sep, extname } from "node:path";
 import { chromium, webkit } from "playwright";
+
 const root = resolve(".");
-const server = createServer(async (req,res) => {
+const pages = ["/", "/projects.html", "/tools.html", "/workspace.html"];
+const widths = [320, 360, 390, 430, 768, 1280];
+const server = createServer(async (req, res) => {
   try {
-    const path = decodeURIComponent(new URL(req.url,"http://localhost").pathname);
-    const file = resolve(root, "." + (path === "/" ? "/index.html" : path));
-    if (!file.startsWith(root)) throw new Error("Invalid path");
+    const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    const file = resolve(root, "." + (pathname === "/" ? "/index.html" : pathname));
+    if (file !== root && !file.startsWith(root + sep)) throw new Error("Invalid path");
     const body = await readFile(file);
-    res.writeHead(200,{"content-type":"text/html; charset=utf-8","cache-control":"no-store"});
+    const type = extname(file) === ".html" ? "text/html; charset=utf-8" : "application/octet-stream";
+    res.writeHead(200, { "content-type": type, "cache-control": "no-store" });
     res.end(body);
-  } catch { res.writeHead(404); res.end("Not found"); }
+  } catch {
+    res.writeHead(404);
+    res.end("Not found");
+  }
 });
-await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve)});
-const browser = await (process.env.BROWSER==="webkit"?webkit:chromium).launch({headless:true});
-const failures=[];
+
+await new Promise((resolve, reject) => {
+  server.once("error", reject);
+  server.listen(0, "127.0.0.1", resolve);
+});
+
+const browserType = process.env.BROWSER === "webkit" ? webkit : chromium;
+const browser = await browserType.launch({ headless: true });
+const failures = [];
+const baseUrl = `http://127.0.0.1:${server.address().port}`;
+
 try {
- const page=await browser.newPage({viewport:{width:390,height:844}});
- page.on("pageerror",e=>failures.push(e.message));
- for (const path of ["/","/projects.html","/tools.html","/workspace.html"]) {
-   const response=await page.goto("http://127.0.0.1:"+server.address().port+path);
-   if(!response?.ok()) throw new Error(path+" failed to load");
-   if(!(await page.title()).includes("Wael Hub")) throw new Error(path+" missing title");
-   const metrics=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,links:[...document.querySelectorAll("a")].length,heading:!!document.querySelector("h1")}));
-   if(metrics.width>metrics.viewport) throw new Error(path+" horizontal overflow: "+JSON.stringify(metrics));
-   if(!metrics.heading||metrics.links<2) throw new Error(path+" missing navigation/content");
- }
- for(const width of [320,360,390,430,768,1280]){
-   await page.setViewportSize({width,height:844});
-   for(const path of ["/","/projects.html","/tools.html"]){
-     await page.goto("http://127.0.0.1:"+server.address().port+path);
-     const dims=await page.evaluate(()=>({w:document.documentElement.scrollWidth,v:innerWidth}));
-     if(dims.w>dims.v) throw new Error(path+" overflows at "+width+"px");
-   }
- }
- if(failures.length) throw new Error("Page errors: "+failures.join("; "));
- console.log("Multi-page responsive smoke tests passed.");
-} finally {await browser.close();server.close();}
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  page.on("pageerror", error => failures.push(error.message));
+
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of pages) {
+      const response = await page.goto(baseUrl + path, { waitUntil: "domcontentloaded" });
+      if (!response?.ok()) throw new Error(`${path} failed to load at ${width}px`);
+      if (!(await page.title()).includes("Wael Hub")) throw new Error(`${path} is missing the Wael Hub title`);
+
+      const metrics = await page.evaluate(() => ({
+        documentWidth: document.documentElement.scrollWidth,
+        viewportWidth: window.innerWidth,
+        hasHeading: Boolean(document.querySelector("h1")),
+        linkCount: document.querySelectorAll("a[href]").length
+      }));
+      if (metrics.documentWidth > metrics.viewportWidth) {
+        throw new Error(`${path} overflows at ${width}px: ${JSON.stringify(metrics)}`);
+      }
+      if (!metrics.hasHeading || metrics.linkCount < 2) {
+        throw new Error(`${path} is missing its heading or navigation at ${width}px`);
+      }
+    }
+  }
+
+  await page.goto(baseUrl + "/workspace.html#manager", { waitUntil: "domcontentloaded" });
+  if (!(await page.locator("#manager").count())) {
+    throw new Error("Workspace manager destination #manager is missing");
+  }
+
+  if (failures.length) throw new Error("Browser page errors: " + failures.join("; "));
+  console.log(`Responsive smoke tests passed for ${pages.length} pages at ${widths.length} viewport widths.`);
+} finally {
+  await browser.close();
+  server.close();
+}
