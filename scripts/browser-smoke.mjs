@@ -114,6 +114,38 @@ try {
   await page.keyboard.press("Escape");
   check(!(await page.locator("#modal").evaluate(el => el.classList.contains("show"))), "Add-project dialog closes with Escape");
 
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.locator("#managerJump").evaluate(el => el.click());
+  await page.locator("#plannerProject").selectOption({ index: 0 });
+  await page.locator("#plannerTaskTitle").fill("CI browser test task");
+  await page.locator("#plannerForm button[type=submit]").click();
+  check((await page.locator("#plannerList").innerText()).includes("CI browser test task"), "Planner creates a task");
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-project-tasks-v1") || "[]").length) === 1, "Planner task is persisted locally");
+  await page.locator("#plannerList [data-task-status]").first().selectOption("doing");
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-project-tasks-v1") || "[]")[0]?.status) === "doing", "Planner task status updates and persists");
+  await page.locator("#plannerList [data-task-delete]").first().click();
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-project-tasks-v1") || "[]").length) === 0, "Planner task can be deleted");
+
+  await page.locator("#addBtn").click();
+  await page.locator("#pName").fill("Wael Hub Temporary QA Project");
+  await page.locator("#pDesc").fill("Temporary project used only by the isolated browser test.");
+  await page.locator("#pUrl").fill("");
+  await page.locator("#pSourceUrl").fill("");
+  await page.locator("#pCat").selectOption("tools");
+  await page.locator("#saveProject").click();
+  check((await page.locator("#sideItems").innerText()).includes("Wael Hub Temporary QA Project"), "Side project can be created");
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-side-v2") || "[]").length) === 1, "Side project is persisted locally");
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#sideItems [data-remove]").last().click();
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-side-v2") || "[]").length) === 0, "Side project can be deleted after confirmation");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#exportBtn").click();
+  const download = await downloadPromise;
+  check(download.suggestedFilename() === "wael-hub-backup.json", "Project backup exports with the expected filename");
+  const backup = JSON.parse(await readFile(await download.path(), "utf8"));
+  check(backup.app === "Wael Hub" && backup.version === 2 && Object.keys(backup.data || {}).length === 9, "Full backup contains the expected versioned data keys");
+
   check(await page.locator("#project-planner").count() === 1, "Project planner navigation target exists");
   check(errors.length === 0, `No uncaught browser JavaScript errors (${errors.join("; ")})`);
   console.log(JSON.stringify({ result: "passed", checks }, null, 2));
