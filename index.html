@@ -379,7 +379,7 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 <body><div class="shell">
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a><header class="topbar"><a class="brand" href="#home" aria-label="Wael Hub"><span class="brandmark">✦</span><span>WAEL HUB<small>PERSONAL DIGITAL SPACE</small></span></a>
 <nav class="nav" aria-label="التنقل الرئيسي"><button class="active" data-go="home" aria-controls="home" aria-current="page">الرئيسية</button><button data-go="main" aria-controls="main">المشاريع الرئيسية</button><button data-go="side" aria-controls="side">المشاريع الجانبية</button><button data-go="settings" aria-controls="settings">الإعدادات</button></nav>
-<div class="top-actions"><button class="secondary" id="searchJump" aria-label="بحث في جميع المشاريع" title="بحث في جميع المشاريع">⌕ بحث</button><button class="notification-trigger" id="notificationBtn" type="button" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">♧</span><i id="notificationBadge" hidden>0</i></button><button class="primary" id="addBtn">＋ إضافة مشروع</button></div></header>
+<div class="top-actions"><button class="secondary" id="searchJump" aria-label="بحث في جميع المشاريع" title="بحث في جميع المشاريع">⌕ بحث</button><button class="notification-trigger" id="notificationBtn" type="button" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">🔔</span><i id="notificationBadge" hidden>0</i></button><button class="primary" id="addBtn">＋ إضافة مشروع</button></div></header>
 <main id="main-content" tabindex="-1">
 <section class="view active" id="home">
 <div class="hero"><div class="hero-copy"><div class="eyebrow"><i class="pulse"></i> مساحة وائل الرقمية</div><h1>كل مشاريعك.<br><span>عالم واحد.</span></h1><p>بوابتك الشخصية إلى الأنظمة التي تبنيها، والألعاب التي تطورها، والأدوات والتجارب التي تصنعها. كل شيء مرتب في مكان واحد.</p><div class="hero-actions"><button class="primary" data-go="main">استكشف المشاريع الرئيسية ↙</button><button class="secondary" data-go="side">تصفح المشاريع الجانبية</button></div></div>
@@ -610,8 +610,9 @@ $("searchModal").onclick=e=>{if(e.target===$("searchModal")){$("searchModal").cl
 document.addEventListener("keydown",e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&!$("modal").classList.contains("show")){e.preventDefault();$("searchModal").classList.add("show");$("globalSearch").value="";renderGlobalSearch();$("globalSearch").focus();return}
  const activeModal=$("modal").classList.contains("show")?$("modal"):$("searchModal").classList.contains("show")?$("searchModal"):null;
+ if(e.key==="Escape"&&!$("notificationLayer").hidden){e.preventDefault();closeNotifications();return}
  if(!activeModal)return;
- if(e.key==="Escape"&&!$("notificationLayer").hidden){e.preventDefault();closeNotifications();return}if(e.key==="Escape"){e.preventDefault();if(activeModal.id==="modal")resetProjectForm();else{$("searchModal").classList.remove("show");$("searchJump").focus()}return}
+ if(e.key==="Escape"){e.preventDefault();if(activeModal.id==="modal")resetProjectForm();else{$("searchModal").classList.remove("show");$("searchJump").focus()}return}
  if(e.key==="Tab"){
   const focusable=[...activeModal.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);
   if(!focusable.length)return;
