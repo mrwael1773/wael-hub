@@ -75,7 +75,7 @@ try {
       activityOverlapsNav: overlaps(activity, nav)
     };
   });
-  check(!headerGeometry.managerOverlapsNav && !headerGeometry.activityOverlapsNav, "Header shortcuts do not overlap the mobile navigation bar");
+  check(!headerGeometry.managerOverlapsNav && !headerGeometry.activityOverlapsNav, "Header shortcuts do not overlap the mobile navigation bar: " + JSON.stringify(headerGeometry));
   await page.locator("#managerJump").evaluate(el => el.click());
   check(await page.locator("#manager").evaluate(el => el.classList.contains("active")), "Project manager opens");
   await page.locator("#activityJump").evaluate(el => el.click());
