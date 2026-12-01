@@ -696,12 +696,14 @@ button,a{touch-action:manipulation}
  .topbar>.brand{grid-area:brand;min-width:0;overflow:hidden;position:relative;z-index:1}
  .topbar>.brand>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .topbar>.brand small{display:none}
- .topbar>.top-actions{grid-area:actions;position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-start;gap:5px;max-width:min(62vw,260px);min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 5px}
+ .topbar>.top-actions{grid-area:actions;position:relative;z-index:2;direction:ltr;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;max-width:min(62vw,260px);min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 5px}
  .topbar>.top-actions::-webkit-scrollbar{display:none}
  .topbar>.top-actions>*{flex:0 0 auto}
  .topbar>.top-actions .primary{min-width:40px;min-height:40px;padding:8px 10px}
  .topbar>.top-actions .secondary{min-width:40px;min-height:40px;padding:8px}
  .topbar>.top-actions .notification-trigger{width:40px;height:40px;flex:0 0 40px}
+ .topbar>.top-actions #quickNavJump::before{content:"⌘"}
+ .topbar>.top-actions #searchJump::before{content:"⌕"}
  .nav{position:fixed;top:auto!important;z-index:70;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:auto;min-height:58px;padding:6px;border:1px solid #a7c1ff24;border-radius:18px;background:rgba(13,21,36,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 32px #0009,0 0 0 1px #ffffff08 inset}
  .nav button{min-width:0;min-height:46px;padding:7px 3px;font-size:clamp(9px,2.6vw,11px);line-height:1.35;white-space:normal;display:flex;align-items:center;justify-content:center}
  main{padding-inline:13px;padding-bottom:calc(94px + env(safe-area-inset-bottom))}
