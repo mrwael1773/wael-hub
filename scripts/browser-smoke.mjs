@@ -78,7 +78,9 @@ try {
       activity: { top: activity.top, bottom: activity.bottom },
       brand: { left: brand.left, right: brand.right },
       actions: { left: actions.left, right: actions.right },
+      quickNavRect: { left: quick.left, right: quick.right, top: quick.top, bottom: quick.bottom },
       quickNavHitTarget: quickHit?.id || quickHit?.closest("button")?.id || quickHit?.tagName,
+      quickNavHitHtml: quickHit?.outerHTML?.slice(0,220),
       managerOverlapsNav: overlaps(manager, nav),
       activityOverlapsNav: overlaps(activity, nav),
       brandOverlapsActions: overlaps(brand, actions)
