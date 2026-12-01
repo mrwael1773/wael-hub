@@ -1020,7 +1020,7 @@ function renderQuickNav(){
  $("quickNavResults").innerHTML=q?(matches.length?group("نتائج المشاريع",matches):'<div class="global-empty">لا توجد مشاريع مطابقة. جرّب اسماً آخر.</div>'):(group("آخر ما فتحته",recent)+group("مشاريعك المفضلة",favorites)+(!recent.length&&!favorites.length?'<div class="global-empty">ستظهر هنا اختصاراتك عند فتح المشاريع أو إضافتها للمفضلة.</div>':""));
 }
 function openQuickNav(){
- $("quickNavModal").classList.add("show");$("quickNavSearch").value="";renderQuickNav();$("quickNavSearch").focus();
+ $("quickTaskPanel").hidden=true;$("quickPriorityPanel").hidden=true;$("quickNavModal").classList.add("show");$("quickNavSearch").value="";renderQuickNav();$("quickNavSearch").focus();
 }
 $("quickNavJump").onclick=openQuickNav;
 $("quickAddProject").onclick=()=>{$("quickNavModal").classList.remove("show");$("addBtn").click()};
