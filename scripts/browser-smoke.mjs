@@ -67,8 +67,9 @@ try {
     const activity = document.querySelector("#activityJump").getBoundingClientRect();
     const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
     return {
+      viewport: { innerHeight: window.innerHeight, clientHeight: document.documentElement.clientHeight, visualHeight: window.visualViewport?.height },
       header: { top: header.top, bottom: header.bottom },
-      nav: { top: nav.top, bottom: nav.bottom },
+      nav: { top: nav.top, bottom: nav.bottom, computedTop: getComputedStyle(document.querySelector(".nav")).top, computedBottom: getComputedStyle(document.querySelector(".nav")).bottom, position: getComputedStyle(document.querySelector(".nav")).position },
       manager: { top: manager.top, bottom: manager.bottom },
       activity: { top: activity.top, bottom: activity.bottom },
       managerOverlapsNav: overlaps(manager, nav),
