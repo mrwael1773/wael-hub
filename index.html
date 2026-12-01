@@ -199,6 +199,55 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 @media(hover:none){
   .category-card:hover,.project:hover,.side-item:hover,.detail-tile:hover{transform:none}
 }
+
+/* Distinctive project identity and detail-page finish */
+.detail-hero{isolation:isolate}
+.detail-hero:before{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.72;
+ background:radial-gradient(circle at 82% 20%,#9dbaff20,transparent 32%),linear-gradient(125deg,transparent 48%,#ffffff05 48.2%,transparent 48.6%);
+}
+.detail-hero:after{
+ content:"";position:absolute;z-index:-1;width:390px;height:390px;left:-155px;top:-205px;
+ border:1px solid #a9c5ff22;border-radius:50%;
+ box-shadow:0 0 0 28px #a9c5ff08,0 0 0 58px #a9c5ff06,0 0 0 94px #a9c5ff04;
+ pointer-events:none;
+}
+.detail-hero.detail-english:before{background:radial-gradient(circle at 82% 20%,#8fbaff30,transparent 34%),linear-gradient(125deg,transparent 48%,#ffffff05 48.2%,transparent 48.6%)}
+.detail-hero.detail-cosmic:before{background:radial-gradient(circle at 82% 20%,#c4a1ff30,transparent 34%),linear-gradient(125deg,transparent 48%,#ffffff05 48.2%,transparent 48.6%)}
+.detail-hero.detail-world:before{background:radial-gradient(circle at 82% 20%,#70dfcf2c,transparent 34%),linear-gradient(125deg,transparent 48%,#ffffff05 48.2%,transparent 48.6%)}
+.detail-hero.detail-world:after{border-color:#70dfcf22;box-shadow:0 0 0 28px #70dfcf08,0 0 0 58px #70dfcf06,0 0 0 94px #70dfcf04}
+.detail-hero.detail-cosmic:after{border-color:#c4a1ff22;box-shadow:0 0 0 28px #c4a1ff08,0 0 0 58px #c4a1ff06,0 0 0 94px #c4a1ff04}
+.detail-hero .back{position:relative;z-index:2;border:1px solid #ffffff12;transition:background .2s,border-color .2s}
+.detail-hero .back:hover{background:#ffffff12;border-color:#ffffff30}
+.detail-hero h1{letter-spacing:-.035em}
+.detail-hero .detail-stat{backdrop-filter:blur(8px);transition:transform .2s,border-color .2s}
+.detail-hero .detail-stat:hover{transform:translateY(-2px);border-color:#ffffff35}
+.detail-hero.detail-english .detail-stat strong{color:#b9d2ff}
+.detail-hero.detail-cosmic .detail-stat strong{color:#d2baff}
+.detail-hero.detail-world .detail-stat strong{color:#9ce9df}
+.detail-hero.detail-world .detail-stat{border-color:#70dfcf24}
+.detail-hero.detail-cosmic .detail-stat{border-color:#c4a1ff24}
+.detail-hero.detail-english .detail-stat{border-color:#8fb4ff24}
+.detail-hero.detail-world+.detail-overview .detail-panel{background:linear-gradient(145deg,#173632,#111f2a)}
+.detail-hero.detail-cosmic+.detail-overview .detail-panel{background:linear-gradient(145deg,#2a203d,#171729)}
+.detail-hero.detail-english+.detail-overview .detail-panel{background:linear-gradient(145deg,#192d49,#111a29)}
+.detail-hero.detail-world+.detail-overview .detail-panel.next{background:linear-gradient(145deg,#1b3038,#151e2b)}
+.detail-hero.detail-cosmic+.detail-overview .detail-panel.next{background:linear-gradient(145deg,#29203b,#171729)}
+.detail-hero.detail-english+.detail-overview .detail-panel.next{background:linear-gradient(145deg,#1c2941,#151a2a)}
+.detail-tile{overflow:hidden}
+.detail-tile:after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#8fb4ff88,transparent);opacity:.5}
+.detail-hero.detail-cosmic~.detail-sections .detail-tile:after{background:linear-gradient(180deg,#c4a1ff99,transparent)}
+.detail-hero.detail-world~.detail-sections .detail-tile:after{background:linear-gradient(180deg,#70dfcf99,transparent)}
+.detail-hero.detail-english~.detail-sections .detail-tile:after{background:linear-gradient(180deg,#8fb4ff99,transparent)}
+@media(max-width:620px){
+ .detail-hero:after{width:290px;height:290px;left:-150px;top:-145px}
+ .detail-hero .detail-copy{padding-bottom:8px}
+ .detail-hero h1{max-width:100%;overflow-wrap:anywhere}
+ .detail-hero .detail-stats{position:relative;z-index:2}
+}
+@media(prefers-reduced-motion:reduce){
+ .detail-hero .back,.detail-hero .detail-stat{transition:none}
+}
 </style>
 </head>
 <body><div class="shell">
@@ -245,7 +294,7 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,76px);displa
 const projects=[
 {id:"english",name:"بطل الإنجليزي",type:"education",desc:"نظام تعليمي متكامل لتعلم اللغة الإنجليزية ومتابعة تقدم المتعلمين.",url:"https://mrwael1773.github.io/english-hero/",status:"منشور",tone:"blue",symbol:"EH",sections:[["المكتبة التعليمية","مفردات وعبارات منظمة للتعلم والمراجعة."],["الدروس والتعلم","مسارات ودروس تعليمية متدرجة."],["التدريب والاختبارات","أنشطة واختبارات لقياس الفهم والإتقان."],["الأبطال والتقدم","متابعة الإنجاز والتقدم داخل التجربة."]]},
 {id:"cosmic",name:"Cosmic Quest",type:"entertainment",desc:"مشروع لعبة مستقل بعالم وتجربة تفاعلية خاصة.",url:"",status:"قيد التطوير",tone:"purple",symbol:"CQ",sections:[["عالم اللعبة","المساحة الأساسية لتجربة اللعبة."],["أنظمة اللعب","تفاصيل الأنظمة تُعرض عند اكتمالها."],["التقدم والمراحل","تفاصيل المراحل تُضاف مع تطور المشروع."]]},
-{id:"world",name:"عالم وائل",type:"entertainment",desc:"مشروع عالم ثلاثي الأبعاد وتجربة لعب واسعة.",url:"",status:"قيد التطوير",tone:"purple",symbol:"WW",sections:[["العالم المفتوح","تصور عالم اللعبة وبيئاته."],["الشخصية والقصة","المحتوى القصصي وتجربة اللاعب."],["التجربة التفاعلية","الأنظمة التفاعلية قيد التطوير."]]}
+{id:"world",name:"عالم وائل",type:"entertainment",desc:"مشروع عالم ثلاثي الأبعاد وتجربة لعب واسعة.",url:"",status:"قيد التطوير",tone:"green",symbol:"WW",sections:[["العالم المفتوح","تصور عالم اللعبة وبيئاته."],["الشخصية والقصة","المحتوى القصصي وتجربة اللاعب."],["التجربة التفاعلية","الأنظمة التفاعلية قيد التطوير."]]}
 ];
 const starterSide=[
 {id:"reading",name:"صفحة القراءة — أول ثانوي",desc:"صفحة قراءة تعليمية مرتبطة بمحتوى منهج الصف الأول الثانوي.",cat:"school",url:"",status:"الرابط غير متاح",symbol:"Aa"},
