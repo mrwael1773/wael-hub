@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#090d16;--panel:#111827;--panel2:#151f30;--line:#ffffff15;--text:#f2f5fb;--muted:#9aa8bd;--blue:#7ca9ff;--cyan:#66d9d0;--violet:#b49aff;--orange:#ffb477;--pink:#f08db6;--radius:22px}
+:root{color-scheme:dark;--bg:#090d16;--panel:#111827;--panel2:#151f30;--line:#ffffff15;--text:#f2f5fb;--muted:#9aa8bd;--blue:#7ca9ff;--cyan:#66d9d0;--violet:#b49aff;--orange:#ffb477;--pink:#f08db6;--radius:22px;--hub-space-1:6px;--hub-space-2:10px;--hub-space-3:14px;--hub-space-4:18px;--hub-space-5:24px;--hub-space-6:32px;--hub-radius-control:12px;--hub-radius-card:18px;--hub-radius-panel:22px;--hub-shadow-soft:0 12px 34px #00000020;--hub-shadow-raised:0 18px 46px #00000030;--hub-focus:0 0 0 3px #9ab7ff55}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",sans-serif}button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}
 .skip-link{position:fixed;top:8px;right:8px;z-index:100;transform:translateY(-160%);padding:11px 16px;border-radius:10px;background:#dce7ff;color:#101827;font-weight:700}
 .skip-link:focus{transform:translateY(0)}
@@ -792,6 +792,40 @@ button,a{touch-action:manipulation}
     .modal{max-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)}
     .quick-nav-modal{max-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px)}
   }
+}
+
+
+/* Spacing, type rhythm and interaction polish */
+.section-head{gap:var(--hub-space-3)}
+.section-head h2,.manager-hero h1,.activity-hero h1,.detail-hero h1{letter-spacing:-.035em;text-wrap:balance}
+.section-head p,.detail-hero p,.project-body>p{ text-wrap:pretty }
+.project,.category-card,.side-item,.detail-tile,.settings-panel,.activity-board,.report-chart-card,.manager-coverage,.project-task-space{
+ border-radius:var(--hub-radius-card);
+}
+.settings-panel,.activity-board,.manager-coverage,.project-task-space{border-radius:var(--hub-radius-panel)}
+.project,.category-card,.side-item,.detail-tile,.project-related,.settings-panel,.secondary,.back,.notification-trigger{
+ transition-duration:.22s;
+ transition-timing-function:cubic-bezier(.2,.7,.2,1);
+}
+.project-body{padding:var(--hub-space-4)}
+.detail-tile{padding:clamp(16px,2vw,22px)}
+.project-foot{gap:var(--hub-space-2)}
+button:not(:disabled):active,.project-related:active,.category-card:active,.side-item:active{
+ transform:scale(.985);
+}
+button:focus-visible,.project-related:focus-visible,.category-card:focus-visible,.side-item:focus-visible{
+ outline:2px solid var(--accent-main,#9ab7ff);
+ outline-offset:3px;
+ box-shadow:var(--hub-focus);
+}
+@media(max-width:620px){
+ .project-body{padding:15px}
+ .detail-tile{padding:15px}
+ .section-head{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ button:not(:disabled):active,.project-related:active,.category-card:active,.side-item:active{transform:none}
+ .project,.category-card,.side-item,.detail-tile,.project-related,.settings-panel,.secondary,.back,.notification-trigger{transition:none!important}
 }
 
 </style>
