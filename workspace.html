@@ -1385,7 +1385,7 @@ function renderActivity(){
 $("activityJump").addEventListener("click",()=>{renderActivity();go("activity")});
 $("activitySearch").addEventListener("input",renderActivity);
 $("activityFilters").addEventListener("click",e=>{const b=e.target.closest("[data-activity-filter]");if(!b)return;activityFilter=b.dataset.activityFilter;$("activityFilters").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));renderActivity()});
-$("clearActivityBtn").addEventListener("click",()=>{if(!readNotificationLog().length)return;if(!confirm("مسح سجل النشاط المحلي بالكامل؟ لن يتم حذف مشاريعك أو إعداداتك."))return;try{localStorage.removeItem(NOTIFICATION_KEY)}catch{}renderActivity();renderNotifications()});
+$("clearActivityBtn").addEventListener("click",()=>{if(!readNotificationLog().length)return;if(!confirm("مسح سجل النشاط المحلي بالكامل؟ لن يتم حذف مشاريعك أو إعداداتك."))return;try{localStorage.removeItem(NOTIFICATION_KEY);if(localStorage.getItem(NOTIFICATION_KEY)!==null)throw Error("verify")}catch{alert("تعذر مسح سجل النشاط؛ لم يتم تحديث العرض وكأن العملية نجحت. تحقق من مساحة التخزين وحاول مجدداً.");return}renderActivity();renderNotifications()});
 function openNotifications(){renderNotifications();$("notificationLayer").hidden=false;$("notificationBtn").setAttribute("aria-expanded","true");$("closeNotifications").focus()}
 function closeNotifications(){$("notificationLayer").hidden=true;$("notificationBtn").setAttribute("aria-expanded","false");$("notificationBtn").focus()}
 $("notificationBtn").addEventListener("click",openNotifications);
