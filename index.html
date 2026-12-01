@@ -469,6 +469,16 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 .side-profile-link.source{border-color:#9dbaff44;background:#9dbaff10;color:#b9ceff}
 @media(max-width:650px){.side-profile-wrap{padding:0 13px;margin-top:18px}.side-profile-grid{grid-template-columns:1fr}.side-profile-panel{padding:16px}.side-profile-hero{border-radius:19px}}
 
+
+/* Dashboard intelligence strip */
+.dashboard-intel{margin:24px 0 64px;padding:clamp(17px,3vw,25px);border:1px solid #9dbaff22;border-radius:22px;background:linear-gradient(135deg,#111c2b,#101724 65%,#17212d)}
+.intel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:17px}.intel-head h2{font-size:clamp(18px,2.5vw,24px);margin:6px 0 3px}.intel-head p{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+.intel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.intel-card{min-width:0;padding:15px;border:1px solid #ffffff12;border-radius:15px;background:#ffffff06}.intel-card span{display:block;color:#9bacc2;font-size:9px}.intel-card strong{display:block;margin:8px 0 3px;font:800 26px Manrope;color:#dce8ff}.intel-card small{color:var(--muted);font-size:9px;line-height:1.7}
+.intel-recent{display:grid;gap:7px;margin-top:12px}.intel-event{display:flex;align-items:center;gap:11px;min-width:0;padding:10px 12px;border:1px solid #ffffff0d;border-radius:12px;background:#080f1b55}.intel-event i{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#70dfcf;box-shadow:0 0 10px #70dfcf66}.intel-event span{display:grid;gap:3px;min-width:0;flex:1}.intel-event strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}.intel-event small{color:var(--muted);font-size:9px}
+.intel-empty{padding:12px;border:1px dashed #ffffff20;border-radius:11px;color:var(--muted);font-size:10px}.intel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.intel-actions button{border:1px solid #ffffff20;border-radius:10px;padding:9px 12px;background:#ffffff08;color:#d5e1f2;font-size:10px;cursor:pointer}
+@media(max-width:620px){.dashboard-intel{margin:18px 0 46px;padding:15px;border-radius:18px}.intel-head{align-items:flex-start;flex-direction:column}.intel-grid{gap:7px}.intel-card{padding:11px 9px}.intel-card strong{font-size:22px}.intel-card small{font-size:8px}}
+@media(max-width:370px){.intel-grid{grid-template-columns:1fr}.intel-card{display:flex;align-items:center;gap:10px;justify-content:space-between}.intel-card strong{margin:0}}
+
 </style>
 </head>
 <body><div class="shell">
@@ -500,6 +510,12 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
   <div class="command-progress-panel"><div class="command-panel-title"><div><span class="section-tag">PUBLISHING STATUS</span><h3>حالة الإتاحة</h3></div><strong id="commandPercent">0%</strong></div><div class="command-track"><i id="commandProgress"></i></div><div class="command-legend"><span><i class="legend-published"></i> روابط متاحة <b id="commandPublished">0</b></span><span><i class="legend-pending"></i> روابط غير متاحة <b id="commandPending">0</b></span></div></div>
   <div class="command-launch-panel"><div class="command-panel-title"><div><span class="section-tag">QUICK LAUNCH</span><h3>وصول سريع</h3></div><small>روابط مؤكدة فقط</small></div><div id="commandLaunch" class="command-launch-list"></div></div>
  </div>
+</section>
+<section class="dashboard-intel" aria-label="نبض المجموعة">
+ <div class="intel-head"><div><span class="section-tag">COLLECTION PULSE / 02</span><h2>نبض مجموعتك</h2><p>صورة مختصرة لحالة الروابط وآخر العمليات المسجلة في مكتبتك.</p></div><span class="command-live"><i></i> بيانات محلية مباشرة</span></div>
+ <div class="intel-grid"><article class="intel-card"><span>مصادر GitHub فقط</span><strong id="intelSourceOnly">0</strong><small>مصدر مسجل دون رابط تشغيل</small></article><article class="intel-card"><span>تحتاج إلى روابط</span><strong id="intelNoLinks">0</strong><small>لا رابط تشغيل أو مصدر مسجل</small></article><article class="intel-card"><span>آخر نشاط مسجل</span><strong id="intelLastActivity">—</strong><small id="intelLastActivityTitle">لا توجد عمليات مسجلة بعد</small></article></div>
+ <div class="intel-recent" id="intelRecent"><div class="intel-empty">ستظهر هنا أحدث عملياتك المسجلة.</div></div>
+ <div class="intel-actions"><button type="button" data-go="manager">إدارة المشاريع ←</button><button type="button" data-go="activity">سجل النشاط ←</button></div>
 </section>
 <section class="section"><div class="section-head"><div><div class="section-tag">EXPLORE THE HUB</div><h2>ابدأ من هنا</h2><p>ثلاث وجهات رئيسية تنظّم عالم مشاريعك.</p></div></div>
 <div class="category-grid">
@@ -705,6 +721,13 @@ function renderMainDirectory(){
  $("mainEntertainmentSection").hidden=mainFilter==="education"||(!entertainment.length&&Boolean(q));
  $("mainCount").innerHTML='عرض <strong>'+filtered.length+'</strong> من <strong>'+projects.length+'</strong> مشاريع رئيسية';
 }
+function renderDashboardIntel(){
+ const all=[...projects,...starterSide,...customSide],sourceOnly=all.filter(p=>!p.url&&p.sourceUrl).length,noLinks=all.filter(p=>!p.url&&!p.sourceUrl).length;
+ const log=readNotificationLog().sort((a,b)=>(b.time||0)-(a.time||0));
+ $("intelSourceOnly").textContent=sourceOnly;$("intelNoLinks").textContent=noLinks;
+ if(log.length){const latest=log[0],d=new Date(latest.time||0);$("intelLastActivity").textContent=Number.isNaN(d.getTime())?"—":d.toLocaleDateString("ar-SA",{day:"numeric",month:"short"});$("intelLastActivityTitle").textContent=latest.title;$("intelRecent").innerHTML=log.slice(0,3).map(x=>'<div class="intel-event"><i></i><span><strong>'+esc(x.title)+'</strong><small>'+esc(x.description||"")+'</small></span><small>'+new Date(x.time||0).toLocaleDateString("ar-SA",{day:"numeric",month:"short"})+'</small></div>').join("")}
+ else{$("intelLastActivity").textContent="—";$("intelLastActivityTitle").textContent="لا توجد عمليات مسجلة بعد";$("intelRecent").innerHTML='<div class="intel-empty">سيظهر هنا آخر نشاط بعد تنفيذ عملية على المكتبة.</div>'}
+}
 function renderCommandCenter(){
  const side=starterSide.concat(customSide);
  const all=[...projects,...side];
@@ -719,6 +742,7 @@ function renderCommandCenter(){
  $("commandPublished").textContent=live.length;
  $("commandPending").textContent=pending;
  $("commandLaunch").innerHTML=live.length?live.slice(0,4).map(p=>'<a class="command-launch-item" href="'+esc(p.url)+'" target="_blank" rel="noopener"><span class="launch-symbol">'+esc(p.symbol||"↗")+'</span><span><strong>'+esc(p.name)+'</strong><small>'+(p.type==="education"?"مشروع رئيسي":p.cat==="school"?"مشروع تعليمي":"أداة مستقلة")+'</small></span><b>↗</b></a>').join(""):'<p class="command-empty">ستظهر هنا المشاريع عند إضافة روابط تشغيل مؤكدة.</p>';
+ renderDashboardIntel();
 }
 function renderOverview(){
  const side=starterSide.concat(customSide);
