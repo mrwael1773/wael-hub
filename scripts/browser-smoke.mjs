@@ -79,7 +79,7 @@ try {
       brand: { left: brand.left, right: brand.right },
       actions: { left: actions.left, right: actions.right },
       quickNavRect: { left: quick.left, right: quick.right, top: quick.top, bottom: quick.bottom },
-      quickNavHitTarget: quickHit?.id || quickHit?.closest("button")?.id || quickHit?.tagName,
+      quickNavHitTarget: quickHit?.id || quickHit?.closest("button")?.id || quickHit?.tagName, quickRect: {left: quick.left, right: quick.right, top: quick.top, bottom: quick.bottom}, quickHitOuter: quickHit?.outerHTML?.slice(0,180), buttonRects: [...document.querySelectorAll(".top-actions button")].map(b => ({id:b.id,left:b.getBoundingClientRect().left,right:b.getBoundingClientRect().right,top:b.getBoundingClientRect().top,bottom:b.getBoundingClientRect().bottom})),
       quickNavHitHtml: quickHit?.outerHTML?.slice(0,220),
       managerOverlapsNav: overlaps(manager, nav),
       activityOverlapsNav: overlaps(activity, nav),
