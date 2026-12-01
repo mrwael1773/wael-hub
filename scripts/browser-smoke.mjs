@@ -140,6 +140,46 @@ try {
   await page.locator("#sideItems [data-remove]").last().click();
   check(await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-side-v2") || "[]").length) === 0, "Side project can be deleted after confirmation");
 
+  const createSideProject = async name => {
+    await page.locator("#addBtn").click();
+    await page.locator("#pName").fill(name);
+    await page.locator("#pDesc").fill("Temporary stable-ID regression test project.");
+    await page.locator("#pUrl").fill("");
+    await page.locator("#pSourceUrl").fill("");
+    await page.locator("#pCat").selectOption("tools");
+    await page.locator("#saveProject").click();
+  };
+  await createSideProject("Stable Project A");
+  await createSideProject("Stable Project B");
+  const stableProjectBId = await page.locator("#sideItems .side-item").filter({ hasText: "Stable Project B" }).locator("[data-side-detail]").getAttribute("data-side-detail");
+  check(Boolean(stableProjectBId), "Second custom project has a stable identifier");
+  await page.locator("#managerJump").click();
+  await page.locator("#plannerProject").selectOption({ label: "Stable Project B" });
+  await page.locator("#plannerTaskTitle").fill("Stable project linked task");
+  await page.locator("#plannerForm button[type=submit]").click();
+  const linkedTaskBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-project-tasks-v1") || "[]")[0]);
+  check(linkedTaskBeforeReload?.projectId === stableProjectBId, "Task stores the selected custom project identifier");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const stableProjectBIdAfterReload = await page.locator("#sideItems .side-item").filter({ hasText: "Stable Project B" }).locator("[data-side-detail]").getAttribute("data-side-detail");
+  const linkedTaskAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-project-tasks-v1") || "[]")[0]);
+  check(stableProjectBIdAfterReload === stableProjectBId, "Custom project identifier survives a page reload");
+  check(linkedTaskAfterReload?.projectId === stableProjectBIdAfterReload, "Project task remains linked after a page reload");
+  await page.locator('.nav [data-go="side"]').click();
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#sideItems .side-item").filter({ hasText: "Stable Project A" }).locator("[data-remove]").click();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const stableProjectBIdAfterDelete = await page.locator("#sideItems .side-item").filter({ hasText: "Stable Project B" }).locator("[data-side-detail]").getAttribute("data-side-detail");
+  const linkedTaskAfterDelete = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-project-tasks-v1") || "[]")[0]);
+  check(stableProjectBIdAfterDelete === stableProjectBId, "Deleting another project does not change the remaining project identifier");
+  check(linkedTaskAfterDelete?.projectId === stableProjectBIdAfterDelete, "Task remains linked after deleting a different project");
+  await page.locator("#managerJump").click();
+  check((await page.locator("#plannerList").innerText()).includes("Stable project linked task"), "Linked task remains visible in the planner after project deletion");
+  await page.locator("#plannerList [data-task-delete]").first().click();
+  await page.locator('.nav [data-go="side"]').click();
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#sideItems .side-item").filter({ hasText: "Stable Project B" }).locator("[data-remove]").click();
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-side-v2") || "[]").length) === 0, "Stable-ID regression fixtures are cleaned up");
+
   const projectDownloadPromise = page.waitForEvent("download");
   await page.locator("#exportBtn").click();
   const projectDownload = await projectDownloadPromise;
