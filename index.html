@@ -884,6 +884,7 @@ function projectWorkspace(p,kind){
 }
 const FAVORITE_PROJECTS_KEY="wael-hub-favorites-v1";
 function readFavoriteProjects(){try{const value=JSON.parse(localStorage.getItem(FAVORITE_PROJECTS_KEY)||"[]");return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&["main","side"].includes(x.kind)).slice(0,30):[]}catch{return []}}
+function isFavoriteProject(id,kind){return readFavoriteProjects().some(x=>x.id===id&&x.kind===kind)}
 function toggleFavoriteProject(id,kind){const current=readFavoriteProjects(),exists=current.some(x=>x.id===id&&x.kind===kind),next=exists?current.filter(x=>!(x.id===id&&x.kind===kind)):[{id,kind},...current].slice(0,30);try{localStorage.setItem(FAVORITE_PROJECTS_KEY,JSON.stringify(next))}catch{}renderFavoriteProjects();return !exists}
 function renderFavoriteProjects(){const root=$("favoriteProjects");if(!root)return;const items=readFavoriteProjects().map(x=>({...x,project:x.kind==="main"?projects.find(p=>p.id===x.id):starterSide.concat(customSide).find(p=>p.id===x.id)})).filter(x=>x.project);root.innerHTML=items.length?items.map(x=>'<button type="button" class="recent-project '+(x.kind==="side"?"side":"")+'" data-favorite-open-'+x.kind+'="'+esc(x.id)+'"><span class="recent-project-icon">★</span><strong>'+esc(x.project.name)+'</strong><small>'+(x.kind==="main"?"مشروع رئيسي":"مشروع جانبي")+" · مفضّل</small></button>").join(""):'<div class="recent-projects-empty">أضف المشاريع إلى المفضلة من صفحة تفاصيلها.</div>'}
 function projectNavigation(p,kind){
