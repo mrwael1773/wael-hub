@@ -955,12 +955,17 @@ const starterSide=[
 let customSide=[];let editingId=null;
 function normalizeSideProjects(list){
  if(!Array.isArray(list))return [];
+ const usedIds=new Set();
  return list.filter(x=>x&&typeof x.name==="string"&&typeof x.desc==="string").map((x,i)=>{
   let url="",sourceUrl="";
   try{const parsed=new URL(String(x.url||""));if(["http:","https:"].includes(parsed.protocol))url=parsed.href}catch{}
   try{const parsedSource=new URL(String(x.sourceUrl||""));if(["http:","https:"].includes(parsedSource.protocol))sourceUrl=parsedSource.href}catch{}
   const originalId=String(x.id||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,48);
-  return {id:"custom-"+i+"-"+(originalId||"item"),name:x.name.trim().slice(0,90),desc:x.desc.trim().slice(0,320),url,sourceUrl,cat:x.cat==="school"?"school":"tools",status:url?"تمت إضافة الرابط":"الرابط غير متاح",symbol:String(x.symbol||"✦").slice(0,8),custom:true};
+  const baseId=originalId?(originalId.startsWith("custom-")?originalId:"custom-"+originalId):"custom-item-"+i;
+  let id=baseId,suffix=1;
+  while(usedIds.has(id)){id=baseId+"-"+suffix++}
+  usedIds.add(id);
+  return {id,name:x.name.trim().slice(0,90),desc:x.desc.trim().slice(0,320),url,sourceUrl,cat:x.cat==="school"?"school":"tools",status:url?"تمت إضافة الرابط":"الرابط غير متاح",symbol:String(x.symbol||"✦").slice(0,8),custom:true};
  }).filter(x=>x.name&&x.desc);
 }
 try{customSide=normalizeSideProjects(JSON.parse(localStorage.getItem("wael-hub-side-v2")||"[]"))}catch{customSide=[]}
