@@ -610,6 +610,72 @@ body[data-visual="minimal"] .category-card .art{opacity:.28}body[data-visual="mi
  :where(button,a,[role="button"]):not(:disabled){transition:none!important}
  :where(button,a,[role="button"]):not(:disabled):active{transform:none}
 }
+
+/* WAEL HUB IPHONE EXPERIENCE */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-overflow-scrolling:touch}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+@media(max-width:620px){
+ html,body{width:100%;overflow-x:hidden}
+ body{min-height:100dvh}
+ .topbar{height:auto;min-height:66px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions";align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+ .topbar>.brand{grid-area:brand;min-width:0}
+ .topbar>.top-actions{grid-area:actions;display:flex;align-items:center;justify-content:flex-end;gap:5px;max-width:min(70vw,330px);min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 2px 5px}
+ .topbar>.top-actions::-webkit-scrollbar{display:none}
+ .topbar>.top-actions>*{flex:0 0 auto}
+ .topbar>.top-actions .primary{min-width:40px;min-height:40px;padding:8px 10px}
+ .topbar>.top-actions .secondary{min-width:40px;min-height:40px;padding:8px}
+ .topbar>.top-actions .notification-trigger{width:40px;height:40px;flex:0 0 40px}
+ .nav{position:fixed;z-index:70;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:auto;min-height:58px;padding:6px;border:1px solid #a7c1ff24;border-radius:18px;background:rgba(13,21,36,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 32px #0009,0 0 0 1px #ffffff08 inset}
+ .nav button{min-width:0;min-height:46px;padding:7px 3px;font-size:clamp(9px,2.6vw,11px);line-height:1.35;white-space:normal;display:flex;align-items:center;justify-content:center}
+ main{padding-inline:13px;padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+ .hero{min-height:unset;margin:16px 0 26px;padding:24px 19px;border-radius:22px;grid-template-columns:1fr;gap:12px}
+ .hero-copy{min-width:0}.hero h1{font-size:clamp(38px,11vw,54px);margin:16px 0 12px;line-height:1.16}.hero p{font-size:12px;line-height:1.9}
+ .hero-actions{gap:8px;margin-top:19px}.hero-actions>*{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+ .visual{height:260px;min-width:0;overflow:hidden;transform:scale(.9);transform-origin:center}
+ .hub-overview,.main-directory,.side-overview,.project-task-space,.hub-reports,.project-health-center{border-radius:16px}
+ .toolbar{align-items:stretch;flex-direction:column}.toolbar .search{width:auto;min-height:44px}
+ .filterrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.filter{min-height:40px;padding:8px 5px}
+ .project-grid,.side-grid{grid-template-columns:1fr;gap:11px}
+ .project{display:grid;grid-template-columns:112px minmax(0,1fr);min-width:0}
+ .project-art{height:100%;min-height:170px}
+ .project-body{padding:13px;min-width:0}.project h3{font-size:15px;margin:10px 0 5px}.project p{font-size:10px;min-height:0;line-height:1.7}
+ .project-foot{align-items:flex-start;flex-direction:column;gap:8px;padding-top:10px;margin-top:11px}
+ .project-foot button,.project-foot a{min-height:38px}
+ .side-item{min-height:unset;padding:15px}.side-item p{min-height:0}
+ .detail-hero{margin:17px 0 20px;padding:21px 17px;border-radius:20px}.detail-hero h1{font-size:clamp(29px,8vw,42px);margin:20px 0 8px}.detail-hero p{font-size:11px;line-height:1.9}
+ .detail-sections{gap:9px;margin-bottom:35px}.detail-tile{padding:15px}
+ .project-task-form>div{gap:7px}.project-task-form input{min-height:44px;font-size:16px}
+ .modal-bg{align-items:flex-end;padding:0 8px max(8px,env(safe-area-inset-bottom))}
+ .modal{width:100%;max-height:calc(90dvh - env(safe-area-inset-top));border-radius:22px 22px 14px 14px;padding:18px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+ .quick-nav-modal{max-height:88dvh}
+ .notification-layer{align-items:flex-end;justify-content:center;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+ .notification-panel{width:100%;max-height:82dvh;border-radius:22px}
+ .notification-panel-head{padding:17px 16px 13px}
+ .notification-list{padding:8px 10px;overscroll-behavior:contain}
+ .global-results{max-height:42dvh;overflow-y:auto;overscroll-behavior:contain}
+ .settings-panel{padding:15px}.settings-field,.settings-toggle{gap:9px;padding:12px 0}.settings-field select{max-width:48%;min-height:42px}
+ input,select,textarea{font-size:16px}
+ footer{gap:8px;flex-wrap:wrap;padding:20px 13px calc(110px + env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+ .topbar>.top-actions{max-width:66vw}
+ .brand{font-size:10px;letter-spacing:.09em}.brandmark{width:31px;height:31px}
+ .project{grid-template-columns:94px minmax(0,1fr)}
+ .project-art{min-height:160px}
+ .project-body{padding:11px}
+ .project-foot button,.project-foot a{font-size:10px}
+ .hero{padding:21px 15px}.visual{height:225px;transform:scale(.82)}
+ .nav button{font-size:9px}
+}
+@media(hover:none){
+ .project:hover .project-art svg{transform:none;filter:none}
+ .project:hover,.side-item:hover,.project-related:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .topbar,.nav,.modal,.notification-panel{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body><div class="shell">
