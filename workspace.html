@@ -1171,7 +1171,7 @@ function normalizeSideProjects(list){
 try{customSide=normalizeSideProjects(JSON.parse(localStorage.getItem("wael-hub-side-v2")||"[]"))}catch{customSide=[]}
 const $=id=>document.getElementById(id);let sideFilter="all";
 const NOTIFICATION_KEY="wael-hub-notification-log-v1",NOTIFICATION_SEEN_KEY="wael-hub-notification-seen-v1";
-function readNotificationLog(){try{const x=JSON.parse(localStorage.getItem(NOTIFICATION_KEY)||"[]");return Array.isArray(x)?x.filter(n=>n&&typeof n.id==="string"&&typeof n.title==="string").slice(0,40):[]}catch{return []}}
+function readNotificationLog(){try{const x=JSON.parse(localStorage.getItem(NOTIFICATION_KEY)||"[]");return Array.isArray(x)?x.filter(n=>n&&typeof n==="object"&&!Array.isArray(n)&&typeof n.id==="string"&&n.id.length>0&&typeof n.title==="string"&&n.title.length>0&&typeof n.description==="string"&&Number.isFinite(n.time)&&Math.abs(n.time)<=8640000000000000).slice(0,40):[]}catch{return []}}
 function recordHubEvent(title,description,kind="info",destination="side"){
  const log=readNotificationLog();log.unshift({id:"event-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),title,description,kind,destination,time:Date.now()});
  try{localStorage.setItem(NOTIFICATION_KEY,JSON.stringify(log.slice(0,40)))}catch{}
