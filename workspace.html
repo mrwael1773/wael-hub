@@ -1030,6 +1030,8 @@ input::placeholder,textarea::placeholder{color:#8290a6;opacity:1}
  #home .hero:after,#home .hero-copy,#home .visual:before,#home .orb,#home .ring,#home .orbit-node{animation:none!important}
 }
 
+/* Remove the duplicate featured project list; the full directory is the single source of truth. */
+#home>.section:last-child{display:none!important}
 </style>
 </head>
 <body><div class="shell">
@@ -1381,7 +1383,7 @@ function art(tone,symbol){let col=tone==="purple"?"#c4a1ff":tone==="green"?"#70d
 function projectCard(p){return '<article class="project"><div class="project-art '+p.tone+'">'+art(p.tone,p.symbol)+'</div><div class="project-body"><div class="project-meta"><span class="pill">'+(p.type==="education"?"تعليمي":"ترفيهي")+'</span><span class="status '+(p.url?"":"build")+'">'+p.status+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><div class="project-foot"><button data-detail="'+p.id+'">استكشف المشروع ←</button>'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">فتح النظام ↗</a>':'<span class="disabled">لا يوجد رابط تشغيل</span>')+'</div></div></article>'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 let mainFilter="all";
-function renderProjects(){$("featured").innerHTML=projects.slice(0,3).map(projectCard).join("");renderMainDirectory()}
+function renderProjects(){$("featured").replaceChildren();renderMainDirectory()}
 function renderMainDirectory(){
  const q=$("mainSearch").value.trim().toLowerCase();
  const filtered=projects.filter(p=>(mainFilter==="all"||p.type===mainFilter)&&((p.name+" "+p.desc).toLowerCase().includes(q)));
@@ -1466,7 +1468,7 @@ function projectWorkspace(p,kind){
 const FAVORITE_PROJECTS_KEY="wael-hub-favorites-v1";
 function readFavoriteProjects(){try{const value=JSON.parse(localStorage.getItem(FAVORITE_PROJECTS_KEY)||"[]");return Array.isArray(value)?value.filter(x=>x&&typeof x.id==="string"&&["main","side"].includes(x.kind)).slice(0,30):[]}catch{return []}}
 function isFavoriteProject(id,kind){return readFavoriteProjects().some(x=>x.id===id&&x.kind===kind)}
-function toggleFavoriteProject(id,kind){const current=readFavoriteProjects(),exists=current.some(x=>x.id===id&&x.kind===kind),next=exists?current.filter(x=>!(x.id===id&&x.kind===kind)):[{id,kind},...current].slice(0,30);try{localStorage.setItem(FAVORITE_PROJECTS_KEY,JSON.stringify(next))}catch{}renderFavoriteProjects();return !exists}
+function toggleFavoriteProject(id,kind){const current=readFavoriteProjects(),exists=current.some(x=>x.id===id&&x.kind===kind),next=exists?current.filter(x=>!(x.id===id&&x.kind===kind)):[{id,kind},...current].slice(0,30);try{localStorage.setItem(FAVORITE_PROJECTS_KEY,JSON.stringify(next))}catch{}renderFavoriteProjects();renderRecentProjects();return !exists}
 let favoriteCategoryFilter="all";
 function favoriteProjectCategory(item){if(item.kind==="main")return item.project.type==="education"?"education":"entertainment";return item.project.cat==="school"?"education":"tools"}
 function renderFavoriteProjects(){const root=$("favoriteProjects");if(!root)return;const items=readFavoriteProjects().map(x=>({...x,project:x.kind==="main"?projects.find(p=>p.id===x.id):starterSide.concat(customSide).find(p=>p.id===x.id)})).filter(x=>x.project);const counts={all:items.length,education:0,entertainment:0,tools:0};items.forEach(x=>counts[favoriteProjectCategory(x)]++);document.querySelectorAll("[data-favorite-filter]").forEach(b=>{const active=b.dataset.favoriteFilter===favoriteCategoryFilter;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));const key=b.dataset.favoriteFilter;const label={all:"الكل",education:"تعليمي",entertainment:"ترفيهي",tools:"أدوات"}[key];b.textContent=label+" ("+counts[key]+")"});const visible=items.filter(x=>favoriteCategoryFilter==="all"||favoriteProjectCategory(x)===favoriteCategoryFilter);root.innerHTML=visible.length?visible.map(x=>'<button type="button" class="recent-project '+(x.kind==="side"?"side":"")+'" data-favorite-open-'+x.kind+'="'+esc(x.id)+'"><span class="recent-project-icon">★</span><strong>'+esc(x.project.name)+'</strong><small>'+({education:"تعليمي",entertainment:"ترفيهي",tools:"أدوات"}[favoriteProjectCategory(x)])+' · مفضّل</small></button>').join(""):items.length?'<div class="recent-projects-empty">لا توجد مشاريع مفضلة ضمن هذا التصنيف.</div>':'<div class="recent-projects-empty">أضف المشاريع إلى المفضلة من صفحة تفاصيلها.</div>'}
