@@ -859,6 +859,7 @@ function renderOverview(){
  $("statProgress").style.width=percent+"%";
  $("statProgress").parentElement.setAttribute("aria-label",percent+"% من المشاريع لها روابط منشورة");
  renderCommandCenter();
+ renderFavoriteProjects();
 }
 function renderSide(){
  let q=$("sideSearch").value.trim().toLowerCase();
