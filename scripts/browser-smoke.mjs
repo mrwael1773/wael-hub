@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 
 const html = await readFile(new URL("../index.html", import.meta.url));
 const server = createServer((req, res) => {
@@ -13,7 +13,8 @@ await new Promise((resolve, reject) => {
 });
 const address = server.address();
 const url = `http://127.0.0.1:${address.port}/`;
-const browser = await chromium.launch({ headless: true });
+const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
+const browser = await engine.launch({ headless: true });
 const errors = [];
 const checks = [];
 
