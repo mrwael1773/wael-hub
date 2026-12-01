@@ -1,0 +1,56 @@
+name: Validate Wael Hub redesign
+on:
+  push:
+    branches:
+      - "redesign/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check HTML structure and JavaScript syntax
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          required = [
+              'id="home"', 'id="main"', 'id="side"', 'id="educational"',
+              'id="entertainment"', 'id="sideItems"', 'id="detail"',
+              'id="projectForm"', 'id="exportBtn"', 'id="importBtn"'
+          ]
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("Missing required UI elements: " + ", ".join(missing))
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline script, found {len(scripts)}")
+          ids = re.findall(r'\bid="([^"]+)"', html)
+          dynamic_ids = {"'+esc(p.id)+'"}
+          static_ids = [value for value in ids if value not in dynamic_ids]
+          duplicates = sorted({value for value in static_ids if static_ids.count(value) > 1})
+          if duplicates:
+              raise SystemExit("Duplicate static HTML IDs: " + ", ".join(duplicates))
+          js_refs = re.findall(r'\$\("([^"]+)"\)', scripts[0])
+          missing_refs = sorted(set(js_refs) - set(static_ids))
+          if missing_refs:
+              raise SystemExit("JavaScript references missing HTML IDs: " + ", ".join(missing_refs))
+          Path("/tmp/wael-hub-script.js").write_text(scripts[0], encoding="utf-8")
+          print("HTML structure, static IDs, and JavaScript DOM references passed.")
+          PY
+          node --check /tmp/wael-hub-script.js
+          echo "JavaScript syntax check passed."
+          node --check scripts/browser-smoke.mjs
+          echo "Browser test script syntax check passed."
+      - name: Install isolated browser-test dependency
+        run: npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+      - name: Run responsive browser smoke tests (Chromium)
+        run: node scripts/browser-smoke.mjs
+      - name: Run responsive browser smoke tests (WebKit)
+        run: BROWSER=webkit node scripts/browser-smoke.mjs
