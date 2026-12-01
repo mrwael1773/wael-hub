@@ -725,7 +725,7 @@ button,a{touch-action:manipulation}
 <body><div class="shell">
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a><header class="topbar"><a class="brand" href="#home" aria-label="Wael Hub"><span class="brandmark">✦</span><span>WAEL HUB<small>PERSONAL DIGITAL SPACE</small></span></a>
 <nav class="nav" aria-label="التنقل الرئيسي"><button class="active" data-go="home" aria-controls="home" aria-current="page">الرئيسية</button><button data-go="main" aria-controls="main">المشاريع الرئيسية</button><button data-go="side" aria-controls="side">المشاريع الجانبية</button><button data-go="settings" aria-controls="settings">الإعدادات</button></nav>
-<div class="top-actions"><button class="secondary" id="quickNavJump" type="button" aria-label="التنقل السريع" title="التنقل السريع">⌘ تنقّل</button><button class="secondary" id="searchJump" aria-label="بحث في جميع المشاريع" title="بحث في جميع المشاريع">⌕ بحث</button><button class="notification-trigger" id="notificationBtn" type="button" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">🔔</span><i id="notificationBadge" hidden>0</i></button><button class="notification-trigger activity-trigger" id="activityJump" type="button" aria-label="سجل النشاط" title="سجل النشاط">◷</button><button class="notification-trigger manager-trigger" id="managerJump" type="button" aria-label="إدارة المشاريع" title="إدارة المشاريع">▦</button><button class="primary" id="addBtn">＋ إضافة مشروع</button></div></header>
+<div class="top-actions"><button class="secondary" id="quickNavJump" type="button" aria-label="التنقل السريع" title="التنقل السريع">⌘ تنقّل</button><button class="secondary" id="searchJump" aria-label="بحث في جميع المشاريع" aria-keyshortcuts="Control+K Meta+K /" title="بحث في جميع المشاريع (⌘K أو Ctrl+K أو /)">⌕ بحث</button><button class="notification-trigger" id="notificationBtn" type="button" aria-label="الإشعارات" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">🔔</span><i id="notificationBadge" hidden>0</i></button><button class="notification-trigger activity-trigger" id="activityJump" type="button" aria-label="سجل النشاط" title="سجل النشاط">◷</button><button class="notification-trigger manager-trigger" id="managerJump" type="button" aria-label="إدارة المشاريع" title="إدارة المشاريع">▦</button><button class="primary" id="addBtn">＋ إضافة مشروع</button></div></header>
 <main id="main-content" tabindex="-1">
 <section class="view active" id="home">
 <div class="hero"><div class="hero-copy"><div class="eyebrow"><i class="pulse"></i> مساحة وائل الرقمية</div><h1>كل مشاريعك.<br><span>عالم واحد.</span></h1><p>بوابتك الشخصية إلى الأنظمة التي تبنيها، والألعاب التي تطورها، والأدوات والتجارب التي تصنعها. كل شيء مرتب في مكان واحد.</p><div class="hero-actions"><button class="primary" data-go="main">استكشف المشاريع الرئيسية ↙</button><button class="secondary" data-go="side">تصفح المشاريع الجانبية</button></div></div>
@@ -1050,7 +1050,7 @@ function go(id,updateHash=true){
    b.classList.toggle("active",active);
    if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   $("main-content").focus({preventScroll:true});
  };
  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1270,7 +1270,9 @@ $("globalResults").addEventListener("click",e=>{const task=e.target.closest("[da
 $("closeSearch").onclick=()=>{$("searchModal").classList.remove("show");$("searchJump").focus()};
 $("searchModal").onclick=e=>{if(e.target===$("searchModal")){$("searchModal").classList.remove("show");$("searchJump").focus()}};
 document.addEventListener("keydown",e=>{
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&!$("modal").classList.contains("show")){e.preventDefault();$("searchModal").classList.add("show");$("globalSearch").value="";renderGlobalSearch();$("globalSearch").focus();return}
+ const typing=e.target instanceof HTMLElement&&(e.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
+ const searchShortcut=((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")||(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key==="/");
+ if(searchShortcut&&!typing&&!$("modal").classList.contains("show")&&!$("searchModal").classList.contains("show")&&!$("quickNavModal").classList.contains("show")&&$("notificationLayer").hidden){e.preventDefault();$("searchModal").classList.add("show");$("globalSearch").value="";renderGlobalSearch();$("globalSearch").focus();return}
  const activeModal=$("modal").classList.contains("show")?$("modal"):$("searchModal").classList.contains("show")?$("searchModal"):$("quickNavModal").classList.contains("show")?$("quickNavModal"):null;
  if(e.key==="Escape"&&!$("notificationLayer").hidden){e.preventDefault();closeNotifications();return}
  if(!activeModal)return;
