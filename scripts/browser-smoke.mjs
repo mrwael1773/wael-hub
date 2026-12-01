@@ -81,7 +81,7 @@ try {
   await page.locator("#addBtn").click();
   check(await page.locator("#modal").evaluate(el => el.classList.contains("show")), "Add-project dialog opens");
   await page.keyboard.press("Escape");
-  check(!(await page.locator("#modal").evaluate(el => el.classList.contains("show")), "Add-project dialog closes with Escape");
+  check(!(await page.locator("#modal").evaluate(el => el.classList.contains("show"))), "Add-project dialog closes with Escape");
 
   check(await page.locator("#project-planner").count() === 1, "Project planner navigation target exists");
   check(errors.length === 0, `No uncaught browser JavaScript errors (${errors.join("; ")})`);
