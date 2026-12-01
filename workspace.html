@@ -1528,12 +1528,16 @@ function renderQuickNav(){
  const resolve=x=>all.find(p=>p.id===x.id&&p.kind===x.kind);
  const recent=readRecentProjects().map(resolve).filter(Boolean),favorites=readFavoriteProjects().map(resolve).filter(Boolean);
  const matches=q?all.filter(p=>(p.name+" "+p.desc+" "+(p.cat||"")).toLowerCase().includes(q)).slice(0,12):[];
+ const routes=[{id:"home",label:"الرئيسية",terms:"الرئيسية home"},{id:"main",label:"المشاريع الرئيسية",terms:"المشاريع الرئيسية رئيسي main"},{id:"side",label:"المشاريع الجانبية",terms:"المشاريع الجانبية جانبي side"},{id:"manager",label:"إدارة المشاريع",terms:"إدارة المشاريع الإدارة manager"},{id:"manager-library",label:"مركز الوثائق",terms:"مركز الوثائق الوثائق library"},{id:"activity",label:"سجل النشاط",terms:"سجل النشاط النشاط activity"},{id:"settings",label:"الإعدادات",terms:"الإعدادات settings"}];
+ const routeMatches=q?routes.filter(x=>(x.label+" "+x.terms).toLowerCase().includes(q)):[];
  const projectButton=p=>'<button type="button" class="quick-nav-project" data-qnav-'+p.kind+'="'+esc(p.id)+'"><span class="quick-nav-project-icon">'+esc(p.symbol||"✦")+'</span><span><strong>'+esc(p.name)+'</strong><small>'+(p.kind==="main"?"مشروع رئيسي":"مشروع جانبي")+'</small></span><span class="quick-nav-arrow">↗</span></button>';
- const group=(label,items)=>items.length?'<section class="quick-nav-group"><h4>'+label+'</h4>'+items.map(projectButton).join("")+'</section>':"";
+ const routeButton=x=>'<button type="button" class="quick-nav-project" data-qnav-go="'+x.id+'"><span class="quick-nav-project-icon">↗</span><span><strong>'+x.label+'</strong><small>قسم في Wael Hub</small></span><span class="quick-nav-arrow">↗</span></button>';
+ const group=(label,items,render=projectButton)=>items.length?'<section class="quick-nav-group"><h4>'+label+'</h4>'+items.map(render).join("")+'</section>':"";
  const options=all.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join("");
  ["quickTaskProject","quickPriorityProject"].forEach(id=>{const el=$(id),current=el.value;el.innerHTML=options;if(all.some(p=>p.id===current))el.value=current});
  const currentPriority=managerPriority($("quickPriorityProject").value);$("quickPriorityValue").value=currentPriority;
- $("quickNavResults").innerHTML=q?(matches.length?group("نتائج المشاريع",matches):'<div class="global-empty">لا توجد مشاريع مطابقة. جرّب اسماً آخر.</div>'):(group("آخر ما فتحته",recent)+group("مشاريعك المفضلة",favorites)+(!recent.length&&!favorites.length?'<div class="global-empty">ستظهر هنا اختصاراتك عند فتح المشاريع أو إضافتها للمفضلة.</div>':""));
+ $("quickNavModal").querySelector(".quick-nav-routes").hidden=Boolean(q);
+ $("quickNavResults").innerHTML=q?(group("نتائج الأقسام",routeMatches,routeButton)+group("نتائج المشاريع",matches)+(routeMatches.length||matches.length?"":'<div class="global-empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div>')):(group("آخر ما فتحته",recent)+group("مشاريعك المفضلة",favorites)+(!recent.length&&!favorites.length?'<div class="global-empty">ستظهر هنا المشاريع التي فتحتها أو أضفتها للمفضلة.</div>':""));
 }
 function openQuickNav(){
  $("quickTaskPanel").hidden=true;$("quickPriorityPanel").hidden=true;$("quickNavModal").classList.add("show");$("quickNavSearch").value="";renderQuickNav();$("quickNavSearch").focus();
