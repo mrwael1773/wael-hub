@@ -944,6 +944,92 @@ button:focus-visible,.project-related:focus-visible,.category-card:focus-visible
   }
 }
 
+
+/* Wael Hub visual consolidation — one clear hierarchy, no repeated dashboards */
+#home .command-grid,
+#home .command-progress-panel{display:none!important}
+#home .command-center .command-lower{display:block}
+#home .command-launch-panel{width:100%;min-width:0}
+#home .command-launch-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#home .dashboard-intel>.intel-head,
+#home .dashboard-intel>.intel-grid,
+#home .dashboard-intel>.intel-recent,
+#home .dashboard-intel>.intel-actions{display:none!important}
+#home .dashboard-intel{margin:0 0 64px;padding:0;border:0;background:transparent}
+#home .intel-focus-board{margin:0;padding:23px 25px;border:1px solid #9dbaff24;border-radius:22px;background:linear-gradient(120deg,#17243a,#121b2a 68%,#1d1a34);box-shadow:0 18px 48px #0002}
+#home .intel-focus-head{align-items:flex-start}
+#home .intel-focus-next{margin-top:16px}
+#home .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#home .category-card{min-height:238px;padding:25px}
+#home .category-card:focus-visible{outline-offset:4px}
+#home .recent-projects,#home .favorite-projects{margin:0 0 62px}
+#home .recent-projects-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+#home .command-center{margin:0 0 62px}
+#home .hub-overview{margin-bottom:54px}
+#home .hero{min-height:520px;margin-top:24px;margin-bottom:56px}
+#home .hero h1{max-width:720px;text-wrap:balance}
+#home .hero p{max-width:470px}
+#home .section{margin-bottom:68px}
+.topbar{gap:20px}
+.nav button{white-space:nowrap}
+.primary,.secondary,.filter,.main-filter,.back,.viewall{transition:transform .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.primary:hover,.secondary:hover,.filter:hover,.main-filter:hover,.back:hover{transform:translateY(-1px)}
+.project,.side-item,.category-card,.detail-tile,.recent-project,.favorite-filter{transition:transform .22s ease,border-color .22s ease,background-color .22s ease,box-shadow .22s ease}
+.project:hover,.side-item:hover,.category-card:hover{box-shadow:0 16px 38px #0003}
+button:disabled{cursor:not-allowed;opacity:.55}
+input::placeholder,textarea::placeholder{color:#8290a6;opacity:1}
+@media(max-width:900px){
+ #home .hero{min-height:unset;grid-template-columns:1fr .85fr;padding:34px}
+ #home .hero h1{font-size:clamp(40px,6vw,64px)}
+ #home .overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topbar{padding-inline:20px;gap:12px}
+}
+@media(max-width:760px){
+ #home .hero{grid-template-columns:1fr;margin:18px 0 38px;padding:27px 22px}
+ #home .visual{height:250px;min-height:0}
+ #home .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home .category-card:last-child{grid-column:1/-1}
+ #home .command-launch-list{grid-template-columns:1fr}
+ #home .intel-focus-board{padding:18px}
+ .topbar{height:auto;min-height:68px;flex-wrap:wrap;padding-block:10px}
+ .topbar .nav{order:3;width:100%;justify-content:center}
+ .topbar .top-actions{margin-inline-start:auto}
+}
+@media(max-width:620px){
+ #home .hub-overview{margin:0 0 38px;padding:17px}
+ #home .overview-intro{align-items:flex-start;flex-direction:column;gap:5px}
+ #home .overview-stat{padding:12px;gap:9px}
+ #home .overview-stat>i{display:none}
+ #home .overview-footer{gap:10px;flex-wrap:wrap}
+ #home .overview-progress{flex-basis:100%;max-width:none;margin:3px 0 0}
+ #home .category-grid{grid-template-columns:1fr}
+ #home .category-card:last-child{grid-column:auto}
+ #home .category-card{min-height:190px}
+ #home .recent-projects,#home .favorite-projects{margin-bottom:42px}
+ #home .recent-projects-grid{grid-template-columns:1fr}
+ #home .command-center{margin-bottom:42px}
+ #home .intel-focus-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #home .intel-focus-next strong{overflow-wrap:anywhere}
+ .topbar{align-items:center}
+ .topbar .nav{justify-content:stretch}
+}
+@media(max-width:390px){
+ #home .hero{padding:22px 17px}
+ #home .hero h1{font-size:39px}
+ #home .overview-stats{gap:7px}
+ #home .overview-stat{padding:10px}
+ #home .overview-icon{width:32px;height:32px;flex-basis:32px}
+ #home .intel-focus-stats{grid-template-columns:1fr}
+}
+@media(hover:none){
+ .primary:hover,.secondary:hover,.filter:hover,.main-filter:hover,.back:hover{transform:none}
+ .project:hover,.side-item:hover,.category-card:hover{transform:none;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .primary,.secondary,.filter,.main-filter,.back,.viewall,.project,.side-item,.category-card,.detail-tile,.recent-project,.favorite-filter{transition:none!important}
+ #home .hero:after,#home .hero-copy,#home .visual:before,#home .orb,#home .ring,#home .orbit-node{animation:none!important}
+}
+
 </style>
 </head>
 <body><div class="shell">
@@ -987,7 +1073,7 @@ button:focus-visible,.project-related:focus-visible,.category-card:focus-visible
 <section class="section"><div class="section-head"><div><div class="section-tag">EXPLORE THE HUB</div><h2>ابدأ من هنا</h2><p>ثلاث وجهات رئيسية تنظّم عالم مشاريعك.</p></div></div>
 <div class="category-grid">
 <article class="category-card" data-go="main" role="button" tabindex="0"><div class="cat-icon">▦</div><h3>المشاريع الرئيسية</h3><p>أنظمة كبيرة ومتكاملة، لكل مشروع منها صفحة خاصة وأقسام داخلية.</p><span class="count">MAIN PROJECTS ↗</span><svg class="art" viewBox="0 0 200 200" fill="none"><rect x="30" y="40" width="120" height="90" rx="14" stroke="#8fb4ff" stroke-width="2"/><rect x="45" y="55" width="90" height="60" rx="7" fill="#7ca9ff" fill-opacity=".12"/><path d="M60 78h60M60 91h42" stroke="#9abaff" stroke-width="3" stroke-linecap="round"/><circle cx="154" cy="132" r="27" fill="#7ca9ff" fill-opacity=".2" stroke="#9abaff"/><path d="M145 132h18m-9-9v18" stroke="#b9ceff" stroke-width="2"/></svg></article>
-<article class="category-card ent" data-go="main" role="button" tabindex="0"><div class="cat-icon">✧</div><h3>الترفيه والألعاب</h3><p>عوالم وألعاب وتجارب تفاعلية كبيرة ضمن المشاريع الرئيسية.</p><span class="count">ENTERTAINMENT ↗</span><svg class="art" viewBox="0 0 200 200" fill="none"><path d="M100 18 120 68 174 77 135 115 145 170 100 144 55 170 65 115 26 77 80 68 100 18Z" stroke="#c7a5ff" stroke-width="2"/><circle cx="100" cy="98" r="34" fill="#b49aff" fill-opacity=".18" stroke="#c7a5ff"/><circle cx="100" cy="98" r="12" fill="#c7a5ff"/></svg></article>
+<article class="category-card ent" data-go="main" data-home-filter="entertainment" role="button" tabindex="0"><div class="cat-icon">✧</div><h3>الترفيه والألعاب</h3><p>عوالم وألعاب وتجارب تفاعلية كبيرة ضمن المشاريع الرئيسية.</p><span class="count">ENTERTAINMENT ↗</span><svg class="art" viewBox="0 0 200 200" fill="none"><path d="M100 18 120 68 174 77 135 115 145 170 100 144 55 170 65 115 26 77 80 68 100 18Z" stroke="#c7a5ff" stroke-width="2"/><circle cx="100" cy="98" r="34" fill="#b49aff" fill-opacity=".18" stroke="#c7a5ff"/><circle cx="100" cy="98" r="12" fill="#c7a5ff"/></svg></article>
 <article class="category-card side" data-go="side" role="button" tabindex="0"><div class="cat-icon">◇</div><h3>المشاريع الجانبية</h3><p>صفحات وأدوات صغيرة مستقلة، من مشاريع الصف الأول إلى الأدوات الخاصة.</p><span class="count">SIDE PROJECTS ↗</span><svg class="art" viewBox="0 0 200 200" fill="none"><rect x="25" y="42" width="65" height="85" rx="12" stroke="#75dfd1" stroke-width="2"/><rect x="108" y="72" width="65" height="85" rx="12" stroke="#75dfd1" stroke-width="2"/><path d="M42 65h30M42 78h22M125 96h30M125 109h22" stroke="#75dfd1" stroke-width="3" stroke-linecap="round"/><path d="m90 87 18 18" stroke="#75dfd1" stroke-width="2" stroke-dasharray="4 4"/></svg></article>
 </div></section>
 <section class="section"><div class="section-head"><div><div class="section-tag">FEATURED</div><h2>مشاريع تستحق الزيارة</h2><p>أبرز الأنظمة والمشاريع في مجموعتك.</p></div><button class="viewall" data-go="main">عرض المشاريع الرئيسية ←</button></div><div class="project-grid" id="featured"></div></section>
@@ -1403,8 +1489,9 @@ function rememberRecentProject(id,kind){
 }
 function renderRecentProjects(){
  const root=$("recentProjects");if(!root)return;
- const recent=readRecentProjects().map(x=>({...x,project:x.kind==="main"?projects.find(p=>p.id===x.id):starterSide.concat(customSide).find(p=>p.id===x.id)})).filter(x=>x.project);
- root.innerHTML=recent.length?recent.map(x=>'<button type="button" class="recent-project '+(x.kind==="side"?"side":"")+'" data-recent-'+x.kind+'="'+esc(x.id)+'"><span class="recent-project-icon">'+esc(x.project.symbol||"✦")+'</span><strong>'+esc(x.project.name)+'</strong><small>'+(x.kind==="main"?"مشروع رئيسي":"مشروع جانبي")+' · '+new Date(x.time).toLocaleDateString("ar-SA",{day:"numeric",month:"short"})+'</small></button>').join(""):'<div class="recent-projects-empty">ستظهر هنا المشاريع التي تفتحها، لتعود إليها بسرعة في المرة القادمة.</div>';
+ const favorites=new Set(readFavoriteProjects().map(x=>x.kind+":"+x.id));
+ const recent=readRecentProjects().map(x=>({...x,project:x.kind==="main"?projects.find(p=>p.id===x.id):starterSide.concat(customSide).find(p=>p.id===x.id)})).filter(x=>x.project&&!favorites.has(x.kind+":"+x.id));
+ root.innerHTML=recent.length?recent.map(x=>'<button type="button" class="recent-project '+(x.kind==="side"?"side":"")+'" data-recent-'+x.kind+'="'+esc(x.id)+'"><span class="recent-project-icon">'+esc(x.project.symbol||"✦")+'</span><strong>'+esc(x.project.name)+'</strong><small>'+(x.kind==="main"?"مشروع رئيسي":"مشروع جانبي")+' · '+new Date(x.time).toLocaleDateString("ar-SA",{day:"numeric",month:"short"})+'</small></button>').join(""):'<div class="recent-projects-empty">ستظهر هنا المشاريع التي استكشفتها مؤخراً، باستثناء المشاريع المحفوظة في المفضلة.</div>';
 }
 function showSideDetail(id,updateHash=true){
  const p=starterSide.concat(customSide).find(x=>x.id===id);if(!p)return;
@@ -1434,7 +1521,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;c
 
 document.addEventListener("submit",e=>{const form=e.target.closest("[data-project-task-form]");if(!form)return;e.preventDefault();const input=form.querySelector('input[name="title"]'),title=input.value.trim(),projectId=form.dataset.projectId,kind=form.dataset.projectKind,project=getManagedProjects().find(p=>p.id===projectId);if(!title||!project)return;const tasks=readProjectTasks();if(tasks.length>=100){alert("وصلت إلى الحد الأقصى وهو 100 مهمة.");return}if(!confirm("تأكيد إضافة المهمة؟\\n\\nالمهمة: "+title+"\\nالمشروع: "+project.name+"\\nالحالة: قيد الانتظار"))return;tasks.unshift({id:"task-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7),projectId,title,status:"todo",createdAt:Date.now()});if(!saveProjectTasks(tasks)){alert("تعذر حفظ المهمة في مساحة التخزين المحلية.");return}recordHubEvent("إضافة مهمة من ملف المشروع",title+" · "+project.name,"create","manager");renderProjectPlanner();renderProjectFollowup();renderHubReports(getManagedProjects());renderDashboardIntel();if(kind==="main")showDetail(projectId,false);else showSideDetail(projectId,false)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-open-project-tasks]");if(!b)return;plannerProjectFilter=b.dataset.openProjectTasks;renderManager();go("manager");$("plannerList").scrollIntoView({behavior:(document.body.classList.contains("user-reduce-motion")||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))?"auto":"smooth",block:"center"})});
-document.addEventListener("click",e=>{let sf=e.target.closest("[data-search-filter]");if(sf){globalSearchFilter=sf.dataset.searchFilter;renderGlobalSearch();return}let st=e.target.closest("[data-search-term]");if(st){$("globalSearch").value=st.dataset.searchTerm;renderGlobalSearch();$("globalSearch").focus();return}let gm=e.target.closest("[data-global-main]");if(gm){saveSearchHistory($("globalSearch").value);$("searchModal").classList.remove("show");showDetail(gm.dataset.globalMain);return}let gs=e.target.closest("[data-global-side]");if(gs){saveSearchHistory($("globalSearch").value);$("searchModal").classList.remove("show");showSideDetail(gs.dataset.globalSide);return}let g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}let d=e.target.closest("[data-detail]");if(d){showDetail(d.dataset.detail);return}let recentMain=e.target.closest("[data-recent-main]");if(recentMain){showDetail(recentMain.dataset.recentMain);return}let recentSide=e.target.closest("[data-recent-side]");if(recentSide){showSideDetail(recentSide.dataset.recentSide);return}let favoriteFilter=e.target.closest("[data-favorite-filter]");if(favoriteFilter){favoriteCategoryFilter=favoriteFilter.dataset.favoriteFilter;renderFavoriteProjects();return}let favoriteToggle=e.target.closest("[data-favorite-kind]");if(favoriteToggle){const active=toggleFavoriteProject(favoriteToggle.dataset.favoriteId,favoriteToggle.dataset.favoriteKind);favoriteToggle.setAttribute("aria-pressed",String(active));favoriteToggle.textContent=active?"★ محفوظ في المفضلة":"☆ أضف للمفضلة";return}let favoriteMain=e.target.closest("[data-favorite-open-main]");if(favoriteMain){showDetail(favoriteMain.dataset.favoriteOpenMain);return}let favoriteSide=e.target.closest("[data-favorite-open-side]");if(favoriteSide){showSideDetail(favoriteSide.dataset.favoriteOpenSide);return}let relatedMain=e.target.closest("[data-related-main]");if(relatedMain){showDetail(relatedMain.dataset.relatedMain);return}let relatedSide=e.target.closest("[data-related-side]");if(relatedSide){showSideDetail(relatedSide.dataset.relatedSide);return}let f=e.target.closest("[data-sidefilter]");if(f){sideFilter=f.dataset.sidefilter;document.querySelectorAll("[data-sidefilter]").forEach(b=>b.classList.toggle("active",b===f));renderSide()}let mf=e.target.closest("[data-mainfilter]");if(mf){mainFilter=mf.dataset.mainfilter;document.querySelectorAll("[data-mainfilter]").forEach(b=>b.classList.toggle("active",b===mf));renderMainDirectory()}let ed=e.target.closest("[data-edit]");if(ed){let x=customSide.find(v=>v.id===ed.dataset.edit);if(x){editingId=x.id;$("formTitle").textContent="تعديل المشروع";$("saveProject").textContent="حفظ التعديلات";$("pName").value=x.name;$("pDesc").value=x.desc;$("pUrl").value=x.url||"";$("pSourceUrl").value=x.sourceUrl||"";$("pCat").value=x.cat;$("modal").classList.add("show");$("pName").focus()}}let rm=e.target.closest("[data-remove]");if(rm){let target=customSide.find(x=>x.id===rm.dataset.remove);if(target&&confirm("هل تريد حذف مشروع «"+target.name+"»؟ لا يمكن التراجع عن الحذف إلا باستعادة نسخة احتياطية.")){customSide=customSide.filter(x=>x.id!==rm.dataset.remove);localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));recordHubEvent("تم حذف مشروع","تم حذف مشروع «"+target.name+"» من المكتبة الجانبية.","warning","side");renderSide();renderOverview();if(!$("manager").hidden)renderManager()}}});
+document.addEventListener("click",e=>{let sf=e.target.closest("[data-search-filter]");if(sf){globalSearchFilter=sf.dataset.searchFilter;renderGlobalSearch();return}let st=e.target.closest("[data-search-term]");if(st){$("globalSearch").value=st.dataset.searchTerm;renderGlobalSearch();$("globalSearch").focus();return}let gm=e.target.closest("[data-global-main]");if(gm){saveSearchHistory($("globalSearch").value);$("searchModal").classList.remove("show");showDetail(gm.dataset.globalMain);return}let gs=e.target.closest("[data-global-side]");if(gs){saveSearchHistory($("globalSearch").value);$("searchModal").classList.remove("show");showSideDetail(gs.dataset.globalSide);return}let g=e.target.closest("[data-go]");if(g){if(g.dataset.homeFilter){mainFilter=g.dataset.homeFilter;renderMainDirectory()}go(g.dataset.go);return}let d=e.target.closest("[data-detail]");if(d){showDetail(d.dataset.detail);return}let recentMain=e.target.closest("[data-recent-main]");if(recentMain){showDetail(recentMain.dataset.recentMain);return}let recentSide=e.target.closest("[data-recent-side]");if(recentSide){showSideDetail(recentSide.dataset.recentSide);return}let favoriteFilter=e.target.closest("[data-favorite-filter]");if(favoriteFilter){favoriteCategoryFilter=favoriteFilter.dataset.favoriteFilter;renderFavoriteProjects();return}let favoriteToggle=e.target.closest("[data-favorite-kind]");if(favoriteToggle){const active=toggleFavoriteProject(favoriteToggle.dataset.favoriteId,favoriteToggle.dataset.favoriteKind);favoriteToggle.setAttribute("aria-pressed",String(active));favoriteToggle.textContent=active?"★ محفوظ في المفضلة":"☆ أضف للمفضلة";return}let favoriteMain=e.target.closest("[data-favorite-open-main]");if(favoriteMain){showDetail(favoriteMain.dataset.favoriteOpenMain);return}let favoriteSide=e.target.closest("[data-favorite-open-side]");if(favoriteSide){showSideDetail(favoriteSide.dataset.favoriteOpenSide);return}let relatedMain=e.target.closest("[data-related-main]");if(relatedMain){showDetail(relatedMain.dataset.relatedMain);return}let relatedSide=e.target.closest("[data-related-side]");if(relatedSide){showSideDetail(relatedSide.dataset.relatedSide);return}let f=e.target.closest("[data-sidefilter]");if(f){sideFilter=f.dataset.sidefilter;document.querySelectorAll("[data-sidefilter]").forEach(b=>b.classList.toggle("active",b===f));renderSide()}let mf=e.target.closest("[data-mainfilter]");if(mf){mainFilter=mf.dataset.mainfilter;document.querySelectorAll("[data-mainfilter]").forEach(b=>b.classList.toggle("active",b===mf));renderMainDirectory()}let ed=e.target.closest("[data-edit]");if(ed){let x=customSide.find(v=>v.id===ed.dataset.edit);if(x){editingId=x.id;$("formTitle").textContent="تعديل المشروع";$("saveProject").textContent="حفظ التعديلات";$("pName").value=x.name;$("pDesc").value=x.desc;$("pUrl").value=x.url||"";$("pSourceUrl").value=x.sourceUrl||"";$("pCat").value=x.cat;$("modal").classList.add("show");$("pName").focus()}}let rm=e.target.closest("[data-remove]");if(rm){let target=customSide.find(x=>x.id===rm.dataset.remove);if(target&&confirm("هل تريد حذف مشروع «"+target.name+"»؟ لا يمكن التراجع عن الحذف إلا باستعادة نسخة احتياطية.")){customSide=customSide.filter(x=>x.id!==rm.dataset.remove);localStorage.setItem("wael-hub-side-v2",JSON.stringify(customSide));recordHubEvent("تم حذف مشروع","تم حذف مشروع «"+target.name+"» من المكتبة الجانبية.","warning","side");renderSide();renderOverview();if(!$("manager").hidden)renderManager()}}});
 const SEARCH_HISTORY_KEY="wael-hub-search-history-v1";
 function readSearchHistory(){try{const value=JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY)||"[]");return Array.isArray(value)?value.filter(x=>typeof x==="string").slice(0,5):[]}catch{return []}}
 function saveSearchHistory(value){const term=String(value||"").trim().replace(/\s+/g," ");if(term.length<2)return;const next=[term,...readSearchHistory().filter(x=>x.toLowerCase()!==term.toLowerCase())].slice(0,5);try{localStorage.setItem(SEARCH_HISTORY_KEY,JSON.stringify(next))}catch{}}
