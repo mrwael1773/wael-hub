@@ -42,7 +42,7 @@ try {
       const response = await page.goto(baseUrl + path, { waitUntil: "domcontentloaded" });
       if (!response?.ok()) throw new Error(`${path} failed to load at ${width}px`);
       if (redirectNavigation) await redirectNavigation;
-        await page.waitForLoadState("domcontentloaded");
+      await page.waitForLoadState("domcontentloaded");
       if (!(await page.title()).includes("Wael Hub")) throw new Error(`${path} is missing the Wael Hub title`);
 
       const metrics = await page.evaluate(() => ({
@@ -72,7 +72,6 @@ try {
       }
       }
     }
-  }
 
   await page.goto(baseUrl + "/workspace.html#manager", { waitUntil: "domcontentloaded" });
   if (!(await page.locator("#manager").count())) {
