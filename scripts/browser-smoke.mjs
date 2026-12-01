@@ -89,33 +89,33 @@ try {
   check(!headerGeometry.managerOverlapsNav && !headerGeometry.activityOverlapsNav, "Header shortcuts do not overlap the mobile navigation bar: " + JSON.stringify(headerGeometry));
   check(!headerGeometry.brandOverlapsActions, "Mobile brand and action areas do not overlap: " + JSON.stringify(headerGeometry));
   check(headerGeometry.quickNavHitTarget === "quickNavJump", "Quick navigation button receives the actual mobile tap: " + JSON.stringify(headerGeometry));
-  await page.locator("#managerJump").evaluate(el => el.click());
+  await page.locator("#managerJump").click();
   check(await page.locator("#manager").evaluate(el => el.classList.contains("active")), "Project manager opens");
-  await page.locator("#activityJump").evaluate(el => el.click());
+  await page.locator("#activityJump").click();
   check(await page.locator("#activity").evaluate(el => el.classList.contains("active")), "Activity log opens");
 
-  await page.locator("#quickNavJump").evaluate(el => el.click());
+  await page.locator("#quickNavJump").click();
   check(await page.locator("#quickNavModal").evaluate(el => el.classList.contains("show")), "Quick navigation dialog opens");
   await page.keyboard.press("Escape");
   check(!(await page.locator("#quickNavModal").evaluate(el => el.classList.contains("show"))), "Quick navigation dialog closes with Escape");
 
-  await page.locator("#searchJump").evaluate(el => el.click());
+  await page.locator("#searchJump").click();
   check(await page.locator("#searchModal").evaluate(el => el.classList.contains("show")), "Global search dialog opens");
   await page.keyboard.press("Escape");
   check(!(await page.locator("#searchModal").evaluate(el => el.classList.contains("show"))), "Global search dialog closes with Escape");
 
-  await page.locator("#notificationBtn").evaluate(el => el.click());
+  await page.locator("#notificationBtn").click();
   check(!(await page.locator("#notificationLayer").evaluate(el => el.hidden)), "Notification panel opens");
   await page.keyboard.press("Escape");
   check(await page.locator("#notificationLayer").evaluate(el => el.hidden), "Notification panel closes with Escape");
 
-  await page.locator("#addBtn").evaluate(el => el.click());
+  await page.locator("#addBtn").click();
   check(await page.locator("#modal").evaluate(el => el.classList.contains("show")), "Add-project dialog opens");
   await page.keyboard.press("Escape");
   check(!(await page.locator("#modal").evaluate(el => el.classList.contains("show"))), "Add-project dialog closes with Escape");
 
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.locator("#managerJump").evaluate(el => el.click());
+  await page.locator("#managerJump").click();
   await page.locator("#plannerProject").selectOption({ index: 0 });
   await page.locator("#plannerTaskTitle").fill("CI browser test task");
   await page.locator("#plannerForm button[type=submit]").click();
