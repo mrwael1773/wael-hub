@@ -946,8 +946,6 @@ button:focus-visible,.project-related:focus-visible,.category-card:focus-visible
 
 
 /* Wael Hub visual consolidation — one clear hierarchy, no repeated dashboards */
-#home .command-grid,
-#home .command-progress-panel{display:none!important}
 #home .command-center .command-lower{display:block}
 #home .command-launch-panel{width:100%;min-width:0}
 #home .command-launch-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -1030,8 +1028,6 @@ input::placeholder,textarea::placeholder{color:#8290a6;opacity:1}
  #home .hero:after,#home .hero-copy,#home .visual:before,#home .orb,#home .ring,#home .orbit-node{animation:none!important}
 }
 
-/* Remove the duplicate featured project list; the full directory is the single source of truth. */
-#home>.section:last-child{display:none!important}
 </style>
 </head>
 <body><div class="shell">
@@ -1054,13 +1050,7 @@ input::placeholder,textarea::placeholder{color:#8290a6;opacity:1}
 </section>
 <section class="command-center" aria-label="مركز التحكم">
  <div class="command-head"><div><span class="section-tag">WAEL CONTROL CENTER / 01</span><h2>مركز التحكم</h2><p>نظرة سريعة على مشاريعك، مع وصول مباشر إلى الوجهات المهمة.</p></div><span class="command-live"><i></i> بيانات المجموعة الحالية</span></div>
- <div class="command-grid">
-  <article class="command-card command-main"><span class="command-label">MAIN SYSTEMS</span><strong id="commandMainCount">0</strong><small>مشاريع رئيسية</small><button type="button" data-go="main">استعراض المشاريع <b>←</b></button></article>
-  <article class="command-card command-side"><span class="command-label">SIDE PROJECTS</span><strong id="commandSideCount">0</strong><small>مشاريع جانبية</small><button type="button" data-go="side">فتح المكتبة <b>←</b></button></article>
-  <article class="command-card command-live-card"><span class="command-label">LIVE DESTINATIONS</span><strong id="commandLiveCount">0</strong><small>روابط تشغيل متاحة</small><span class="command-live-mark">READY TO OPEN</span></article>
- </div>
  <div class="command-lower">
-  <div class="command-progress-panel"><div class="command-panel-title"><div><span class="section-tag">PUBLISHING STATUS</span><h3>حالة الإتاحة</h3></div><strong id="commandPercent">0%</strong></div><div class="command-track"><i id="commandProgress"></i></div><div class="command-legend"><span><i class="legend-published"></i> روابط متاحة <b id="commandPublished">0</b></span><span><i class="legend-pending"></i> روابط غير متاحة <b id="commandPending">0</b></span></div></div>
   <div class="command-launch-panel"><div class="command-panel-title"><div><span class="section-tag">QUICK LAUNCH</span><h3>وصول سريع</h3></div><small>روابط مؤكدة فقط</small></div><div id="commandLaunch" class="command-launch-list"></div></div>
  </div>
 </section>
@@ -1078,7 +1068,7 @@ input::placeholder,textarea::placeholder{color:#8290a6;opacity:1}
 <article class="category-card ent" data-go="main" data-home-filter="entertainment" role="button" tabindex="0"><div class="cat-icon">✧</div><h3>الترفيه والألعاب</h3><p>عوالم وألعاب وتجارب تفاعلية كبيرة ضمن المشاريع الرئيسية.</p><span class="count">ENTERTAINMENT ↗</span><svg class="art" viewBox="0 0 200 200" fill="none"><path d="M100 18 120 68 174 77 135 115 145 170 100 144 55 170 65 115 26 77 80 68 100 18Z" stroke="#c7a5ff" stroke-width="2"/><circle cx="100" cy="98" r="34" fill="#b49aff" fill-opacity=".18" stroke="#c7a5ff"/><circle cx="100" cy="98" r="12" fill="#c7a5ff"/></svg></article>
 <article class="category-card side" data-go="side" role="button" tabindex="0"><div class="cat-icon">◇</div><h3>المشاريع الجانبية</h3><p>صفحات وأدوات صغيرة مستقلة، من مشاريع الصف الأول إلى الأدوات الخاصة.</p><span class="count">SIDE PROJECTS ↗</span><svg class="art" viewBox="0 0 200 200" fill="none"><rect x="25" y="42" width="65" height="85" rx="12" stroke="#75dfd1" stroke-width="2"/><rect x="108" y="72" width="65" height="85" rx="12" stroke="#75dfd1" stroke-width="2"/><path d="M42 65h30M42 78h22M125 96h30M125 109h22" stroke="#75dfd1" stroke-width="3" stroke-linecap="round"/><path d="m90 87 18 18" stroke="#75dfd1" stroke-width="2" stroke-dasharray="4 4"/></svg></article>
 </div></section>
-<section class="section"><div class="section-head"><div><div class="section-tag">FEATURED</div><h2>مشاريع تستحق الزيارة</h2><p>أبرز الأنظمة والمشاريع في مجموعتك.</p></div><button type="button" class="viewall" data-go="main">عرض المشاريع الرئيسية ←</button></div><div class="project-grid" id="featured"></div></section>
+
 </section>
 <section class="view" id="main"><div class="detail-hero"><button type="button" class="back" data-go="home">← الرئيسية</button><div class="section-tag" style="margin-top:25px">MAIN PROJECTS / 01</div><h1>المشاريع الرئيسية</h1><p>مشاريع كبيرة مبنية كنظم متكاملة. تنقسم إلى مشاريع تعليمية ومشاريع ترفيهية، ولكل مشروع صفحة تعرض فكرته وأقسامه الداخلية.</p><div class="detail-stats"><div class="detail-stat"><strong>01</strong><small>مشروع تعليمي</small></div><div class="detail-stat"><strong>02</strong><small>مشروعان ترفيهيان</small></div><div class="detail-stat"><strong>03</strong><small>إجمالي المشاريع الرئيسية</small></div></div></div>
 <div class="main-directory"><div class="main-directory-top"><strong>دليل المشاريع</strong><small>ابحث وصنّف للوصول بسرعة</small></div><div class="main-directory-controls"><label class="main-search">⌕ <input id="mainSearch" type="search" placeholder="ابحث باسم المشروع أو وصفه..." aria-label="البحث في المشاريع الرئيسية"></label><div class="main-filterrow" aria-label="تصفية المشاريع الرئيسية"><button type="button" class="main-filter active" data-mainfilter="all" aria-pressed="true">الكل <span class="filter-count" id="mainFilterAllCount">0</span></button><button type="button" class="main-filter" data-mainfilter="education" aria-pressed="false">تعليمي <span class="filter-count" id="mainFilterEducationCount">0</span></button><button type="button" class="main-filter" data-mainfilter="entertainment" aria-pressed="false">ترفيهي <span class="filter-count" id="mainFilterEntertainmentCount">0</span></button></div></div><p class="main-count" id="mainCount" aria-live="polite"></p></div>
@@ -1420,7 +1410,7 @@ function art(tone,symbol){let col=tone==="purple"?"#c4a1ff":tone==="green"?"#70d
 function projectCard(p){return '<article class="project"><div class="project-art '+p.tone+'">'+art(p.tone,p.symbol)+'</div><div class="project-body"><div class="project-meta"><span class="pill">'+(p.type==="education"?"تعليمي":"ترفيهي")+'</span><span class="status '+(p.url?"":"build")+'">'+p.status+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><div class="project-foot"><button type="button" data-detail="'+p.id+'">استكشف المشروع ←</button>'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">فتح النظام ↗</a>':'<span class="disabled">لا يوجد رابط تشغيل</span>')+'</div></div></article>'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 let mainFilter="all";
-function renderProjects(){$("featured").replaceChildren();renderMainDirectory()}
+function renderProjects(){renderMainDirectory()}
 function renderMainDirectory(){
  const q=$("mainSearch").value.trim().toLowerCase();
  const filtered=projects.filter(p=>(mainFilter==="all"||p.type===mainFilter)&&((p.name+" "+p.desc).toLowerCase().includes(q)));
@@ -1446,15 +1436,6 @@ function renderCommandCenter(){
  const side=starterSide.concat(customSide);
  const all=[...projects,...side];
  const live=all.filter(p=>Boolean(p.url));
- const pending=all.length-live.length;
- const percent=all.length?Math.round(live.length/all.length*100):0;
- $("commandMainCount").textContent=projects.length;
- $("commandSideCount").textContent=side.length;
- $("commandLiveCount").textContent=live.length;
- $("commandPercent").textContent=percent+"%";
- $("commandProgress").style.width=percent+"%";
- $("commandPublished").textContent=live.length;
- $("commandPending").textContent=pending;
  $("commandLaunch").innerHTML=live.length?live.slice(0,4).map(p=>'<a class="command-launch-item" href="'+esc(p.url)+'" target="_blank" rel="noopener"><span class="launch-symbol">'+esc(p.symbol||"↗")+'</span><span><strong>'+esc(p.name)+'</strong><small>'+(p.type==="education"?"مشروع رئيسي":p.cat==="school"?"مشروع تعليمي":"أداة مستقلة")+'</small></span><b>↗</b></a>').join(""):'<p class="command-empty">ستظهر هنا المشاريع عند إضافة روابط تشغيل مؤكدة.</p>';
  renderDashboardIntel();
 }
