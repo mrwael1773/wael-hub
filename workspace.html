@@ -77,7 +77,7 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 /* Notification center */
 .notification-trigger{position:relative;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:#e5edfc;font-size:21px;cursor:pointer;display:grid;place-items:center}
 .notification-trigger:hover{background:#ffffff12;border-color:var(--accent-main)}
-.notification-trigger i{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#ff9b79;color:#1b1010;font:800 9px Manrope;display:grid;place-items:center;border:2px solid #0b111c}
+.notification-trigger i{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#ff9b79;color:#1b1010;font:800 9px Manrope;display:grid;place-items:center;border:2px solid #0b111c}.notification-trigger i[hidden]{display:none}
 .notification-layer{position:fixed;inset:0;z-index:80;background:#050914a8;backdrop-filter:blur(7px);display:flex;justify-content:flex-end;padding:86px clamp(12px,4vw,54px) 20px}
 .notification-layer[hidden]{display:none}
 .notification-panel{width:min(440px,100%);max-height:min(760px,calc(100dvh - 110px));overflow:hidden;display:flex;flex-direction:column;border:1px solid #a7c1ff2b;border-radius:22px;background:linear-gradient(155deg,#172337,#0d1522 72%);box-shadow:0 28px 90px #0009;animation:enter .22s ease both}
