@@ -169,6 +169,10 @@ try {
   if (!(await page.locator("#notificationBadge").isHidden())) {
     throw new Error("Notification unread badge remained visible after marking all as read");
   }
+  const badgeDisplay = await page.locator("#notificationBadge").evaluate(element => getComputedStyle(element).display);
+  if (badgeDisplay !== "none") {
+    throw new Error("Notification badge CSS did not hide the unread indicator");
+  }
   await page.locator("#closeNotifications").click();
 
   // Verify settings changes persist across reloads, then restore defaults.
