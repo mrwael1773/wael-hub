@@ -133,6 +133,44 @@ try {
     throw new Error("Deleting a project task did not persist");
   }
 
+  // Verify project management search, priority persistence, and notification read state.
+  await page.goto(baseUrl + "/workspace.html#manager", { waitUntil: "load" });
+  const managerFirst = page.locator("#managerList .manager-project").first();
+  const managedName = (await managerFirst.locator(".manager-project-top strong").innerText()).trim();
+  const priorityControl = managerFirst.locator("[data-manager-priority]");
+  const managedId = await priorityControl.getAttribute("data-manager-priority");
+  if (!managedId) throw new Error("Project manager did not render a priority control");
+  await priorityControl.selectOption("high");
+  const savedPriorities = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-manager-priorities-v1") || "{}"));
+  if (savedPriorities[managedId] !== "high") {
+    throw new Error("Project priority change did not persist");
+  }
+  await page.locator("#managerSearch").fill(managedName);
+  const filteredNames = await page.locator("#managerList .manager-project .manager-project-top strong").allInnerTexts();
+  if (!filteredNames.length || filteredNames.some(name => !name.toLowerCase().includes(managedName.toLowerCase()))) {
+    throw new Error("Project manager search did not filter by the entered project name");
+  }
+  await page.locator("#managerSearch").fill("");
+  await page.reload({ waitUntil: "load" });
+  const restoredPriority = await page.locator("#managerList [data-manager-priority]").first().inputValue();
+  if (restoredPriority !== "high") {
+    throw new Error("Saved project priority was not restored after reload");
+  }
+
+  await page.locator("#notificationBtn").click();
+  if (await page.locator("#notificationLayer").isHidden()) {
+    throw new Error("Notification center did not open");
+  }
+  await page.locator("#markNotificationsRead").click();
+  const seenNotifications = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-notification-seen-v1") || "[]"));
+  if (!Array.isArray(seenNotifications) || seenNotifications.length === 0) {
+    throw new Error("Mark-all-read did not persist notification read state");
+  }
+  if (!(await page.locator("#notificationBadge").isHidden())) {
+    throw new Error("Notification unread badge remained visible after marking all as read");
+  }
+  await page.locator("#closeNotifications").click();
+
   // Verify settings changes persist across reloads, then restore defaults.
   await page.goto(baseUrl + "/workspace.html#settings", { waitUntil: "load" });
   await page.locator("#accentSelect").selectOption("violet");
