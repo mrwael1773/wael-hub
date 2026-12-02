@@ -119,6 +119,33 @@ try {
     }
   }
 
+  // Verify a full backup can be exported and restored without corrupting local data.
+  const [backupDownload] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator("#fullBackupExport").click()
+  ]);
+  if (!backupDownload.suggestedFilename().startsWith("wael-hub-full-backup-")) {
+    throw new Error("Full backup export did not produce the expected file");
+  }
+  const importPayload = await page.evaluate(() => {
+    const backup = createHubBackup();
+    const prefs = JSON.parse(backup.data["wael-hub-preferences-v1"] || "{}");
+    backup.data["wael-hub-preferences-v1"] = JSON.stringify({ ...prefs, accent: "mint" });
+    return backup;
+  });
+  page.once("dialog", dialog => dialog.accept());
+  const restoreNavigation = page.waitForNavigation({ waitUntil: "load" });
+  await page.locator("#fullBackupFile").setInputFiles({
+    name: "wael-hub-smoke-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(importPayload))
+  });
+  await restoreNavigation;
+  const importedAccent = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-preferences-v1") || "{}").accent);
+  if (importedAccent !== "mint") {
+    throw new Error("Full backup restore did not apply the imported settings");
+  }
+
   // Reset the test-only preference changes so the smoke test is self-contained.
   page.once("dialog", dialog => dialog.accept());
   await page.locator("#resetSettingsBtn").click();
