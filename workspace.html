@@ -1157,7 +1157,7 @@ function getHubNotifications(){
  if(unavailable.length)items.push({id:"status-no-launch-links",title:"مشاريع بلا رابط تشغيل",description:"هناك "+unavailable.length+" مشروعاً لا يملك رابط تشغيل أو مصدر GitHub مسجلاً بعد.",kind:"warning",destination:"main",time:0,action:"مراجعة المشاريع"});
  const sourceOnly=side.filter(p=>!p.url&&p.sourceUrl);
  if(sourceOnly.length)items.push({id:"status-source-only",title:"مصادر المشاريع متاحة",description:sourceOnly.length+" مشاريع جانبية لها ملفات أو مستودعات على GitHub، لكنها ليست مواقع منشورة.",kind:"info",destination:"side",time:0,action:"عرض المصادر"});
- items.push({id:"status-live-summary",title:"حالة الروابط المنشورة",description:"يتوفر حالياً "+live+" رابط تشغيل من أصل "+all.length+" مشروعاً مسجلاً.",kind:"success",destination:"home",time:0,action:"عرض مركز التحكم"});
+ items.push({id:"status-live-summary",title:"حالة روابط التشغيل المسجلة",description:"يتوفر حالياً "+live+" رابط تشغيل مسجل من أصل "+all.length+" مشروعاً مسجلاً.",kind:"success",destination:"home",time:0,action:"عرض مركز التحكم"});
  return [...readNotificationLog(),...items].slice(0,50);
 }
 function renderNotifications(){
