@@ -89,6 +89,50 @@ try {
     throw new Error("Workspace manager destination #manager is missing");
   }
 
+  // Exercise the real project workflow: favorite, create a task, update it, and delete it.
+  await page.goto(baseUrl + "/workspace.html#main", { waitUntil: "load" });
+  const firstProject = page.locator("[data-detail]").first();
+  const projectId = await firstProject.getAttribute("data-detail");
+  if (!projectId) throw new Error("No main project is available for interaction tests");
+  await firstProject.click();
+  const favoriteToggle = page.locator("[data-favorite-kind]");
+  await favoriteToggle.click();
+  let favorites = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-favorites-v1") || "[]"));
+  if (!favorites.some(item => item.id === projectId && item.kind === "main")) {
+    throw new Error("Adding a project to favorites did not persist");
+  }
+  await page.reload({ waitUntil: "load" });
+  if ((await page.locator("[data-favorite-kind]").getAttribute("aria-pressed")) !== "true") {
+    throw new Error("Project favorite state was not restored after reload");
+  }
+  await page.locator("[data-favorite-kind]").click();
+  favorites = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-favorites-v1") || "[]"));
+  if (favorites.some(item => item.id === projectId && item.kind === "main")) {
+    throw new Error("Removing a project from favorites did not persist");
+  }
+
+  const smokeTaskTitle = "Browser smoke task";
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("[data-project-task-form] input[name='title']").fill(smokeTaskTitle);
+  await page.locator("[data-project-task-form] button[type='submit']").click();
+  let tasks = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-project-tasks-v1") || "[]"));
+  const smokeTask = tasks.find(task => task.title === smokeTaskTitle && task.projectId === projectId);
+  if (!smokeTask || smokeTask.status !== "todo") {
+    throw new Error("Creating a project task did not persist with its initial status");
+  }
+  await page.locator("[data-open-project-tasks]").click();
+  const taskStatus = page.locator('[data-task-status="' + smokeTask.id + '"]');
+  await taskStatus.selectOption("done");
+  tasks = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-project-tasks-v1") || "[]"));
+  if (tasks.find(task => task.id === smokeTask.id)?.status !== "done") {
+    throw new Error("Updating a project task status did not persist");
+  }
+  await page.locator('[data-task-delete="' + smokeTask.id + '"]').click();
+  tasks = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-project-tasks-v1") || "[]"));
+  if (tasks.some(task => task.id === smokeTask.id)) {
+    throw new Error("Deleting a project task did not persist");
+  }
+
   // Verify settings changes persist across reloads, then restore defaults.
   await page.goto(baseUrl + "/workspace.html#settings", { waitUntil: "load" });
   await page.locator("#accentSelect").selectOption("violet");
