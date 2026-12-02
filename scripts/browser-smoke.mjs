@@ -180,6 +180,21 @@ try {
   if (!filteredNames.length || filteredNames.some(name => !name.toLowerCase().includes(managedName.toLowerCase()))) {
     throw new Error("Project manager search did not filter by the entered project name");
   }
+  // Verify global search finds a project and opens its matching detail view.
+  await page.locator("#searchJump").click();
+  await page.locator("#globalSearch").fill(managedName);
+  const globalProjectResult = page.locator("#globalResults [data-global-main]").filter({ hasText: managedName });
+  await globalProjectResult.waitFor({ state: "visible" });
+  if (!(await globalProjectResult.count())) {
+    throw new Error("Global search did not return the matching main project");
+  }
+  await globalProjectResult.first().click();
+  if (await page.locator("#searchModal").evaluate(element => element.classList.contains("show"))) {
+    throw new Error("Opening a global search result did not close the search dialog");
+  }
+  if (!(await page.locator("#detailContent h1").innerText()).includes(managedName)) {
+    throw new Error("Global search result did not open the correct project detail");
+  }
   await page.locator("#managerSearch").fill("");
   await page.reload({ waitUntil: "load" });
   const restoredPriority = await page.locator("#managerList [data-manager-priority]").first().inputValue();
