@@ -89,6 +89,44 @@ try {
     throw new Error("Workspace manager destination #manager is missing");
   }
 
+  // Verify settings changes persist across reloads, then restore defaults.
+  await page.goto(baseUrl + "/workspace.html#settings", { waitUntil: "load" });
+  await page.locator("#accentSelect").selectOption("violet");
+  await page.locator("#compactCardsToggle").check();
+  const savedPreferences = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-preferences-v1") || "{}"));
+  if (savedPreferences.accent !== "violet" || savedPreferences.compactCards !== true) {
+    throw new Error("Settings changes were not saved to local storage");
+  }
+  await page.reload({ waitUntil: "load" });
+  const restoredPreferences = await page.evaluate(() => ({
+    accent: document.body.dataset.accent,
+    compact: document.body.classList.contains("compact-cards")
+  }));
+  if (restoredPreferences.accent !== "violet" || !restoredPreferences.compact) {
+    throw new Error("Saved settings were not restored after reload");
+  }
+
+  // Run the built-in read-only diagnostics and ensure each produces results.
+  for (const [buttonId, resultId] of [
+    ["runHubSecurityAudit", "securityAuditResults"],
+    ["runHubUsabilityAudit", "usabilityAuditResults"],
+    ["runHubPerformanceAudit", "performanceAuditResults"]
+  ]) {
+    await page.locator("#" + buttonId).click();
+    const resultText = (await page.locator("#" + resultId).innerText()).trim();
+    if (!resultText || resultText.includes("ابدأ الفحص") || resultText.includes("شغّل الفحص")) {
+      throw new Error("Diagnostic " + buttonId + " did not produce results");
+    }
+  }
+
+  // Reset the test-only preference changes so the smoke test is self-contained.
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#resetSettingsBtn").click();
+  const resetPreferences = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-preferences-v1") || "{}"));
+  if (resetPreferences.accent !== "blue" || resetPreferences.compactCards !== false) {
+    throw new Error("Settings reset did not restore the expected defaults");
+  }
+
   if (failures.length) throw new Error("Browser page errors: " + failures.join("; "));
   console.log(`Responsive smoke tests passed for ${pages.length} pages at ${widths.length} viewport widths.`);
 } finally {
