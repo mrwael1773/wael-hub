@@ -44,15 +44,23 @@ try {
         : null;
       const response = await page.goto(baseUrl + path, { waitUntil: "domcontentloaded" });
       if (!response?.ok()) throw new Error(`${path} failed to load at ${width}px`);
-      if (redirectNavigation) await redirectNavigation;
-      await page.waitForLoadState("domcontentloaded");
+      if (redirectNavigation) {
+        await redirectNavigation;
+        await page.waitForLoadState("load");
+        await page.waitForFunction(() =>
+          document.readyState === "complete" &&
+          location.pathname.endsWith("/workspace.html")
+        );
+      } else {
+        await page.waitForLoadState("load");
+      }
       if (!(await page.title()).includes("Wael Hub")) throw new Error(`${path} is missing the Wael Hub title`);
 
       const metrics = await page.evaluate(() => ({
         documentWidth: document.documentElement.scrollWidth,
         viewportWidth: window.innerWidth,
-        hasHeading: Boolean(document.querySelector("h1")),
-        linkCount: document.querySelectorAll("a[href]").length,
+        hasHeading: Boolean(document.querySelector("main h1, .hero h1, h1")),
+        navigationCount: document.querySelectorAll(".nav button, nav a[href]").length,
         overflowElements: [...document.querySelectorAll("body *")].map(el => {
           const rect = el.getBoundingClientRect();
           return {
@@ -70,7 +78,7 @@ try {
       if (metrics.documentWidth > metrics.viewportWidth) {
         throw new Error(`${path} overflows at ${width}px: ${JSON.stringify(metrics)}`);
       }
-      if (!metrics.hasHeading || metrics.linkCount < 2) {
+      if (!metrics.hasHeading || metrics.navigationCount < 2) {
         throw new Error(`${path} is missing its heading or navigation at ${width}px`);
       }
     }
