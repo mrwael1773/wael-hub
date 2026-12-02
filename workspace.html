@@ -1005,6 +1005,12 @@ input::placeholder,textarea::placeholder{color:#8290a6;opacity:1}
  #home .hero:after,#home .hero-copy,#home .visual:before,#home .orb,#home .ring,#home .orbit-node{animation:none!important}
 }
 
+/* Focus the home screen on the hub's core purpose: opening saved websites. */
+#home .hub-overview,#home .command-center,#home .recent-projects,#home .favorite-projects,#home .dashboard-intel{display:none!important}
+#home .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#home .category-card.ent{display:none}
+#home .category-card{min-height:220px}
+@media(max-width:620px){#home .category-grid{grid-template-columns:1fr}#home .category-card{min-height:190px}}
 </style>
 </head>
 <body><div class="shell">
