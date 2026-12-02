@@ -426,32 +426,12 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 .command-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
 .command-live{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #70dfcf26;border-radius:30px;color:#a3e9df;font-size:9px;white-space:nowrap}
 .command-live i{width:7px;height:7px;border-radius:50%;background:#70dfcf;box-shadow:0 0 12px #70dfcfaa}
-.command-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-.command-card{position:relative;display:flex;flex-direction:column;min-height:148px;padding:17px;border:1px solid #ffffff12;border-radius:17px;background:#ffffff06;overflow:hidden}
-.command-card:after{content:"";position:absolute;width:100px;height:100px;left:-38px;bottom:-54px;border:1px solid #8fb4ff24;border-radius:50%;box-shadow:0 0 0 13px #8fb4ff07}
-.command-side:after{border-color:#70dfcf26;box-shadow:0 0 0 13px #70dfcf07}
-.command-live-card:after{border-color:#b49aff26;box-shadow:0 0 0 13px #b49aff07}
-.command-label{color:#91a9ca;font:700 8px Manrope;letter-spacing:.13em}
-.command-card strong{margin:10px 0 1px;font:800 31px Manrope;color:#dce8ff}
-.command-side strong{color:#a1e9df}.command-live-card strong{color:#d0baff}
-.command-card small{color:var(--muted);font-size:10px}
-.command-card button{align-self:flex-start;margin-top:auto;padding:10px 0 0;border:0;background:none;color:#a9c4ff;font-size:10px;cursor:pointer}
-.command-side button{color:#8ee0d4}
-.command-card button b{margin-inline-start:6px}
-.command-live-mark{margin-top:auto;padding-top:10px;color:#c8b2ff;font:700 8px Manrope;letter-spacing:.1em}
 .command-lower{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.command-progress-panel,.command-launch-panel{min-width:0;padding:17px;border:1px solid #ffffff12;border-radius:17px;background:#080f1b66}
+.command-launch-panel{min-width:0;padding:17px;border:1px solid #ffffff12;border-radius:17px;background:#080f1b66}
 .command-panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
 .command-panel-title h3{font-size:14px;margin:5px 0 0}
 .command-panel-title>strong{font:800 20px Manrope;color:#a3e9df}
 .command-panel-title>small{font-size:9px;color:var(--muted)}
-.command-track{height:7px;overflow:hidden;border-radius:20px;background:#ffffff12}
-.command-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#83aaff,#70dfcf);transition:width .7s ease}
-.command-legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:9px}
-.command-legend span{display:flex;align-items:center;gap:6px}
-.command-legend b{color:#e5edfa;font:700 10px Manrope}
-.command-legend i{width:7px;height:7px;border-radius:50%}
-.legend-published{background:#70dfcf}.legend-pending{background:#ffb477}
 .command-launch-list{display:grid;gap:7px}
 .command-launch-item{display:flex;align-items:center;gap:10px;min-width:0;padding:9px;border:1px solid #ffffff0d;border-radius:11px;background:#ffffff05;color:inherit;text-decoration:none;transition:border-color .2s,background .2s}
 .command-launch-item:hover{border-color:#70dfcf55;background:#70dfcf0c}
@@ -461,9 +441,9 @@ body.user-reduce-motion *,body.user-reduce-motion *:before,body.user-reduce-moti
 .command-launch-item small{color:var(--muted);font-size:8px}
 .command-launch-item>b{color:#9de6dc;font-size:12px}
 .command-empty{margin:0;padding:12px;border:1px dashed #ffffff20;border-radius:10px;color:var(--muted);font-size:10px;line-height:1.8}
-@media(max-width:700px){.command-center{margin:20px 0 48px;padding:17px;border-radius:20px}.command-head{align-items:flex-start;flex-direction:column}.command-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.command-card{min-height:132px;padding:12px 10px}.command-card strong{font-size:25px}.command-card small{font-size:9px;line-height:1.6}.command-label{font-size:7px;letter-spacing:.08em}.command-card button{font-size:9px}.command-lower{grid-template-columns:1fr}.command-progress-panel,.command-launch-panel{padding:14px}}
-@media(max-width:370px){.command-grid{grid-template-columns:1fr}.command-card{min-height:112px}.command-card strong{font-size:28px}}
-@media(prefers-reduced-motion:reduce){.command-track i,.command-launch-item{transition:none}}
+
+
+
 
 /* Unified side-project profiles */
 .side-profile-wrap{max-width:1100px;margin:28px auto 70px;padding:0 20px}
