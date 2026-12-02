@@ -236,6 +236,24 @@ try {
     console.log("Backup restore reload test is covered by Chromium; skipped in WebKit to avoid its page crash on file-input-triggered reload.");
   }
 
+  // Reject malformed backups without changing any existing local data.
+  const beforeInvalidBackup = await page.evaluate(() => localStorage.getItem("wael-hub-preferences-v1"));
+  const invalidBackup = await page.evaluate(() => {
+    const backup = createHubBackup();
+    backup.version = 999;
+    return backup;
+  });
+  await page.locator("#fullBackupFile").setInputFiles({
+    name: "wael-hub-invalid-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(invalidBackup))
+  });
+  await page.waitForFunction(() => document.querySelector("#backupStatus")?.textContent.includes("تعذرت الاستعادة"));
+  const afterInvalidBackup = await page.evaluate(() => localStorage.getItem("wael-hub-preferences-v1"));
+  if (afterInvalidBackup !== beforeInvalidBackup) {
+    throw new Error("Rejecting an invalid backup changed existing local preferences");
+  }
+
   // Reset the test-only preference changes so the smoke test is self-contained.
   page.once("dialog", dialog => dialog.accept());
   await page.locator("#resetSettingsBtn").click();
