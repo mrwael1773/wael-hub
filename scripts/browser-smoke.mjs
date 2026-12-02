@@ -165,6 +165,22 @@ try {
 
   // Verify project management search, priority persistence, and notification read state.
   await page.goto(baseUrl + "/workspace.html#manager", { waitUntil: "load" });
+  // Manager and activity remain reachable through the consolidated quick-navigation menu.
+  await page.locator("#quickNavJump").click();
+  if (!(await page.locator("#quickNavModal").isVisible())) {
+    throw new Error("Quick navigation did not open");
+  }
+  await page.locator('[data-qnav-go="manager"]').click();
+  if (!(await page.locator("#manager").evaluate(element => element.classList.contains("active")))) {
+    throw new Error("Quick navigation did not open project management");
+  }
+  await page.locator("#quickNavJump").click();
+  await page.locator('[data-qnav-go="activity"]').click();
+  if (!(await page.locator("#activity").evaluate(element => element.classList.contains("active")))) {
+    throw new Error("Quick navigation did not open the activity log");
+  }
+  await page.locator("#quickNavJump").click();
+  await page.locator('[data-qnav-go="manager"]').click();
   const managerFirst = page.locator("#managerList .manager-project").first();
   const managedName = (await managerFirst.locator(".manager-project-top strong").innerText()).trim();
   const priorityControl = managerFirst.locator("[data-manager-priority]");
