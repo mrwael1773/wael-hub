@@ -103,6 +103,8 @@ try {
     throw new Error("Creating a custom project did not persist its details");
   }
   await page.goto(baseUrl + "/workspace.html#manager", { waitUntil: "load" });
+  await page.locator("#quickNavJump").click();
+  await page.locator('[data-qnav-go="manager"]').click();
   await page.locator("#managerSearch").fill(smokeProjectName);
   const smokeProjectRow = page.locator("#managerList .manager-project").filter({ hasText: smokeProjectName });
   await smokeProjectRow.locator("[data-manager-edit]").click();
