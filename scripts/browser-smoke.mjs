@@ -195,7 +195,7 @@ try {
   if (!(await page.locator("#detailContent h1").innerText()).includes(managedName)) {
     throw new Error("Global search result did not open the correct project detail");
   }
-  await page.locator("#managerSearch").fill("");
+  // Global search opens the project detail view; reload restores the manager view.
   await page.reload({ waitUntil: "load" });
   const restoredPriority = await page.locator("#managerList [data-manager-priority]").first().inputValue();
   if (restoredPriority !== "high") {
