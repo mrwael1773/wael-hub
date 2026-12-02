@@ -89,6 +89,36 @@ try {
     throw new Error("Workspace manager destination #manager is missing");
   }
 
+  // Verify custom project creation, editing, and persistence across navigation/reload.
+  const smokeProjectName = "Browser smoke project";
+  await page.goto(baseUrl + "/workspace.html#side", { waitUntil: "load" });
+  await page.locator("#addBtn").click();
+  await page.locator("#pName").fill(smokeProjectName);
+  await page.locator("#pDesc").fill("Temporary project created by the browser smoke test.");
+  await page.locator("#pCat").selectOption("tools");
+  await page.locator("#saveProject").click();
+  let customProjects = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-side-v2") || "[]"));
+  let smokeProject = customProjects.find(project => project.name === smokeProjectName);
+  if (!smokeProject || smokeProject.desc !== "Temporary project created by the browser smoke test.") {
+    throw new Error("Creating a custom project did not persist its details");
+  }
+  await page.goto(baseUrl + "/workspace.html#manager", { waitUntil: "load" });
+  await page.locator("#managerSearch").fill(smokeProjectName);
+  const smokeProjectRow = page.locator("#managerList .manager-project").filter({ hasText: smokeProjectName });
+  await smokeProjectRow.locator("[data-manager-edit]").click();
+  await page.locator("#pDesc").fill("Updated by the browser smoke test.");
+  await page.locator("#saveProject").click();
+  customProjects = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-side-v2") || "[]"));
+  smokeProject = customProjects.find(project => project.id === smokeProject.id);
+  if (!smokeProject || smokeProject.desc !== "Updated by the browser smoke test.") {
+    throw new Error("Editing a custom project did not persist the updated description");
+  }
+  await page.reload({ waitUntil: "load" });
+  customProjects = await page.evaluate(() => JSON.parse(localStorage.getItem("wael-hub-side-v2") || "[]"));
+  if (customProjects.find(project => project.id === smokeProject.id)?.desc !== "Updated by the browser smoke test.") {
+    throw new Error("Edited custom project data was not retained after reload");
+  }
+
   // Exercise the real project workflow: favorite, create a task, update it, and delete it.
   await page.goto(baseUrl + "/workspace.html#main", { waitUntil: "load" });
   const firstProject = page.locator("[data-detail]").first();
